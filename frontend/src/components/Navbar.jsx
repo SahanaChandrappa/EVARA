@@ -1,0 +1,102 @@
+import React from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { EVARA } from "@/data/evara";
+
+const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/framework", label: "HETS Framework" },
+  { to: "/industries", label: "Industries" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = React.useState(false);
+  const loc = useLocation();
+
+  React.useEffect(() => {
+    setOpen(false);
+  }, [loc.pathname]);
+
+  return (
+    <header className="glass-nav sticky top-0 z-50" data-testid="site-navbar">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3" data-testid="nav-logo-link">
+          <img
+            src={EVARA.logoUrl}
+            alt="EVARA logo"
+            className="h-12 w-12 object-contain"
+          />
+          <div className="leading-tight">
+            <div className="font-serif text-xl" style={{ color: "var(--evara-primary)" }}>
+              EVARA
+            </div>
+            <div className="text-[10px] tracking-[0.18em] uppercase text-[var(--evara-text-2)]">
+              Healthcare Excellence
+            </div>
+          </div>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-8">
+          {NAV.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}-link`}
+              className={({ isActive }) =>
+                "text-[12px] uppercase tracking-[0.16em] font-semibold transition-colors " +
+                (isActive
+                  ? "text-[var(--evara-primary)]"
+                  : "text-[var(--evara-text)] hover:text-[var(--evara-secondary)]")
+              }
+            >
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden lg:block">
+          <Link to="/book" className="btn-primary" data-testid="nav-book-consultation-btn">
+            Book a Consultation
+          </Link>
+        </div>
+
+        <button
+          className="lg:hidden p-2 rounded-full border border-[var(--evara-border)]"
+          onClick={() => setOpen((v) => !v)}
+          data-testid="mobile-menu-toggle"
+          aria-label="Toggle menu"
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="lg:hidden border-t border-[var(--evara-border)] bg-[var(--evara-bg)]">
+          <div className="px-6 py-6 flex flex-col gap-4">
+            {NAV.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}-link`}
+                className={({ isActive }) =>
+                  "text-sm uppercase tracking-[0.14em] font-semibold " +
+                  (isActive
+                    ? "text-[var(--evara-primary)]"
+                    : "text-[var(--evara-text)]")
+                }
+              >
+                {n.label}
+              </NavLink>
+            ))}
+            <Link to="/book" className="btn-primary mt-2 justify-center" data-testid="mobile-nav-book-btn">
+              Book a Consultation
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
