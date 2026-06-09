@@ -1,0 +1,123 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy",
+  "typography": {
+    "headings": {
+      "fontFamily": "Playfair Display",
+      "weights": ["400", "600"],
+      "usage": "Editorial, sophisticated, trustworthy. Use tight tracking for large headings. For H1, do not exceed text-5xl sm:text-6xl. Use normal to light weights for elegance.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    },
+    "body": {
+      "fontFamily": "Manrope",
+      "weights": ["400", "500", "600"],
+      "usage": "Clean, highly readable humanist sans-serif for long-form text, UI elements, and data points.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#F9F8F6",
+      "secondary": "#FFFFFF",
+      "tertiary": "#EAECE8"
+    },
+    "brand": {
+      "primary": "#3A5A3F",
+      "secondary": "#88A088",
+      "accent": "#C2CCC2"
+    },
+    "text": {
+      "primary": "#2A3B2C",
+      "secondary": "#5C6D5E",
+      "muted": "#8A9A8B"
+    },
+    "border": {
+      "default": "#D1D6D1",
+      "focus": "#88A088"
+    },
+    "states": {
+      "hover_bg": "#2F4833",
+      "hover_text": "#FFFFFF",
+      "error": "#9E4747",
+      "success": "#4A6E4F"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing Philosophy. Use 2-3x more spacing than typical designs to convey a premium, high-end consulting feel. Think McKinsey meets luxury wellness.",
+    "container_padding": "px-6 md:px-12 lg:px-24 py-16 md:py-24",
+    "border_radius": "rounded-2xl",
+    "grid_patterns": {
+      "services": "Bento Grid (Mode A). Use a mix of col-span-full and col-span-4 to create an asymmetrical, engaging layout for consulting services.",
+      "industries": "Use an Editorial Ribbon (Marquee) for industries served. Pale sage background (#EAECE8) with dark olive text (#2A3B2C), huge gaps (gap-24), using Playfair Display, slow movement.",
+      "hets_framework": "Sequential overlapping timeline or a 4-column bento layout for Discover -> Diagnose -> Design -> Implement. Use crisp borders and soft background tints."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": {
+        "bg": "bg-[#3A5A3F]",
+        "text": "text-white",
+        "hover": "hover:bg-[#2F4833]",
+        "style": "rounded-full px-8 py-3 font-body font-medium transition-colors"
+      },
+      "secondary": {
+        "bg": "bg-transparent",
+        "border": "border border-[#3A5A3F]",
+        "text": "text-[#3A5A3F]",
+        "hover": "hover:bg-[#3A5A3F] hover:text-white",
+        "style": "rounded-full px-8 py-3 font-body font-medium transition-colors"
+      }
+    },
+    "navigation": {
+      "style": "Crystal Glass. backdrop-blur-xl bg-white/70, sticky top-0 z-50, border-b border-white/40 shadow-sm.",
+      "links": "text-[#2A3B2C] hover:text-[#88A088] font-body text-sm uppercase tracking-[0.1em] font-semibold"
+    },
+    "cards": {
+      "style": "Flat background (bg-white), 1px subtle border (border-[#D1D6D1]), no default shadow. On hover: slight lift (-translate-y-1), subtle shadow (shadow-lg), border color darkens to #88A088."
+    },
+    "forms": {
+      "inputs": "bg-white border-[#D1D6D1] rounded-lg px-4 py-3 text-[#2A3B2C] focus:ring-2 focus:ring-[#88A088] focus:border-transparent",
+      "labels": "text-sm font-semibold text-[#5C6D5E] mb-1 block"
+    }
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements must transition smoothly (transition-all duration-300 ease-in-out).",
+    "scroll": "Use Lenis for smooth scrolling if possible. Fade-up and stagger animations for bento grid children.",
+    "page_load": "Subtle fade-in for hero text and imagery."
+  },
+  "media": {
+    "logo": {
+      "url": "https://customer-assets.emergentagent.com/job_eb045582-601e-4c8b-b9dc-5bb3f5ba0559/artifacts/s8tgajpa_EVARA%20LOGO%20HD.png",
+      "description": "EVARA brand logo, sophisticated dark green and soft sage, lotus mark. Ensure it sits on a light background for visibility."
+    },
+    "images": {
+      "hero_background": "https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "hero_overlay_style": "bg-white/30 backdrop-blur-sm - ensures text readability while showing premium healthcare interior.",
+      "hets_framework_abstract": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwc29mdHxlbnwwfHx8fDE3ODEwMjA4NzJ8MA&ixlib=rb-4.1.0&q=85",
+      "services_visual": "https://images.unsplash.com/photo-1752835262883-975a5f0a2950?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxsb3R1cyUyMGZsb3dlciUyMHNvZnQlMjBncmVlbnxlbnwwfHx8fDE3ODEwMjA4ODJ8MA&ixlib=rb-4.1.0&q=85",
+      "team": {
+        "dr_monu_jain": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDk3OTQ0Mnww&ixlib=rb-4.1.0&q=85",
+        "ms_shalini_sachdeva": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDk3OTQ0Mnww&ixlib=rb-4.1.0&q=85",
+        "ms_sahana_chandrappa": "https://images.pexels.com/photos/12931653/pexels-photo-12931653.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      "consultation_page": "https://images.pexels.com/photos/5452228/pexels-photo-5452228.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "testing_attributes": {
+    "rules": "All interactive elements MUST include data-testid attribute. Use kebab-case and role-based naming.",
+    "examples": [
+      "data-testid='book-consultation-hero-btn'",
+      "data-testid='contact-form-submit'",
+      "data-testid='nav-services-link'",
+      "data-testid='admin-view-tab'"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Implement the site using pure HTML/Tailwind for structural marketing sections (Hero, About, HETS Framework) to allow deep customisation.",
+    "Use Shadcn UI components for complex interactions like the Date/Time Scheduler (Calendar, Select, Form) and Admin views (Tables, Tabs), but override default borders and radii to match the organic, soft sage theme.",
+    "Apply the Typography scales exactly. Do not use text-7xl or larger for headers. Playfair Display must be used for all Headings, Manrope for Body.",
+    "In the 'Industries Served' section, use a Marquee effect (react-fast-marquee) simulating an editorial ribbon.",
+    "Do NOT use placeholder images. Map the provided image URLs to the relevant sections.",
+    "Ensure 'Book a Consultation' form works seamlessly with Shadcn DatePicker and Time selectors."
+  ]
+}
