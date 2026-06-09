@@ -1,0 +1,65 @@
+# EVARA Healthcare Consultancy — PRD
+
+## Problem Statement
+Build a website for EVARA, a healthcare consultancy company in India. Content sourced from two user-supplied documents: `EVARA_Presentation.pptx` and `EVARA_Healthcare_Transformation_Framework_Updated.docx`, plus the EVARA brand logo.
+
+## Brand Snapshot
+- Name: EVARA
+- Tagline: Empowering Healthcare Through Excellence
+- Mission: Empower healthcare institutions through data-driven insights, capability building and sustainable transformation.
+- Vision: Become the most trusted healthcare transformation partner across healthcare ecosystems.
+- Palette: Sage green + warm cream + dark olive (not too dark green, per user preference)
+- Typography: Playfair Display (headings) + Manrope (body)
+
+## User Choices (recorded)
+- Contact info: placeholder (contact@evara.in, +91 99999 00000, Bengaluru, India) — to be replaced by client.
+- Scope: marketing site + Book a Consultation form with date/time scheduling.
+- Design: Match logo palette, lighter sage tones.
+- CTA: "Book a Consultation".
+
+## User Personas
+1. Hospital / IVF center COO or Quality head exploring transformation partners.
+2. Healthcare startup founder seeking operating model & analytics support.
+3. EVARA admin reviewing inbound consultation requests and contact messages.
+
+## Architecture
+- Backend: FastAPI (`/app/backend/server.py`) with MongoDB via Motor. Routes prefixed `/api`.
+- Frontend: React + react-router-dom + Tailwind + shadcn/ui. Editorial sage palette via CSS variables in `index.css`.
+- Auth: simple `X-Admin-Token` header for admin endpoints (token in `/app/backend/.env`).
+
+### Routes
+Backend:
+- `GET /api/health`, `GET /api/`
+- `POST /api/consultations` (public), `GET /api/consultations` (admin), `PATCH /api/consultations/{id}?status=` (admin)
+- `POST /api/contacts` (public), `GET /api/contacts` (admin)
+- `POST /api/admin/login`, `GET /api/admin/stats` (admin)
+
+Frontend:
+- `/` Home (hero, industries marquee, promise, HETS framework, services, outcomes, engagement models, team, final CTA)
+- `/about`, `/services`, `/framework`, `/industries`, `/contact`
+- `/book` Book a Consultation (shadcn Calendar + time select + form, POSTs to /api/consultations)
+- `/admin` Admin dashboard (login → stats + Consultations tab w/ status select + Contacts tab)
+
+## Implemented (Dec 2025)
+- Full marketing site with 8 routes, editorial Playfair + Manrope typography, sage/cream palette.
+- HETS framework displayed as 4-phase deep-dive on dedicated page + summary on home.
+- Industries marquee using `react-fast-marquee`.
+- Booking form with date picker (shadcn Calendar in Popover) + time slot select + service interest + validation toasts (sonner).
+- Contact form storing submissions to MongoDB.
+- Admin panel with token-gated dashboard, stats, status workflow (new/contacted/scheduled/completed/archived), refresh + sign-out.
+- Browser tab title + meta description branded for EVARA.
+
+## Testing
+- `testing_agent_v3` iteration 1: 20/20 backend tests passed, all frontend flows passed. Report: `/app/test_reports/iteration_1.json`.
+
+## Backlog
+- P1: Replace placeholder contact info with client's real email/phone/address.
+- P1: Add a Resend/SendGrid integration to email EVARA on every new consultation request (currently only stored in DB).
+- P2: Case studies / client testimonials section.
+- P2: Insights/blog with admin authoring UI.
+- P2: NABH/JCI service detail subpages.
+- P2: Replace placeholder admin shared-token with proper email/password admin auth (call integration_playbook_expert_v2 when implementing).
+- P3: SEO — sitemap, robots, JSON-LD organization schema.
+
+## Test Credentials
+See `/app/memory/test_credentials.md`.
