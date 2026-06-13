@@ -7,7 +7,7 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/framework", label: "HETS Framework" },
+  { to: "/framework", label: "Framework" },
   { to: "/industries", label: "Industries" },
   { to: "/contact", label: "Contact" },
 ];
@@ -23,13 +23,13 @@ export default function Navbar() {
   return (
     <header className="glass-nav sticky top-0 z-50" data-testid="site-navbar">
       <div className="max-w-7xl mx-auto px-6 md:px-10 h-24 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-4" data-testid="nav-logo-link">
+        <Link to="/" className="flex items-center gap-3 md:gap-4" data-testid="nav-logo-link">
           <img
             src={EVARA.logoUrl}
             alt="EVARA logo"
-            className="h-14 w-14 object-contain"
+            className="h-12 w-12 md:h-14 md:w-14 object-contain"
           />
-          <div className="leading-tight hidden sm:block">
+          <div className="leading-tight hidden lg:block">
             <div className="font-serif text-2xl md:text-3xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
               EVARA
             </div>
@@ -37,9 +37,14 @@ export default function Navbar() {
               {EVARA.tagline}
             </div>
           </div>
+          <div className="leading-tight lg:hidden">
+            <div className="font-serif text-xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
+              EVARA
+            </div>
+          </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
@@ -64,7 +69,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="lg:hidden p-2 rounded-full border border-[var(--evara-border)]"
+          className="md:hidden p-2 rounded-full border border-[var(--evara-border)]"
           onClick={() => setOpen((v) => !v)}
           data-testid="mobile-menu-toggle"
           aria-label="Toggle menu"
@@ -74,7 +79,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-[var(--evara-border)] bg-white">
+        <div className="md:hidden border-t border-[var(--evara-border)] bg-white">
           <div className="px-6 py-6 flex flex-col gap-4">
             {NAV.map((n) => (
               <NavLink
