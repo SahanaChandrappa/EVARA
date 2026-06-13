@@ -99,7 +99,7 @@ export default function BookConsultation() {
           <div className="md:col-span-5">
             <div className="eyebrow">Book a Consultation</div>
             <h1 className="font-serif text-4xl md:text-5xl mt-5 leading-tight">
-              Tell us what you’re solving. <em className="text-[var(--evara-primary)]">We’ll come prepared.</em>
+              Tell us what you’re solving. We’ll come prepared.
             </h1>
             <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">
               A 30-minute discovery call with EVARA leadership. We use the time to understand your priorities, share relevant frameworks and identify quick wins. No deck, no obligation.

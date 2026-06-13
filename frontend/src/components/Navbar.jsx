@@ -49,7 +49,7 @@ export default function Navbar() {
                 "text-[12px] uppercase tracking-[0.16em] font-semibold transition-colors " +
                 (isActive
                   ? "text-[var(--evara-primary)]"
-                  : "text-[var(--evara-text)] hover:text-[var(--evara-secondary)]")
+                  : "text-[var(--evara-text)] hover:text-[var(--evara-pista-deep)]")
               }
             >
               {n.label}

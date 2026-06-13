@@ -11,7 +11,7 @@ export default function Services() {
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Services</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Four practices. Modular by design. <em className="text-[var(--evara-primary)]">Outcomes by default.</em>
+            Four practices. Modular by design. Outcomes by default.
           </h1>
           <p className="mt-7 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
             Engage one service to solve a focused problem — or combine them for an end-to-end transformation under the HETS framework.
@@ -46,7 +46,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section-pad bg-[var(--evara-bg-3)]/60" data-testid="services-engagement">
+      <section className="section-pad bg-pista-soft" data-testid="services-engagement">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Engagement models</div>
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">Pick the depth that fits.</h2>

@@ -6,16 +6,19 @@
 @tailwind utilities;
 
 :root {
-    --evara-bg: #F9F8F6;
+    --evara-bg: #F7F7F4;
     --evara-bg-2: #FFFFFF;
     --evara-bg-3: #EAECE8;
+    --evara-pista: #DCE7C5;
+    --evara-pista-2: #C7D6A8;
+    --evara-pista-deep: #8FA76E;
     --evara-primary: #3A5A3F;
     --evara-secondary: #88A088;
     --evara-accent: #C2CCC2;
-    --evara-text: #2A3B2C;
-    --evara-text-2: #5C6D5E;
+    --evara-text: #1F2A21;
+    --evara-text-2: #4B5A4D;
     --evara-muted: #8A9A8B;
-    --evara-border: #D1D6D1;
+    --evara-border: #D5DBCF;
     --evara-hover: #2F4833;
 }
 
@@ -74,10 +77,18 @@ body {
 }
 
 .glass-nav {
-    background: rgba(249, 248, 246, 0.78);
+    background: rgba(247, 247, 244, 0.86);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom: 1px solid rgba(209, 214, 209, 0.55);
+    border-bottom: 1px solid rgba(213, 219, 207, 0.6);
+}
+
+.bg-pista-soft { background: var(--evara-pista); }
+.bg-pista { background: var(--evara-pista-2); }
+.text-pista-deep { color: var(--evara-pista-deep); }
+
+.section-divider-pista {
+    background: linear-gradient(180deg, var(--evara-bg) 0%, var(--evara-pista) 100%);
 }
 
 .btn-primary {

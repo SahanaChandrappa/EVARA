@@ -11,7 +11,7 @@ export default function About() {
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">About EVARA</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Healthcare runs on people, process and evidence. <em className="text-[var(--evara-primary)]">We work on all three.</em>
+            Healthcare runs on people, process and evidence. We work on all three.
           </h1>
           <p className="mt-7 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
             EVARA is a healthcare transformation studio based in India. We help hospitals, IVF centres and healthcare organisations build measurable, lasting excellence — in patient experience, clinical operations, quality systems and leadership.
@@ -36,7 +36,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-pad bg-[var(--evara-bg-3)]/60" data-testid="about-values">
+      <section className="section-pad bg-pista-soft" data-testid="about-values">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Our values</div>
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">

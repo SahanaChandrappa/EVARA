@@ -31,15 +31,15 @@ export default function Framework() {
       <section className="section-pad pt-0">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow mb-4">End-to-end transformation journey</div>
-          <div className="card-evara p-6 md:p-8 flex flex-wrap items-center gap-3 md:gap-5" data-testid="journey-flow">
+          <div className="card-evara p-6 md:p-8 flex flex-wrap items-center gap-3 md:gap-5 bg-pista-soft" data-testid="journey-flow">
             {JOURNEY.map((j, i) => (
               <React.Fragment key={j}>
                 <div className="flex items-center gap-2">
-                  <span className="font-serif text-xs text-[var(--evara-secondary)]">0{i + 1}</span>
+                  <span className="font-serif text-xs text-[var(--evara-pista-deep)]">0{i + 1}</span>
                   <span className="font-serif text-lg md:text-2xl text-[var(--evara-primary)]">{j}</span>
                 </div>
                 {i < JOURNEY.length - 1 && (
-                  <span className="text-[var(--evara-secondary)]">→</span>
+                  <span className="text-[var(--evara-pista-deep)]">→</span>
                 )}
               </React.Fragment>
             ))}
@@ -52,7 +52,7 @@ export default function Framework() {
           {HETS_PHASES.map((p, i) => (
             <div key={p.num} className="card-evara p-8 md:p-10 grid md:grid-cols-12 gap-8" data-testid={`framework-phase-${i}`}>
               <div className="md:col-span-4">
-                <div className="font-serif text-6xl md:text-7xl text-[var(--evara-secondary)]">{p.num}</div>
+                <div className="font-serif text-6xl md:text-7xl text-[var(--evara-pista-deep)]">{p.num}</div>
                 <h3 className="font-serif text-2xl md:text-3xl mt-4 text-[var(--evara-primary)] leading-tight">
                   {p.title}
                 </h3>
