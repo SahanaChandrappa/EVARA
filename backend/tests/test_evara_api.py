@@ -78,6 +78,23 @@ class TestConsultations:
         assert "created_at" in data
         TestConsultations.created_id = data["id"]
 
+    def test_create_consultation_new_service_interest(self, api):
+        # Iteration 2 regression: new SERVICE_OPTIONS values from frontend
+        payload = {
+            "full_name": "TEST_New Service Value",
+            "email": "test_new_svc@example.com",
+            "phone": "+91 9999900001",
+            "service_interest": "Healthcare Transformation & Operational Excellence",
+            "preferred_date": "2026-04-01",
+            "preferred_time": "11:30 AM",
+            "message": "TEST new service interest value",
+        }
+        r = api.post(f"{BASE_URL}/api/consultations", json=payload, timeout=15)
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert data["service_interest"] == "Healthcare Transformation & Operational Excellence"
+        assert data["status"] == "new"
+
     def test_create_consultation_invalid_email(self, api):
         payload = {
             "full_name": "TEST Bad Email",

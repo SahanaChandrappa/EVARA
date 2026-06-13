@@ -1,224 +1,167 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, BarChart3, Users, GraduationCap } from "lucide-react";
-import Marquee from "react-fast-marquee";
+import { ArrowRight, Quote } from "lucide-react";
 
 import SiteLayout from "@/components/SiteLayout";
+import Icon from "@/components/Icon";
+import { useReveal } from "@/hooks/useReveal";
 import {
   EVARA,
   HETS_PHASES,
   SERVICES,
   INDUSTRIES,
-  OUTCOMES,
+  IMPACT,
+  WHY_EVARA,
 } from "@/data/evara";
 
-const SERVICE_ICONS = {
-  consulting: ShieldCheck,
-  analytics: BarChart3,
-  quality: Users,
-  academy: GraduationCap,
-};
-
-function Eyebrow({ children, light = false, testId }) {
+function Eyebrow({ children }) {
   return (
-    <div className="flex items-center gap-3" data-testid={testId}>
-      <span className="dot" style={light ? { background: "#C2CCC2" } : undefined} />
-      <span className="eyebrow" style={light ? { color: "#C2CCC2" } : undefined}>
-        {children}
-      </span>
+    <div className="flex items-center gap-3">
+      <span className="dot" />
+      <span className="eyebrow">{children}</span>
     </div>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white" data-testid="hero-section">
-      <div className="absolute inset-0 -z-10">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 50% at 50% 0%, rgba(199,214,168,0.35), transparent 60%), radial-gradient(ellipse 50% 40% at 100% 100%, rgba(35,77,46,0.06), transparent 60%), radial-gradient(ellipse 50% 40% at 0% 100%, rgba(143,167,110,0.10), transparent 60%)",
-          }}
-        />
-      </div>
+    <section className="relative overflow-hidden bg-sage-gradient bg-hero-watermark" data-testid="hero-section">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-20 md:pt-28 md:pb-24">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 relative z-10">
+            <div className="fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs uppercase tracking-[0.18em] font-semibold" data-testid="hero-eyebrow">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--evara-sage)]" />
+              <span style={{ color: "var(--evara-primary)" }}>Ever Growing Excellence</span>
+            </div>
 
-      <div className="max-w-6xl mx-auto px-6 md:px-10 pt-20 pb-24 md:pt-28 md:pb-32 text-center">
-        <div className="fade-up">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--evara-border)] bg-white text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--evara-pista-deep)]" />
-            Healthcare Transformation · India
-          </div>
-        </div>
+            <h1 className="font-serif fade-up delay-1 mt-7 text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-[var(--evara-text)]">
+              Empowering Healthcare<br />
+              <em className="not-italic text-[var(--evara-primary)] font-medium">Through Excellence.</em>
+            </h1>
 
-        <h1 className="font-display fade-up delay-1 mt-8 text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] text-[var(--evara-text)]">
-          Empowering Healthcare<br />
-          <span className="text-[var(--evara-primary)]">Through Excellence.</span>
-        </h1>
-
-        <p className="fade-up delay-2 mt-8 text-lg md:text-xl text-[var(--evara-text-2)] max-w-3xl mx-auto leading-relaxed">
-          EVARA partners with hospitals, IVF centres and healthcare organisations across India to build measurably better care — through data-driven insights, capability building and sustainable transformation.
-        </p>
-        <p className="fade-up delay-2 mt-4 text-base md:text-lg text-[var(--evara-text-2)] max-w-2xl mx-auto leading-relaxed">
-          Analyse, diagnose, design, implement, train and sustain — the EVARA way.
-        </p>
-
-        <div className="fade-up delay-3 mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link to="/book" className="btn-primary text-base px-9 py-3.5" data-testid="hero-book-consultation-btn">
-            Book a Consultation <ArrowRight size={18} />
-          </Link>
-          <Link to="/services" className="btn-secondary text-base px-9 py-3.5" data-testid="hero-services-btn">
-            Explore Services
-          </Link>
-        </div>
-
-        <div className="fade-up delay-4 mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-          <div className="text-left md:text-center border-l-2 md:border-l-0 md:border-t-2 border-[var(--evara-pista-2)] pl-4 md:pl-0 md:pt-4">
-            <div className="font-display text-3xl md:text-4xl font-bold text-[var(--evara-primary)]">9</div>
-            <div className="text-xs text-[var(--evara-text-2)] mt-1 uppercase tracking-[0.12em] font-semibold">Sectors served</div>
-          </div>
-          <div className="text-left md:text-center border-l-2 md:border-l-0 md:border-t-2 border-[var(--evara-pista-2)] pl-4 md:pl-0 md:pt-4">
-            <div className="font-display text-3xl md:text-4xl font-bold text-[var(--evara-primary)]">4</div>
-            <div className="text-xs text-[var(--evara-text-2)] mt-1 uppercase tracking-[0.12em] font-semibold">HETS phases</div>
-          </div>
-          <div className="text-left md:text-center border-l-2 md:border-l-0 md:border-t-2 border-[var(--evara-pista-2)] pl-4 md:pl-0 md:pt-4">
-            <div className="font-display text-3xl md:text-4xl font-bold text-[var(--evara-primary)]">6</div>
-            <div className="text-xs text-[var(--evara-text-2)] mt-1 uppercase tracking-[0.12em] font-semibold">Engagement models</div>
-          </div>
-          <div className="text-left md:text-center border-l-2 md:border-l-0 md:border-t-2 border-[var(--evara-pista-2)] pl-4 md:pl-0 md:pt-4">
-            <div className="font-display text-3xl md:text-4xl font-bold text-[var(--evara-primary)]">20–40%</div>
-            <div className="text-xs text-[var(--evara-text-2)] mt-1 uppercase tracking-[0.12em] font-semibold">Complaint reduction</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TrustStrip() {
-  return (
-    <section className="bg-pista-soft py-8 border-y border-[var(--evara-border)]" data-testid="industries-ribbon">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 mb-3">
-        <div className="eyebrow text-pista-deep">Trusted across healthcare</div>
-      </div>
-      <Marquee gradient={false} speed={28} pauseOnHover>
-        {INDUSTRIES.concat(INDUSTRIES).map((ind, i) => (
-          <span
-            key={i}
-            className="font-serif text-xl md:text-2xl text-[var(--evara-text)] mx-10"
-            data-testid={`industry-ribbon-${i}`}
-          >
-            {ind} <span className="text-[var(--evara-pista-deep)] mx-3">·</span>
-          </span>
-        ))}
-      </Marquee>
-    </section>
-  );
-}
-
-function AboutTeaser() {
-  return (
-    <section className="section-pad" data-testid="about-teaser">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 items-start">
-        <div className="md:col-span-5">
-          <Eyebrow>Who we are</Eyebrow>
-          <h2 className="font-display font-bold text-3xl md:text-5xl mt-5 leading-tight text-[var(--evara-text)]">
-            A senior team. A clear methodology. <span className="text-[var(--evara-primary)]">Outcomes you can measure.</span>
-          </h2>
-        </div>
-        <div className="md:col-span-7">
-          <p className="text-[var(--evara-text-2)] leading-relaxed text-base md:text-lg">
-            EVARA is not a generic consulting firm. We are a small, senior team that pairs deep healthcare domain expertise with rigorous analytics. Every engagement is custom-built, measured against clear KPIs, and designed to leave behind capability — not just decks.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link to="/about" className="btn-secondary" data-testid="about-teaser-btn">
-              About EVARA <ArrowRight size={16} />
-            </Link>
-            <Link to="/framework" className="hairline-link self-center text-sm font-semibold uppercase tracking-[0.14em]" data-testid="about-teaser-framework-link">
-              Read our framework
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ServicesOverview() {
-  return (
-    <section className="section-pad bg-pista-soft border-y border-[var(--evara-border)]" data-testid="services-section">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-10 mb-12 items-end">
-          <div className="md:col-span-6">
-            <Eyebrow>What we do</Eyebrow>
-            <h2 className="font-display font-bold text-3xl md:text-5xl mt-5 leading-tight">Four practice areas, <span className="text-[var(--evara-primary)]">one objective.</span></h2>
-          </div>
-          <div className="md:col-span-6">
-            <p className="text-[var(--evara-text-2)] leading-relaxed">
-              Engage one practice for a focused problem, or combine all four for an end-to-end transformation under the HETS framework.
+            <p className="fade-up delay-2 mt-8 text-base md:text-lg text-[var(--evara-text-2)] max-w-2xl leading-relaxed">
+              {EVARA.heroSubhead}
             </p>
-          </div>
-        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SERVICES.map((s, i) => {
-            const Icon = SERVICE_ICONS[s.key];
-            return (
-              <Link
-                key={s.key}
-                to="/services"
-                className="card-evara p-7 flex flex-col group"
-                data-testid={`service-card-${s.key}`}
-              >
-                <div className="w-10 h-10 rounded-xl bg-[var(--evara-bg-3)] flex items-center justify-center text-[var(--evara-primary)] group-hover:bg-[var(--evara-primary)] group-hover:text-white transition-colors">
-                  <Icon size={18} />
-                </div>
-                <div className="eyebrow mt-5">Practice · 0{i + 1}</div>
-                <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)] leading-snug">{s.title}</h3>
-                <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed flex-1">{s.blurb}</p>
-                <div className="mt-5 text-xs uppercase tracking-[0.14em] font-semibold text-[var(--evara-primary)] flex items-center gap-2">
-                  Learn more <ArrowRight size={14} />
-                </div>
+            <div className="fade-up delay-3 mt-9 flex flex-wrap items-center gap-4">
+              <Link to="/services" className="btn-primary text-base" data-testid="hero-services-btn">
+                Explore Services <ArrowRight size={18} />
               </Link>
-            );
-          })}
+              <Link to="/contact" className="btn-secondary text-base" data-testid="hero-contact-btn">
+                Contact Us
+              </Link>
+            </div>
+
+            <div className="fade-up delay-4 mt-12 flex items-center gap-5">
+              <div className="flex -space-x-3">
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-mint)] border-2 border-white" />
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage-2)] border-2 border-white" />
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage)] border-2 border-white" />
+              </div>
+              <div className="text-xs text-[var(--evara-text-2)] leading-snug">
+                <div className="font-semibold text-[var(--evara-primary)]">From assessment to implementation.</div>
+                <div>A senior team. Six-step transformation framework. Measurable outcomes.</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 fade-up delay-2">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="glass-card p-6">
+                <div className="eyebrow">Sectors</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6+</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Healthcare verticals — hospitals to startups.</div>
+              </div>
+              <div className="glass-card p-6 mt-6">
+                <div className="eyebrow">Framework</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Steps from Analyze to Sustain.</div>
+              </div>
+              <div className="glass-card p-6">
+                <div className="eyebrow">Outcomes</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">20–40%</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Reduction in patient complaints.</div>
+              </div>
+              <div className="glass-card p-6 mt-6">
+                <div className="eyebrow">Approach</div>
+                <div className="font-serif text-3xl mt-3 text-[var(--evara-primary)] leading-tight">End-to-end</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Strategy → implementation → sustained change.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function HETSTeaser() {
+function AboutSection() {
   return (
-    <section className="section-pad" data-testid="hets-section">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-10 items-end mb-12">
+    <section className="section-pad" data-testid="about-section">
+      <div className="max-w-6xl mx-auto reveal">
+        <Eyebrow>About EVARA</Eyebrow>
+        <div className="grid md:grid-cols-12 gap-12 mt-6 items-start">
+          <h2 className="md:col-span-5 font-serif text-3xl md:text-5xl leading-tight text-[var(--evara-text)]">
+            Healthcare transformation, from <em className="not-italic text-[var(--evara-primary)] font-medium">assessment to implementation.</em>
+          </h2>
           <div className="md:col-span-7">
-            <Eyebrow>The HETS Framework</Eyebrow>
-            <h2 className="font-display font-bold text-3xl md:text-5xl mt-5 leading-tight">
-              Healthcare Excellence <span className="text-[var(--evara-primary)]">Transformation Suite.</span>
+            <p className="text-[var(--evara-text-2)] leading-relaxed text-base md:text-lg">
+              {EVARA.about}
+            </p>
+            <p className="mt-5 text-[var(--evara-text-2)] leading-relaxed">
+              We turn data, training and quality initiatives into measurable, sustainable improvement — partnering with healthcare leaders from baseline assessment through implementation and culture change.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Link to="/about" className="btn-secondary" data-testid="about-more-btn">
+                More about EVARA <ArrowRight size={16} />
+              </Link>
+              <Link to="/framework" className="hairline-link text-sm font-semibold uppercase tracking-[0.14em] self-center" data-testid="about-framework-link">
+                See the framework
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FrameworkTimeline() {
+  return (
+    <section className="section-pad bg-soft-sage" data-testid="framework-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 items-end mb-14">
+          <div className="md:col-span-7">
+            <Eyebrow>Transformation Framework</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              Six structured steps — <em className="not-italic text-[var(--evara-primary)] font-medium">from data to durable change.</em>
             </h2>
           </div>
           <div className="md:col-span-5">
             <p className="text-[var(--evara-text-2)] leading-relaxed">
-              A four-phase methodology that converts assessment data into measurable, sustained change — from baseline diagnostics to cultural transformation.
+              EVARA’s six-phase methodology converts healthcare data into measurable, sustained transformation — across people, process and patient experience.
             </p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="timeline-rail grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {HETS_PHASES.map((p, i) => (
-            <div key={p.num} className="card-evara p-6" data-testid={`hets-phase-${i}`}>
-              <div className="font-serif text-4xl text-[var(--evara-pista-deep)]">{p.num}</div>
-              <div className="font-serif text-lg mt-3 text-[var(--evara-primary)]">{p.title}</div>
-              <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{p.summary}</p>
+            <div key={p.num} className="timeline-step text-center" data-testid={`framework-step-${i}`}>
+              <div className="flex flex-col items-center">
+                <span className="timeline-node">
+                  <Icon name={p.icon} size={16} />
+                </span>
+              </div>
+              <div className="eyebrow mt-4" style={{ color: "var(--evara-sage)" }}>Step {p.num}</div>
+              <div className="font-serif text-2xl text-[var(--evara-primary)] mt-1">{p.title}</div>
+              <p className="text-xs md:text-sm text-[var(--evara-text-2)] mt-2 leading-relaxed">{p.summary}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-10">
-          <Link to="/framework" className="btn-secondary" data-testid="hets-detail-btn">
-            Read the full framework <ArrowRight size={16} />
+        <div className="mt-12 flex justify-center">
+          <Link to="/framework" className="btn-secondary" data-testid="framework-detail-btn">
+            Explore the full framework <ArrowRight size={16} />
           </Link>
         </div>
       </div>
@@ -226,29 +169,158 @@ function HETSTeaser() {
   );
 }
 
-function Outcomes() {
+function ServicesSection() {
   return (
-    <section className="section-pad bg-[var(--evara-primary)] text-white" data-testid="outcomes-section">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-10 items-end mb-14">
-          <div className="md:col-span-7">
-            <Eyebrow light>Expected outcomes</Eyebrow>
-            <h2 className="font-display font-bold text-3xl md:text-5xl mt-5 leading-tight text-white">
-              We agree the metrics before we <span className="text-[var(--evara-pista-2)]">agree the scope.</span>
+    <section className="section-pad" data-testid="services-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 mb-14 items-end">
+          <div className="md:col-span-6">
+            <Eyebrow>Core Services</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              Six practice areas. <em className="not-italic text-[var(--evara-primary)] font-medium">One outcome.</em>
             </h2>
           </div>
-          <div className="md:col-span-5">
-            <p className="text-white/70 leading-relaxed">
-              Every engagement begins with clear, measurable targets. The numbers below are the kind of impact our methodology consistently produces across hospital, IVF and diagnostic engagements.
+          <div className="md:col-span-6">
+            <p className="text-[var(--evara-text-2)] leading-relaxed">
+              From operational excellence to leadership development — engage one practice or combine all six for end-to-end transformation.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SERVICES.map((s, i) => (
+            <Link
+              key={s.key}
+              to="/services"
+              className="card-evara p-7 flex flex-col group"
+              data-testid={`service-card-${s.key}`}
+            >
+              <div className="icon-chip">
+                <Icon name={s.icon} size={20} />
+              </div>
+              <div className="eyebrow mt-5">Practice · 0{i + 1}</div>
+              <h3 className="font-serif text-2xl mt-2 text-[var(--evara-primary)] leading-snug">{s.title}</h3>
+              <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed flex-1">{s.blurb}</p>
+              <div className="mt-6 text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)] flex items-center gap-2 group-hover:gap-3 transition-all">
+                Explore <ArrowRight size={14} />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhoWeServe() {
+  return (
+    <section className="section-pad bg-mint-tint" data-testid="industries-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 items-end mb-12">
+          <div className="md:col-span-6">
+            <Eyebrow>Who We Serve</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              Built for healthcare — <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
+            </h2>
+          </div>
+          <div className="md:col-span-6">
+            <p className="text-[var(--evara-text-2)] leading-relaxed">
+              From single-specialty IVF centres to multi-location hospital networks and high-growth healthcare startups — we adapt to your clinical, cultural and commercial reality.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-          {OUTCOMES.map((o, i) => (
-            <div key={o.label} className="rounded-2xl border border-white/15 p-6 hover:border-white/40 transition-colors" data-testid={`outcome-card-${i}`}>
-              <div className="font-serif text-4xl md:text-5xl text-[var(--evara-pista)]">{o.stat}</div>
-              <div className="mt-3 text-sm text-white/75">{o.label}</div>
+          {INDUSTRIES.map((ind, i) => (
+            <div key={ind.name} className="glass-card p-6 flex flex-col" data-testid={`industry-card-${i}`}>
+              <div className="icon-chip">
+                <Icon name={ind.icon} size={20} />
+              </div>
+              <h3 className="font-serif text-xl md:text-2xl mt-5 text-[var(--evara-primary)]">{ind.name}</h3>
+              <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{ind.blurb}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImpactSection() {
+  return (
+    <section className="section-pad" data-testid="impact-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 items-end mb-14">
+          <div className="md:col-span-7">
+            <Eyebrow>Business Impact</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              Measurable outcomes — <em className="not-italic text-[var(--evara-primary)] font-medium">agreed before scope.</em>
+            </h2>
+          </div>
+          <div className="md:col-span-5">
+            <p className="text-[var(--evara-text-2)] leading-relaxed">
+              Every EVARA engagement begins with clearly defined KPIs. These are the kinds of impact our methodology consistently produces.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+          {IMPACT.map((o, i) => (
+            <div key={o.label} className="card-evara p-7 flex flex-col" data-testid={`impact-card-${i}`}>
+              <div className="font-serif text-5xl md:text-6xl text-[var(--evara-primary)] leading-none">
+                {o.stat}
+              </div>
+              <div className="mt-5 h-[1px] w-12 bg-[var(--evara-mint)]" />
+              <p className="mt-4 text-sm text-[var(--evara-text-2)] leading-relaxed">{o.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 glass-card p-7 md:p-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <Quote size={28} className="text-[var(--evara-sage)] shrink-0 mt-1" />
+            <p className="font-serif text-xl md:text-2xl text-[var(--evara-text)] leading-snug">
+              “We do not merely conduct training programs. We analyse, advise, build capabilities and transform.”
+            </p>
+          </div>
+          <div className="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)]">
+            The EVARA Promise
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyEvara() {
+  return (
+    <section className="section-pad bg-soft-sage" data-testid="why-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 items-end mb-14">
+          <div className="md:col-span-6">
+            <Eyebrow>Why EVARA</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              Six reasons leaders choose us <em className="not-italic text-[var(--evara-primary)] font-medium">again and again.</em>
+            </h2>
+          </div>
+          <div className="md:col-span-6">
+            <p className="text-[var(--evara-text-2)] leading-relaxed">
+              EVARA is not a generic management-consulting firm. We bring healthcare-specific expertise, analytical rigor and an implementation mindset to every engagement.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
+          {WHY_EVARA.map((w, i) => (
+            <div key={w.title} className="card-evara p-7 flex gap-5 items-start" data-testid={`why-card-${i}`}>
+              <div className="icon-chip shrink-0">
+                <Icon name={w.icon} size={20} />
+              </div>
+              <div>
+                <div className="eyebrow">0{i + 1}</div>
+                <h3 className="font-serif text-xl md:text-2xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
+                <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -260,19 +332,19 @@ function Outcomes() {
 function FinalCTA() {
   return (
     <section className="section-pad" data-testid="final-cta">
-      <div className="max-w-6xl mx-auto card-evara p-10 md:p-16 grid md:grid-cols-12 gap-10 items-center">
+      <div className="max-w-6xl mx-auto glass-card p-10 md:p-16 grid md:grid-cols-12 gap-10 items-center reveal">
         <div className="md:col-span-8">
           <Eyebrow>Let’s talk</Eyebrow>
-          <h3 className="font-display font-bold text-3xl md:text-5xl mt-4 leading-tight">
-            Tell us about your hospital. <span className="text-[var(--evara-primary)]">We’ll bring the framework.</span>
+          <h3 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
+            Discuss your transformation goals <em className="not-italic text-[var(--evara-primary)] font-medium">with EVARA.</em>
           </h3>
           <p className="mt-5 text-[var(--evara-text-2)] max-w-2xl">
-            A 30-minute discovery call to understand your priorities and explore where EVARA can add the most value. No deck, no obligation.
+            A 30-minute discovery call to understand your priorities and identify where EVARA can add the most value. No deck. No obligation.
           </p>
         </div>
         <div className="md:col-span-4 flex md:justify-end">
           <Link to="/book" className="btn-primary" data-testid="final-cta-book-btn">
-            Book a Consultation <ArrowRight size={16} />
+            Schedule a Consultation <ArrowRight size={16} />
           </Link>
         </div>
       </div>
@@ -281,14 +353,16 @@ function FinalCTA() {
 }
 
 export default function Home() {
+  useReveal();
   return (
     <SiteLayout>
       <Hero />
-      <TrustStrip />
-      <AboutTeaser />
-      <ServicesOverview />
-      <HETSTeaser />
-      <Outcomes />
+      <AboutSection />
+      <FrameworkTimeline />
+      <ServicesSection />
+      <WhoWeServe />
+      <ImpactSection />
+      <WhyEvara />
       <FinalCTA />
     </SiteLayout>
   );

@@ -66,7 +66,7 @@ export default function BookConsultation() {
       <SiteLayout>
         <section className="section-pad" data-testid="booking-success">
           <div className="max-w-3xl mx-auto card-evara p-12 text-center">
-            <div className="mx-auto w-14 h-14 rounded-full bg-[var(--evara-bg-3)] flex items-center justify-center">
+            <div className="mx-auto w-14 h-14 rounded-full bg-[var(--evara-bg-mint)] flex items-center justify-center">
               <CheckCircle2 size={28} className="text-[var(--evara-primary)]" />
             </div>
             <h1 className="font-serif text-3xl md:text-5xl mt-6 leading-tight">Thank you.</h1>
@@ -94,13 +94,13 @@ export default function BookConsultation() {
 
   return (
     <SiteLayout>
-      <section className="section-pad" data-testid="book-hero">
+      <section className="section-pad bg-sage-gradient" data-testid="book-hero">
         <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-5">
-            <div className="eyebrow">Book a Consultation</div>
-            <h1 className="font-display font-extrabold text-4xl md:text-5xl mt-5 leading-tight">
+            <div className="eyebrow">Schedule a Consultation</div>
+            <h1 className="font-serif text-4xl md:text-5xl mt-5 leading-tight">
               Tell us what you’re solving.<br />
-              <span className="text-[var(--evara-primary)]">We’ll come prepared.</span>
+              <em className="not-italic text-[var(--evara-primary)] font-medium">We’ll come prepared.</em>
             </h1>
             <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">
               A 30-minute discovery call with EVARA leadership. We use the time to understand your priorities, share relevant frameworks and identify quick wins. No deck, no obligation.

@@ -1,34 +1,37 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SiteLayout from "@/components/SiteLayout";
+import Icon from "@/components/Icon";
+import { useReveal } from "@/hooks/useReveal";
 import { ArrowRight } from "lucide-react";
-import { EVARA, TEAM, VALUES, IMAGES } from "@/data/evara";
+import { EVARA, TEAM, VALUES, WHY_EVARA } from "@/data/evara";
 
 export default function About() {
+  useReveal();
   return (
     <SiteLayout>
-      <section className="section-pad" data-testid="about-hero">
+      <section className="section-pad bg-sage-gradient" data-testid="about-hero">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">About EVARA</div>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
             Healthcare runs on people, process and evidence.<br />
-            <span className="text-[var(--evara-primary)]">We work on all three.</span>
+            <em className="not-italic text-[var(--evara-primary)] font-medium">We work on all three.</em>
           </h1>
-          <p className="mt-7 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            EVARA is a healthcare transformation studio based in India. We help hospitals, IVF centres and healthcare organisations build measurable, lasting excellence — in patient experience, clinical operations, quality systems and leadership.
+          <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
+            {EVARA.about}
           </p>
         </div>
       </section>
 
-      <section className="section-pad pt-0" data-testid="about-mission">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-10">
-          <div className="md:col-span-6 card-evara p-8">
+      <section className="section-pad pt-16" data-testid="about-mission">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-8">
+          <div className="md:col-span-6 glass-card p-8 reveal">
             <div className="eyebrow">Mission</div>
             <p className="font-serif text-2xl md:text-3xl mt-4 leading-snug text-[var(--evara-text)]">
               {EVARA.mission}
             </p>
           </div>
-          <div className="md:col-span-6 card-evara p-8">
+          <div className="md:col-span-6 glass-card p-8 reveal">
             <div className="eyebrow">Vision</div>
             <p className="font-serif text-2xl md:text-3xl mt-4 leading-snug text-[var(--evara-text)]">
               {EVARA.vision}
@@ -37,11 +40,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-pad bg-pista-soft" data-testid="about-values">
-        <div className="max-w-6xl mx-auto">
+      <section className="section-pad bg-soft-sage" data-testid="about-values">
+        <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Our values</div>
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-            Six principles that guide every engagement.
+            Six principles that guide <em className="not-italic text-[var(--evara-primary)] font-medium">every engagement.</em>
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
             {VALUES.map((v, i) => (
@@ -55,14 +58,39 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-pad" data-testid="about-team">
-        <div className="max-w-6xl mx-auto">
+      <section className="section-pad" data-testid="about-why">
+        <div className="max-w-6xl mx-auto reveal">
+          <div className="eyebrow">Why EVARA</div>
+          <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
+            A consulting partner — <em className="not-italic text-[var(--evara-primary)] font-medium">not a vendor.</em>
+          </h2>
+          <div className="grid md:grid-cols-2 gap-5 mt-12">
+            {WHY_EVARA.map((w, i) => (
+              <div key={w.title} className="card-evara p-7 flex gap-5">
+                <div className="icon-chip shrink-0">
+                  <Icon name={w.icon} size={20} />
+                </div>
+                <div>
+                  <div className="eyebrow">0{i + 1}</div>
+                  <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
+                  <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-soft-sage" data-testid="about-team">
+        <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Leadership</div>
-          <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">Meet the team.</h2>
+          <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
+            Meet the team — <em className="not-italic text-[var(--evara-primary)] font-medium">senior on every engagement.</em>
+          </h2>
           <div className="grid md:grid-cols-3 gap-5 mt-12">
             {TEAM.map((t, i) => (
               <div key={t.name} className="card-evara overflow-hidden" data-testid={`about-team-card-${i}`}>
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--evara-bg-3)]">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--evara-bg-mint)]">
                   <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="p-6">
@@ -78,16 +106,16 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-pad pt-0" data-testid="about-cta">
-        <div className="max-w-6xl mx-auto card-evara p-10 md:p-14 flex flex-col md:flex-row gap-8 items-center justify-between">
+      <section className="section-pad pt-16" data-testid="about-cta">
+        <div className="max-w-6xl mx-auto glass-card p-10 md:p-14 flex flex-col md:flex-row gap-8 items-center justify-between reveal">
           <div>
             <div className="eyebrow">Let’s build something measurable</div>
             <h3 className="font-serif text-2xl md:text-4xl mt-3 leading-tight">
-              30-minute discovery. Zero obligation.
+              30-minute discovery. <em className="not-italic text-[var(--evara-primary)] font-medium">Zero obligation.</em>
             </h3>
           </div>
           <Link to="/book" className="btn-primary" data-testid="about-book-btn">
-            Book a Consultation <ArrowRight size={16} />
+            Schedule a Consultation <ArrowRight size={16} />
           </Link>
         </div>
       </section>

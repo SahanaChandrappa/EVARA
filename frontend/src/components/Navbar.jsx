@@ -27,7 +27,7 @@ export default function Navbar() {
           <img
             src={EVARA.logoUrl}
             alt="EVARA logo"
-            className="h-16 w-16 object-contain"
+            className="h-14 w-14 object-contain"
           />
           <div className="leading-tight hidden sm:block">
             <div className="font-serif text-2xl md:text-3xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
@@ -59,7 +59,7 @@ export default function Navbar() {
 
         <div className="hidden lg:block">
           <Link to="/book" className="btn-primary" data-testid="nav-book-consultation-btn">
-            Book a Consultation
+            Schedule a Consultation
           </Link>
         </div>
 
@@ -92,7 +92,7 @@ export default function Navbar() {
               </NavLink>
             ))}
             <Link to="/book" className="btn-primary mt-2 justify-center" data-testid="mobile-nav-book-btn">
-              Book a Consultation
+              Schedule a Consultation
             </Link>
           </div>
         </div>

@@ -12,12 +12,12 @@ const STATUSES = ["new", "contacted", "scheduled", "completed", "archived"];
 
 function StatusBadge({ value }) {
   const color = {
-    new: "bg-[var(--evara-bg-3)] text-[var(--evara-primary)]",
+    new: "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]",
     contacted: "bg-[#E8EEF1] text-[#3A5A6F]",
     scheduled: "bg-[#EEE9DC] text-[#7A6326]",
     completed: "bg-[#DDEDE0] text-[#2F4833]",
     archived: "bg-[#ECECEC] text-[#666]",
-  }[value] || "bg-[var(--evara-bg-3)]";
+  }[value] || "bg-[var(--evara-bg-mint)]";
   return (
     <span className={`inline-block px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-semibold ${color}`}>
       {value}
@@ -166,7 +166,7 @@ export default function Admin() {
           )}
 
           <Tabs defaultValue="consultations" className="w-full">
-            <TabsList className="bg-[var(--evara-bg-3)]" data-testid="admin-tabs">
+            <TabsList className="bg-[var(--evara-bg-mint)]" data-testid="admin-tabs">
               <TabsTrigger value="consultations" data-testid="tab-consultations">Consultations</TabsTrigger>
               <TabsTrigger value="contacts" data-testid="tab-contacts">Contacts</TabsTrigger>
             </TabsList>

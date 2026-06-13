@@ -1,17 +1,23 @@
 // EVARA brand and content constants
 export const EVARA = {
   name: "EVARA",
+  fullName: "Ever Growing Excellence",
   tagline: "Empowering Healthcare Through Excellence",
+  heroSubhead:
+    "Healthcare transformation, analytics, quality, and capability-building for hospitals, IVF centres, fertility clinics, diagnostics, wellness organizations, and healthcare startups.",
   mission:
-    "To empower healthcare institutions through data-driven insights, capability building and sustainable transformation.",
+    "EVARA helps healthcare organisations turn data, training and quality initiatives into measurable, sustainable improvement — partnering from assessment to implementation.",
   vision:
     "To become the most trusted healthcare transformation partner across healthcare ecosystems.",
+  about:
+    "EVARA (Ever Growing Excellence) is a healthcare transformation studio based in India. We partner with healthcare leaders to translate insight into measurable outcomes — combining clinical depth, analytical rigor and structured capability building. We do not stop at recommendations; we walk alongside our clients from initial assessment through implementation and sustained culture change.",
   logoUrl:
     "https://customer-assets.emergentagent.com/job_eb045582-601e-4c8b-b9dc-5bb3f5ba0559/artifacts/s8tgajpa_EVARA%20LOGO%20HD.png",
   contact: {
     email: "contact@evara.in",
     phone: "+91 99999 00000",
     address: "Bengaluru, Karnataka, India",
+    linkedin: "https://www.linkedin.com",
   },
 };
 
@@ -24,162 +30,261 @@ export const VALUES = [
   { title: "Continuous Improvement", body: "Better every quarter, every cycle." },
 ];
 
+// Six-phase transformation framework
 export const HETS_PHASES = [
   {
     num: "01",
-    title: "Discover & Analyze",
+    title: "Analyze",
+    icon: "Search",
     summary:
-      "Complete understanding of current state through data-driven assessments.",
+      "Build a complete picture of current state through data-driven assessment.",
     bullets: [
-      "Patient Experience Insights",
-      "Operational Performance Dashboard",
-      "Gap Analysis & Statistical Baseline",
-      "Predictive Trend Analysis",
+      "Patient experience insights",
+      "Operational performance baseline",
+      "Statistical gap analysis",
+      "Predictive trend mapping",
     ],
   },
   {
     num: "02",
     title: "Diagnose",
+    icon: "Stethoscope",
     summary:
-      "Identify root causes behind performance gaps and define strategic priorities.",
+      "Identify root causes behind performance gaps and prioritise strategic levers.",
     bullets: [
-      "Root Cause Analysis",
-      "Maturity Assessment & Benchmarking",
-      "Statistical Significance Testing",
-      "Transformation Roadmap",
+      "Root cause analysis",
+      "Maturity benchmarking",
+      "Significance testing",
+      "Transformation roadmap",
     ],
   },
   {
     num: "03",
-    title: "Design & Redesign",
+    title: "Design",
+    icon: "PenTool",
     summary:
       "Design future-ready systems, processes and service models.",
     bullets: [
-      "Future-State Journey Maps",
-      "Service Excellence Standards & SOPs",
-      "Governance Framework",
-      "Outcome Measurement Model",
+      "Future-state journey maps",
+      "SOPs & service standards",
+      "Governance framework",
+      "Outcome measurement model",
     ],
   },
   {
     num: "04",
-    title: "Implement & Sustain",
+    title: "Implement",
+    icon: "Rocket",
     summary:
-      "Embed change through training, governance and capability building.",
+      "Roll out changes across teams, systems and patient touchpoints with rigor.",
     bullets: [
-      "Capability Building Academy",
-      "Change Management",
-      "Performance Reviews",
-      "Sustainable Culture Transformation",
+      "Pilot & scale playbooks",
+      "Process change management",
+      "System & workflow updates",
+      "Stakeholder alignment",
+    ],
+  },
+  {
+    num: "05",
+    title: "Train",
+    icon: "GraduationCap",
+    summary:
+      "Build the capability — clinical, behavioural and leadership — that sustains change.",
+    bullets: [
+      "Capability building academy",
+      "Soft-skill & leadership programs",
+      "Train-the-trainer certification",
+      "Custom learning journeys",
+    ],
+  },
+  {
+    num: "06",
+    title: "Sustain",
+    icon: "Repeat",
+    summary:
+      "Embed governance, performance reviews and culture so improvement compounds.",
+    bullets: [
+      "Performance reviews",
+      "Culture & engagement loops",
+      "Quality dashboards",
+      "Continuous improvement cycles",
     ],
   },
 ];
 
+// Six core services
 export const SERVICES = [
   {
-    key: "consulting",
-    title: "Healthcare Consulting & Transformation",
+    key: "transformation",
+    title: "Healthcare Transformation & Operational Excellence",
+    icon: "ShieldCheck",
     blurb:
-      "Patient journey mapping, service excellence frameworks, operational excellence, change management.",
+      "End-to-end transformation across OPD, IPD, ER and discharge — patient journey mapping, service-excellence frameworks, process redesign and operational efficiency.",
     items: [
-      "Patient Journey Mapping",
-      "Service Excellence Frameworks",
-      "Operational Excellence",
-      "Process Optimization",
-      "Change Management",
-      "Quality Improvement Programs",
+      "Patient journey mapping",
+      "Operational excellence",
+      "Process optimisation",
+      "Change management",
+      "Service-excellence frameworks",
     ],
   },
   {
     key: "analytics",
-    title: "Healthcare Analytics & Data Intelligence",
+    title: "Clinical & Business Analytics",
+    icon: "BarChart3",
     blurb:
-      "Clinical, business and patient experience analytics — including IVF & reproductive analytics.",
+      "Clinical, IVF, business and patient experience analytics — converting healthcare data into decisions, dashboards and benchmarks.",
     items: [
-      "Clinical Analytics",
-      "IVF & Reproductive Analytics",
-      "Business Analytics",
-      "Patient Experience Analytics",
-      "Predictive Analytics",
-      "NARI / ISAR / ESHRE Benchmarking",
+      "Clinical analytics",
+      "IVF & reproductive analytics",
+      "Business analytics",
+      "Predictive analytics",
+      "NARI / ISAR / ESHRE benchmarking",
     ],
   },
   {
     key: "quality",
-    title: "Quality, Compliance & Accreditation",
+    title: "Quality & Accreditation Readiness",
+    icon: "BadgeCheck",
     blurb:
-      "NABH and JCI readiness, audits, documentation reviews, quality indicator monitoring.",
+      "NABH and JCI readiness, clinical audits, documentation reviews and quality indicator monitoring — built to pass audits and improve outcomes.",
     items: [
-      "NABH Readiness",
-      "JCI Support",
-      "Clinical Audits",
-      "Documentation Reviews",
-      "Quality Indicator Monitoring",
-      "Mock Audits & Gap Assessments",
+      "NABH readiness",
+      "JCI support",
+      "Clinical audits",
+      "Documentation reviews",
+      "Mock audits & gap assessments",
     ],
   },
   {
-    key: "academy",
-    title: "Healthcare Training Academy",
+    key: "leadership",
+    title: "Leadership & Capability Development",
+    icon: "GraduationCap",
     blurb:
-      "Scientific knowledge, soft skills, leadership and train-the-trainer programs.",
+      "Behavioural, scientific and leadership programs that turn frontline teams into a transformation engine — including train-the-trainer certification.",
     items: [
-      "Scientific Knowledge Programs",
-      "Soft Skills Excellence",
-      "Leadership Development",
-      "Sales & Conversion Excellence",
-      "Train-the-Trainer Certification",
-      "Customized Learning Journeys",
+      "Leadership development",
+      "Behavioural & soft-skill programs",
+      "Sales & conversion excellence",
+      "Train-the-trainer certification",
+      "Customized learning journeys",
+    ],
+  },
+  {
+    key: "experience",
+    title: "Patient Experience Improvement",
+    icon: "HeartHandshake",
+    blurb:
+      "Diagnose, design and embed a patient-first culture — NPS lift, complaint reduction and emotionally intelligent service touchpoints.",
+    items: [
+      "Patient journey redesign",
+      "NPS & complaint analytics",
+      "Counselling excellence",
+      "Service recovery frameworks",
+      "Experience benchmarking",
+    ],
+  },
+  {
+    key: "dashboards",
+    title: "Performance Dashboards & Decision Support",
+    icon: "LineChart",
+    blurb:
+      "Decision-grade dashboards and embedded analytics partnership — KPIs, leadership reviews and statistical rigor on tap.",
+    items: [
+      "KPI architecture",
+      "Leadership dashboards",
+      "Embedded analytics support",
+      "Statistical & trend reporting",
+      "Quarterly performance reviews",
     ],
   },
 ];
 
+// Six industries
 export const INDUSTRIES = [
-  "IVF Centres",
-  "Fertility Clinics",
-  "Multispecialty Hospitals",
-  "Specialty Hospitals",
-  "Diagnostic Chains",
-  "Wellness Centres",
-  "Healthcare Startups",
-  "Medical Device Companies",
-  "Pharmaceutical Organizations",
+  {
+    name: "Hospitals",
+    icon: "Building2",
+    blurb: "Multispecialty & specialty — operational excellence, NABH readiness and leadership.",
+  },
+  {
+    name: "IVF & Fertility Clinics",
+    icon: "Sparkles",
+    blurb: "Cycle analytics, conversion optimisation and ISAR/ESHRE-aligned reporting.",
+  },
+  {
+    name: "Diagnostic Chains",
+    icon: "Microscope",
+    blurb: "Throughput, TAT reduction and quality indicator monitoring at scale.",
+  },
+  {
+    name: "Wellness Organizations",
+    icon: "Leaf",
+    blurb: "Service design, customer centricity and experience benchmarking.",
+  },
+  {
+    name: "Healthcare Startups",
+    icon: "Rocket",
+    blurb: "Operating model design, KPI architecture and scale-up readiness.",
+  },
+  {
+    name: "Pharmaceutical Companies",
+    icon: "FlaskConical",
+    blurb: "Capability building, behavioural training and field-force excellence.",
+  },
 ];
 
 export const ENGAGEMENT_MODELS = [
-  {
-    title: "Diagnostic Assessment",
-    body: "A focused baseline study of patient experience, operations and culture.",
-  },
-  {
-    title: "Transformation Roadmap",
-    body: "Strategic blueprint translating insight into prioritised, measurable change.",
-  },
-  {
-    title: "Capability Building Programs",
-    body: "Structured learning journeys for leaders, managers and frontline staff.",
-  },
-  {
-    title: "Retainer Consulting",
-    body: "Ongoing advisory for quality, operations and patient experience leadership.",
-  },
-  {
-    title: "Analytics Support",
-    body: "Embedded analytics partnership for KPIs, dashboards and statistical rigor.",
-  },
-  {
-    title: "Long-Term Partnership",
-    body: "End-to-end transformation across multiple cycles and outcomes.",
-  },
+  { title: "Diagnostic Assessment", body: "A focused baseline study of patient experience, operations and culture." },
+  { title: "Transformation Roadmap", body: "Strategic blueprint translating insight into prioritised, measurable change." },
+  { title: "Capability Building Programs", body: "Structured learning journeys for leaders, managers and frontline staff." },
+  { title: "Retainer Consulting", body: "Ongoing advisory for quality, operations and patient experience leadership." },
+  { title: "Analytics Support", body: "Embedded analytics partnership for KPIs, dashboards and statistical rigor." },
+  { title: "Long-Term Partnership", body: "End-to-end transformation across multiple cycles and outcomes." },
 ];
 
-export const OUTCOMES = [
+// Business impact
+export const IMPACT = [
+  { stat: "+38%", label: "Improvement in patient satisfaction" },
+  { stat: "+25%", label: "Operational efficiency gains" },
   { stat: "20–40%", label: "Reduction in patient complaints" },
-  { stat: "↑ NPS", label: "Net promoter score lift" },
-  { stat: "↑ Ops", label: "Operational efficiency gains" },
-  { stat: "↑ Skills", label: "Higher team capability & engagement" },
-  { stat: "↑ Leaders", label: "Stronger leadership effectiveness" },
-  { stat: "Evidence", label: "Data-driven decision making" },
+  { stat: "↑ NABH", label: "Stronger quality performance" },
+  { stat: "+45%", label: "Stronger leadership capability" },
+  { stat: "3×", label: "Faster data-driven decisions" },
+];
+
+// Why EVARA — 6 differentiators
+export const WHY_EVARA = [
+  {
+    title: "Healthcare-focused expertise",
+    body: "Built by clinicians, analysts and operators with deep healthcare DNA — not generalist consultants.",
+    icon: "Stethoscope",
+  },
+  {
+    title: "Data-driven approach",
+    body: "Every recommendation is grounded in statistically validated baselines and outcome metrics.",
+    icon: "BarChart3",
+  },
+  {
+    title: "Customized solutions",
+    body: "Frameworks are tailored to your organisation, specialty mix and stage of maturity.",
+    icon: "Settings2",
+  },
+  {
+    title: "Measurable outcomes",
+    body: "We agree the KPIs before we begin — and we track them through to sustained change.",
+    icon: "Target",
+  },
+  {
+    title: "End-to-end implementation",
+    body: "We do not stop at recommendations. We walk alongside through pilot, scale and sustain.",
+    icon: "Workflow",
+  },
+  {
+    title: "Sustainable capability",
+    body: "Engagements are designed to leave behind capability, not dependency — your team owns it next time.",
+    icon: "Sprout",
+  },
 ];
 
 export const TEAM = [
@@ -218,12 +323,12 @@ export const TIME_SLOTS = [
 ];
 
 export const SERVICE_OPTIONS = [
-  "Healthcare Consulting & Transformation",
-  "Healthcare Analytics & Data Intelligence",
-  "Quality, Compliance & Accreditation",
-  "Healthcare Training Academy",
-  "Diagnostic Assessment",
-  "Long-Term Partnership",
+  "Healthcare Transformation & Operational Excellence",
+  "Clinical & Business Analytics",
+  "Quality & Accreditation Readiness",
+  "Leadership & Capability Development",
+  "Patient Experience Improvement",
+  "Performance Dashboards & Decision Support",
   "Other / Not Sure",
 ];
 

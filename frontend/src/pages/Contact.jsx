@@ -36,8 +36,8 @@ export default function Contact() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-5">
             <div className="eyebrow">Contact</div>
-            <h1 className="font-display font-extrabold text-4xl md:text-5xl mt-5 leading-tight">
-              We’d love to <span className="text-[var(--evara-primary)]">hear from you.</span>
+            <h1 className="font-serif text-4xl md:text-5xl mt-5 leading-tight">
+              We’d love to <em className="not-italic text-[var(--evara-primary)] font-medium">hear from you.</em>
             </h1>
             <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">
               For partnership enquiries, capability building programs, media or general questions — drop us a note. We respond within one business day.
