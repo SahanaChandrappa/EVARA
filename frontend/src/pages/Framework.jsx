@@ -13,8 +13,8 @@ export default function Framework() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-end">
           <div className="md:col-span-7">
             <div className="eyebrow">The HETS Framework</div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-              Healthcare Excellence Transformation Suite.
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+              Healthcare Excellence <span className="text-[var(--evara-primary)]">Transformation Suite.</span>
             </h1>
             <p className="mt-7 text-lg text-[var(--evara-text-2)] leading-relaxed max-w-2xl">
               HETS is our operating system for healthcare transformation — a four-phase methodology that converts assessment data into measurable, sustained change.

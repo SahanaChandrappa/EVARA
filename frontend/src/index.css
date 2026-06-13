@@ -1,25 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --evara-bg: #F7F7F4;
+    --evara-bg: #FFFFFF;
     --evara-bg-2: #FFFFFF;
-    --evara-bg-3: #EAECE8;
+    --evara-bg-3: #F1F4EC;
     --evara-pista: #DCE7C5;
     --evara-pista-2: #C7D6A8;
     --evara-pista-deep: #8FA76E;
-    --evara-primary: #3A5A3F;
+    --evara-primary: #234D2E;
+    --evara-primary-2: #2F6B3B;
     --evara-secondary: #88A088;
     --evara-accent: #C2CCC2;
-    --evara-text: #1F2A21;
+    --evara-text: #14241A;
     --evara-text-2: #4B5A4D;
     --evara-muted: #8A9A8B;
-    --evara-border: #D5DBCF;
-    --evara-hover: #2F4833;
+    --evara-border: #DDE3D6;
+    --evara-hover: #14351C;
 }
 
 html, body, #root {
@@ -43,6 +45,11 @@ body {
 .font-serif {
     font-family: 'Playfair Display', Georgia, serif;
     letter-spacing: -0.01em;
+}
+
+.font-display {
+    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.025em;
 }
 
 .font-body {
@@ -77,10 +84,10 @@ body {
 }
 
 .glass-nav {
-    background: rgba(247, 247, 244, 0.86);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom: 1px solid rgba(213, 219, 207, 0.6);
+    border-bottom: 1px solid rgba(221, 227, 214, 0.7);
 }
 
 .bg-pista-soft { background: var(--evara-pista); }

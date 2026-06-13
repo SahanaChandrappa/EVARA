@@ -22,34 +22,34 @@ export default function Navbar() {
 
   return (
     <header className="glass-nav sticky top-0 z-50" data-testid="site-navbar">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3" data-testid="nav-logo-link">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 h-24 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-4" data-testid="nav-logo-link">
           <img
             src={EVARA.logoUrl}
             alt="EVARA logo"
-            className="h-12 w-12 object-contain"
+            className="h-16 w-16 object-contain"
           />
-          <div className="leading-tight">
-            <div className="font-serif text-xl" style={{ color: "var(--evara-primary)" }}>
+          <div className="leading-tight hidden sm:block">
+            <div className="font-serif text-2xl md:text-3xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
               EVARA
             </div>
-            <div className="text-[10px] tracking-[0.18em] uppercase text-[var(--evara-text-2)]">
-              Healthcare Excellence
+            <div className="text-[10px] tracking-[0.16em] uppercase text-[var(--evara-text-2)] mt-0.5">
+              {EVARA.tagline}
             </div>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}-link`}
               className={({ isActive }) =>
-                "text-[12px] uppercase tracking-[0.16em] font-semibold transition-colors " +
+                "relative text-sm font-semibold transition-colors py-1 " +
                 (isActive
-                  ? "text-[var(--evara-primary)]"
-                  : "text-[var(--evara-text)] hover:text-[var(--evara-pista-deep)]")
+                  ? "text-[var(--evara-primary)] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[var(--evara-primary)]"
+                  : "text-[var(--evara-text)] hover:text-[var(--evara-primary)]")
               }
             >
               {n.label}
@@ -74,7 +74,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-[var(--evara-border)] bg-[var(--evara-bg)]">
+        <div className="lg:hidden border-t border-[var(--evara-border)] bg-white">
           <div className="px-6 py-6 flex flex-col gap-4">
             {NAV.map((n) => (
               <NavLink
@@ -82,7 +82,7 @@ export default function Navbar() {
                 to={n.to}
                 data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}-link`}
                 className={({ isActive }) =>
-                  "text-sm uppercase tracking-[0.14em] font-semibold " +
+                  "text-sm font-semibold " +
                   (isActive
                     ? "text-[var(--evara-primary)]"
                     : "text-[var(--evara-text)]")

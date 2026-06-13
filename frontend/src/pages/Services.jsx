@@ -10,8 +10,9 @@ export default function Services() {
       <section className="section-pad" data-testid="services-hero">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Services</div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Four practices. Modular by design. Outcomes by default.
+          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+            Four practices. Modular by design.<br />
+            <span className="text-[var(--evara-primary)]">Outcomes by default.</span>
           </h1>
           <p className="mt-7 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
             Engage one service to solve a focused problem — or combine them for an end-to-end transformation under the HETS framework.

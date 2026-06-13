@@ -22,8 +22,8 @@ export default function Industries() {
       <section className="section-pad" data-testid="industries-hero">
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Industries we serve</div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Built for healthcare — across the spectrum.
+          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+            Built for healthcare — <span className="text-[var(--evara-primary)]">across the spectrum.</span>
           </h1>
           <p className="mt-7 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
             From single-specialty IVF centres to multi-location hospital networks, EVARA’s methodology adapts to the realities of each context — clinical, cultural and commercial.
