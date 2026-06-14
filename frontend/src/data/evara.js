@@ -14,10 +14,10 @@ export const EVARA = {
   logoUrl:
     "https://customer-assets.emergentagent.com/job_eb045582-601e-4c8b-b9dc-5bb3f5ba0559/artifacts/s8tgajpa_EVARA%20LOGO%20HD.png",
   contact: {
-    email: "contact@evara.in",
-    phone: "+91 99999 00000",
+    email: "enquiry@evara.solutions",
+    phone: "+91 80882 37915",
     address: "Bengaluru, Karnataka, India",
-    linkedin: "https://www.linkedin.com",
+    linkedin: "https://www.linkedin.com/company/122873954/",
   },
 };
 
