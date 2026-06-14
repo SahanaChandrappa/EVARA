@@ -313,8 +313,7 @@ export const TEAM = [
     name: "Ms. Sahana Chandrappa",
     role: "Biostatistician & Healthcare Analytics Professional",
     bio: "3+ years of experience in clinical research, IVF analytics and healthcare reporting. Brings data intelligence and analytical rigor to every engagement.",
-    image:
-      "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/pbn8g76r_52cd911b-3697-4d3e-ae8e-7f3e6ec17e6d.jpeg",
+    image: "/team/sahana_blurred.jpg",
   },
 ];
 
