@@ -289,11 +289,18 @@ export const WHY_EVARA = [
 
 export const TEAM = [
   {
-    name: "Dr. Monu Jain",
-    role: "Healthcare Transformation Specialist",
-    bio: "Extensive experience across hospitals, IVF centres and healthcare organizations. Specialises in patient experience transformation, operational excellence and organisational development.",
+    name: "Dr. Monu Jain, PhD",
+    role: "Healthcare Operations & Customer Experience Leader",
+    bio: "PhD with 17+ years of experience in healthcare quality, accreditation, digital transformation and patient engagement. Specialises in NABH/JCI standards, clinical workflows, team leadership, scientific training and customer experience — helping healthcare organisations deliver exceptional patient experiences alongside operational excellence.",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&w=800&q=80",
+  },
+  {
+    name: "Manroop Singh",
+    role: "Head of Strategic Partnerships",
+    bio: "17+ years building strategic relationships and driving transformational growth across industries. At EVARA, leads collaborations with healthcare organisations and ecosystem partners — translating vision into action through a relationship-first approach that advances patient experience, quality and workforce capability.",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&w=800&q=80",
   },
   {
     name: "Ms. Shalini Sachdeva",

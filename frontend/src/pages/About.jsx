@@ -87,7 +87,7 @@ export default function About() {
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
             Meet the team — <em className="not-italic text-[var(--evara-primary)] font-medium">senior on every engagement.</em>
           </h2>
-          <div className="grid md:grid-cols-3 gap-5 mt-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
             {TEAM.map((t, i) => (
               <div key={t.name} className="card-evara overflow-hidden" data-testid={`about-team-card-${i}`}>
                 <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--evara-bg-mint)]">
