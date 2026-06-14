@@ -300,7 +300,7 @@ export const TEAM = [
     role: "Head of Strategic Partnerships",
     bio: "17+ years building strategic relationships and driving transformational growth across industries. At EVARA, leads collaborations with healthcare organisations and ecosystem partners — translating vision into action through a relationship-first approach that advances patient experience, quality and workforce capability.",
     image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&w=800&q=80",
+      "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/pbn8g76r_52cd911b-3697-4d3e-ae8e-7f3e6ec17e6d.jpeg",
   },
   {
     name: "Ms. Shalini Sachdeva",
@@ -314,7 +314,7 @@ export const TEAM = [
     role: "Biostatistician & Healthcare Analytics Professional",
     bio: "3+ years of experience in clinical research, IVF analytics and healthcare reporting. Brings data intelligence and analytical rigor to every engagement.",
     image:
-      "https://images.pexels.com/photos/12931653/pexels-photo-12931653.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/3p5dbfoi_WhatsApp%20Image%202026-06-14%20at%2012.00.59%20PM.jpeg",
   },
 ];
 
