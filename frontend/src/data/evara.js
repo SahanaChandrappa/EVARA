@@ -17,7 +17,7 @@ export const EVARA = {
     email: "enquiry@evara.solutions",
     phone: "+91 80882 37915",
     address: "Bengaluru, Karnataka, India",
-    linkedin: "https://www.linkedin.com/company/122873954/",
+    linkedin: "https://www.linkedin.com/company/evara-healthcare-consultancy/",
   },
 };
 
