@@ -293,7 +293,7 @@ export const TEAM = [
     role: "Healthcare Operations & Customer Experience Leader",
     bio: "PhD with 17+ years of experience in healthcare quality, accreditation, digital transformation and patient engagement. Specialises in NABH/JCI standards, clinical workflows, team leadership, scientific training and customer experience — helping healthcare organisations deliver exceptional patient experiences alongside operational excellence.",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&w=800&q=80",
+      "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/o8h2vu7j_WhatsApp%20Image%202026-06-15%20at%204.49.27%20PM.jpeg",
   },
   {
     name: "Manroop Singh",
