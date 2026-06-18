@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Activity, Building2, BadgeCheck } from "lucide-react";
+import { ArrowRight, Activity, Building2, BadgeCheck, Rocket } from "lucide-react";
 
 import SiteLayout from "@/components/SiteLayout";
 
@@ -35,6 +35,16 @@ const CASES = [
     statLabel: "Sites accredited",
     icon: BadgeCheck,
   },
+  {
+    to: "/case-studies/startup",
+    eyebrow: "Leadership Development · Performance Dashboards",
+    sector: "Home-care Startup · Series A · 14 cities",
+    title:
+      "Building a performance culture and decision-grade reporting for a rapidly scaling home-care brand.",
+    stat: "Series B",
+    statLabel: "Raised post-engagement",
+    icon: Rocket,
+  },
 ];
 
 export default function CaseStudies() {
@@ -53,7 +63,7 @@ export default function CaseStudies() {
       </section>
 
       <section className="section-pad pt-16" data-testid="case-studies-list">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {CASES.map((c, i) => {
             const Icon = c.icon;
             return (
@@ -91,12 +101,12 @@ export default function CaseStudies() {
       <section className="section-pad pt-16" data-testid="case-studies-cta">
         <div className="max-w-6xl mx-auto glass-card p-10 md:p-14 flex flex-col md:flex-row gap-8 items-center justify-between">
           <div>
-            <div className="eyebrow">Coming up next</div>
+            <div className="eyebrow">Let’s talk</div>
             <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-              More case studies coming soon — <em className="not-italic text-[var(--evara-primary)] font-medium">check back shortly.</em>
+              Interested in working with EVARA?
             </h2>
             <p className="mt-4 text-[var(--evara-text-2)] max-w-xl leading-relaxed">
-              We are publishing additional engagements across hospitals, diagnostics and wellness — covering quality, leadership and patient-experience transformation.
+              Every engagement is tailored to your organisation’s clinical, operational and commercial reality.
             </p>
           </div>
           <Link to="/contact" className="btn-primary" data-testid="case-studies-cta-btn">
