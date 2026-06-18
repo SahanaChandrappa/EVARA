@@ -13,6 +13,8 @@ import Contact from "@/pages/Contact";
 import BookConsultation from "@/pages/BookConsultation";
 import Admin from "@/pages/Admin";
 import CaseStudies from "@/pages/CaseStudies";
+import CaseStudyIVF from "@/pages/CaseStudyIVF";
+import CaseStudyHospital from "@/pages/CaseStudyHospital";
 
 const pageVariants = {
   initial: { opacity: 0, y: 24, filter: "blur(6px)" },
@@ -55,6 +57,8 @@ function AnimatedRoutes() {
         <Route path="/framework" element={<Page><Framework /></Page>} />
         <Route path="/industries" element={<Page><Industries /></Page>} />
         <Route path="/case-studies" element={<Page><CaseStudies /></Page>} />
+        <Route path="/case-studies/ivf" element={<Page><CaseStudyIVF /></Page>} />
+        <Route path="/case-studies/hospital" element={<Page><CaseStudyHospital /></Page>} />
         <Route path="/contact" element={<Page><Contact /></Page>} />
         <Route path="/book" element={<Page><BookConsultation /></Page>} />
         <Route path="/admin" element={<Page><Admin /></Page>} />
