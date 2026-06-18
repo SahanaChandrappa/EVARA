@@ -62,7 +62,7 @@ export default function About() {
         <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Why EVARA</div>
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-            A consulting partner — <em className="not-italic text-[var(--evara-primary)] font-medium">not a vendor.</em>
+            A consulting partner. <em className="not-italic text-[var(--evara-primary)] font-medium">not a vendor.</em>
           </h2>
           <div className="grid md:grid-cols-2 gap-5 mt-12">
             {WHY_EVARA.map((w, i) => (
@@ -85,7 +85,7 @@ export default function About() {
         <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Leadership</div>
           <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-            Meet the team — <em className="not-italic text-[var(--evara-primary)] font-medium">senior on every engagement.</em>
+            Meet the team. <em className="not-italic text-[var(--evara-primary)] font-medium">senior on every engagement.</em>
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
             {TEAM.map((t, i) => (

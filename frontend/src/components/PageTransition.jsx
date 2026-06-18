@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 /**
  * Premium page-transition curtain.
  * On every route change, a sage gradient panel sweeps up from the bottom,
- * briefly shows the EVARA mark, then sweeps out to the top — revealing
+ * briefly shows the EVARA mark, then sweeps out to the top, revealing
  * the next page underneath.
  */
 export default function PageTransition() {

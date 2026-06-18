@@ -10,7 +10,7 @@ const CASES = [
     eyebrow: "Clinical Analytics · Performance Dashboards",
     sector: "IVF & Fertility · 4-Centre Network",
     title:
-      "From unstructured EMR data to a live multi-centre IVF analytics platform — driving an 18% lift in clinical pregnancy rates.",
+      "From unstructured EMR data to a live multi-centre IVF analytics platform, driving an 18% lift in clinical pregnancy rates.",
     stat: "+18%",
     statLabel: "Clinical pregnancy rate",
     icon: Activity,
@@ -30,7 +30,7 @@ const CASES = [
     eyebrow: "Quality & Accreditation · Leadership Development",
     sector: "Diagnostic Chain · 12 sites · Maharashtra",
     title:
-      "NABH accreditation across 12 sites in 9 months — after two previously failed attempts.",
+      "NABH accreditation across 12 sites in 9 months, after two previously failed attempts.",
     stat: "12/12",
     statLabel: "Sites accredited",
     icon: BadgeCheck,
@@ -57,7 +57,7 @@ export default function CaseStudies() {
             Real engagements. <em className="not-italic text-[var(--evara-primary)] font-medium">Measured outcomes.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            A look inside how EVARA partners with healthcare leaders — from baseline assessment to live dashboards and sustained transformation. Open any case study to explore the data behind the result.
+            A look inside how EVARA partners with healthcare leaders, from baseline assessment to live dashboards and sustained transformation. Open any case study to explore the data behind the result.
           </p>
         </div>
       </section>

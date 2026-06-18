@@ -184,7 +184,7 @@ function NABHCaseStudy() {
           Diagnostic Chain · Maharashtra · 12 locations
         </div>
         <div style={{ fontSize: 22, fontWeight: 500, lineHeight: 1.4, marginBottom: 20 }}>
-          NABH accreditation across 12 sites in 9 months —<br />after two failed attempts
+          NABH accreditation across 12 sites in 9 months.<br />after two failed attempts
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           <div>
@@ -196,7 +196,7 @@ function NABHCaseStudy() {
           <div>
             <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: C.textMuted, marginBottom: 6 }}>What EVARA did</div>
             <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.65 }}>
-              Ran a structured gap assessment across all 12 locations. Standardised documentation and SOPs organisation-wide. Delivered a train-the-trainer programme certifying 24 internal quality champions — two per site. Ran two mock audits in the final quarter to stress-test readiness and embed audit-day confidence across teams.
+              Ran a structured gap assessment across all 12 locations. Standardised documentation and SOPs organisation-wide. Delivered a train-the-trainer programme certifying 24 internal quality champions, two per site. Ran two mock audits in the final quarter to stress-test readiness and embed audit-day confidence across teams.
             </div>
           </div>
         </div>
@@ -227,7 +227,7 @@ function NABHCaseStudy() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
-        <ChartCard title="Quality scores by domain — before vs after (%)">
+        <ChartCard title="Quality scores by domain, before vs after (%)">
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={filteredDomainData} barCategoryGap="30%">
               <CartesianGrid strokeDasharray="3 3" stroke={C.border} vertical={false} />
@@ -263,7 +263,7 @@ function NABHCaseStudy() {
           ))}
         </ChartCard>
 
-        <ChartCard title="Overall readiness score — 9-month journey (%)">
+        <ChartCard title="Overall readiness score, 9-month journey (%)">
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={readinessTrend}>
               <CartesianGrid strokeDasharray="3 3" stroke={C.border} vertical={false} />
@@ -312,10 +312,10 @@ function NABHCaseStudy() {
         <SectionLabel>Key insights</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[
-            "The two previous failures were rooted in documentation gaps — not clinical quality. Standardising SOPs alone raised audit scores by 28 points on average",
+            "The two previous failures were rooted in documentation gaps, not clinical quality. Standardising SOPs alone raised audit scores by 28 points on average",
             "Certifying 2 quality champions per site created internal accountability and eliminated dependency on external consultants for ongoing compliance",
-            "Mock audits in months 8 and 9 surfaced 14 critical gaps that were remediated before the real audit — zero critical findings on audit day",
-            "All 12 sites cleared in a single audit cycle — the first time in the group's history. Incident reporting compliance held at 89% three months post-accreditation",
+            "Mock audits in months 8 and 9 surfaced 14 critical gaps that were remediated before the real audit, zero critical findings on audit day",
+            "All 12 sites cleared in a single audit cycle, the first time in the group's history. Incident reporting compliance held at 89% three months post-accreditation",
           ].map((text, i) => (
             <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 0", borderBottom: `1px solid ${C.grayLight}` }}>
               <div style={{ width: 6, height: 6, borderRadius: "50%", background: C.green, marginTop: 5, flexShrink: 0 }} />
@@ -342,7 +342,7 @@ export default function CaseStudyNABH() {
           </Link>
           <div className="eyebrow mt-6">Case Study · NABH Accreditation</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            12-site diagnostic chain — <em className="not-italic text-[var(--evara-primary)] font-medium">NABH accredited in 9 months.</em>
+            12-site diagnostic chain. <em className="not-italic text-[var(--evara-primary)] font-medium">NABH accredited in 9 months.</em>
           </h1>
         </div>
       </section>
@@ -354,7 +354,7 @@ export default function CaseStudyNABH() {
           <div>
             <div className="eyebrow">Targeting accreditation?</div>
             <h2 className="font-serif text-2xl md:text-4xl mt-4 leading-tight">
-              Map your NABH journey — <em className="not-italic text-[var(--evara-primary)] font-medium">with confidence.</em>
+              Map your NABH journey. <em className="not-italic text-[var(--evara-primary)] font-medium">with confidence.</em>
             </h2>
           </div>
           <Link to="/contact" className="btn-primary" data-testid="case-nabh-cta-btn">

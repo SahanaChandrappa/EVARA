@@ -137,7 +137,7 @@ export default function Admin() {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
               <div className="eyebrow">Admin</div>
-              <h1 className="font-serif text-3xl md:text-5xl mt-3 leading-tight">EVARA — Inbox</h1>
+              <h1 className="font-serif text-3xl md:text-5xl mt-3 leading-tight">Inbox</h1>
               <p className="mt-2 text-sm text-[var(--evara-text-2)]">Consultation requests and contact submissions.</p>
             </div>
             <div className="flex items-center gap-3">

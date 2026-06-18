@@ -6,11 +6,11 @@ export const EVARA = {
   heroSubhead:
     "Healthcare transformation, analytics, quality, and capability-building for hospitals, IVF centres, fertility clinics, diagnostics, wellness organizations, and healthcare startups.",
   mission:
-    "EVARA helps healthcare organisations turn data, training and quality initiatives into measurable, sustainable improvement — partnering from assessment to implementation.",
+    "EVARA helps healthcare organisations turn data, training and quality initiatives into measurable, sustainable improvement, partnering from assessment to implementation.",
   vision:
     "To become the most trusted healthcare transformation partner across healthcare ecosystems.",
   about:
-    "EVARA (Ever Growing Excellence) is a healthcare transformation studio based in India. We partner with healthcare leaders to translate insight into measurable outcomes — combining clinical depth, analytical rigor and structured capability building. We do not stop at recommendations; we walk alongside our clients from initial assessment through implementation and sustained culture change.",
+    "EVARA (Ever Growing Excellence) is a healthcare transformation studio based in India. We partner with healthcare leaders to translate insight into measurable outcomes, combining clinical depth, analytical rigor and structured capability building. We do not stop at recommendations; we walk alongside our clients from initial assessment through implementation and sustained culture change.",
   logoUrl:
     "https://customer-assets.emergentagent.com/job_eb045582-601e-4c8b-b9dc-5bb3f5ba0559/artifacts/s8tgajpa_EVARA%20LOGO%20HD.png",
   contact: {
@@ -22,7 +22,7 @@ export const EVARA = {
 };
 
 export const VALUES = [
-  { title: "Empathy", body: "Patients and people first — always." },
+  { title: "Empathy", body: "Patients and people first, always." },
   { title: "Excellence", body: "Uncompromising standards in every engagement." },
   { title: "Integrity", body: "Honest counsel, transparent outcomes." },
   { title: "Innovation", body: "Evidence-led ideas, applied with rigor." },
@@ -89,7 +89,7 @@ export const HETS_PHASES = [
     title: "Train",
     icon: "GraduationCap",
     summary:
-      "Build the capability — clinical, behavioural and leadership — that sustains change.",
+      "Build the capability, clinical, behavioural and leadership, that sustains change.",
     bullets: [
       "Capability building academy",
       "Soft-skill & leadership programs",
@@ -119,7 +119,7 @@ export const SERVICES = [
     title: "Healthcare Transformation & Operational Excellence",
     icon: "ShieldCheck",
     blurb:
-      "End-to-end transformation across OPD, IPD, ER and discharge — patient journey mapping, service-excellence frameworks, process redesign and operational efficiency.",
+      "End-to-end transformation across OPD, IPD, ER and discharge, patient journey mapping, service-excellence frameworks, process redesign and operational efficiency.",
     items: [
       "Patient journey mapping",
       "Operational excellence",
@@ -133,7 +133,7 @@ export const SERVICES = [
     title: "Clinical & Business Analytics",
     icon: "BarChart3",
     blurb:
-      "Clinical, IVF, business and patient experience analytics — converting healthcare data into decisions, dashboards and benchmarks.",
+      "Clinical, IVF, business and patient experience analytics, converting healthcare data into decisions, dashboards and benchmarks.",
     items: [
       "Clinical analytics",
       "IVF & reproductive analytics",
@@ -147,7 +147,7 @@ export const SERVICES = [
     title: "Quality & Accreditation Readiness",
     icon: "BadgeCheck",
     blurb:
-      "NABH and JCI readiness, clinical audits, documentation reviews and quality indicator monitoring — built to pass audits and improve outcomes.",
+      "NABH and JCI readiness, clinical audits, documentation reviews and quality indicator monitoring, built to pass audits and improve outcomes.",
     items: [
       "NABH readiness",
       "JCI support",
@@ -161,7 +161,7 @@ export const SERVICES = [
     title: "Leadership & Capability Development",
     icon: "GraduationCap",
     blurb:
-      "Behavioural, scientific and leadership programs that turn frontline teams into a transformation engine — including train-the-trainer certification.",
+      "Behavioural, scientific and leadership programs that turn frontline teams into a transformation engine, including train-the-trainer certification.",
     items: [
       "Leadership development",
       "Behavioural & soft-skill programs",
@@ -175,7 +175,7 @@ export const SERVICES = [
     title: "Patient Experience Improvement",
     icon: "HeartHandshake",
     blurb:
-      "Diagnose, design and embed a patient-first culture — NPS lift, complaint reduction and emotionally intelligent service touchpoints.",
+      "Diagnose, design and embed a patient-first culture, NPS lift, complaint reduction and emotionally intelligent service touchpoints.",
     items: [
       "Patient journey redesign",
       "NPS & complaint analytics",
@@ -189,7 +189,7 @@ export const SERVICES = [
     title: "Performance Dashboards & Decision Support",
     icon: "LineChart",
     blurb:
-      "Decision-grade dashboards and embedded analytics partnership — KPIs, leadership reviews and statistical rigor on tap.",
+      "Decision-grade dashboards and embedded analytics partnership, KPIs, leadership reviews and statistical rigor on tap.",
     items: [
       "KPI architecture",
       "Leadership dashboards",
@@ -205,7 +205,7 @@ export const INDUSTRIES = [
   {
     name: "Hospitals",
     icon: "Building2",
-    blurb: "Multispecialty & specialty — operational excellence, NABH readiness and leadership.",
+    blurb: "Multispecialty & specialty, operational excellence, NABH readiness and leadership.",
   },
   {
     name: "IVF & Fertility Clinics",
@@ -253,11 +253,11 @@ export const IMPACT = [
   { stat: "3×", label: "Faster data-driven decisions" },
 ];
 
-// Why EVARA — 6 differentiators
+// Why EVARA, 6 differentiators
 export const WHY_EVARA = [
   {
     title: "Healthcare-focused expertise",
-    body: "Built by clinicians, analysts and operators with deep healthcare DNA — not generalist consultants.",
+    body: "Built by clinicians, analysts and operators with deep healthcare DNA, not generalist consultants.",
     icon: "Stethoscope",
   },
   {
@@ -272,7 +272,7 @@ export const WHY_EVARA = [
   },
   {
     title: "Measurable outcomes",
-    body: "We agree the KPIs before we begin — and we track them through to sustained change.",
+    body: "We agree the KPIs before we begin, and we track them through to sustained change.",
     icon: "Target",
   },
   {
@@ -282,7 +282,7 @@ export const WHY_EVARA = [
   },
   {
     title: "Sustainable capability",
-    body: "Engagements are designed to leave behind capability, not dependency — your team owns it next time.",
+    body: "Engagements are designed to leave behind capability, not dependency, your team owns it next time.",
     icon: "Sprout",
   },
 ];
@@ -291,14 +291,14 @@ export const TEAM = [
   {
     name: "Dr. Monu Jain, PhD",
     role: "Healthcare Operations & Customer Experience Leader",
-    bio: "PhD with 17+ years of experience in healthcare quality, accreditation, digital transformation and patient engagement. Specialises in NABH/JCI standards, clinical workflows, team leadership, scientific training and customer experience — helping healthcare organisations deliver exceptional patient experiences alongside operational excellence.",
+    bio: "PhD with 17+ years of experience in healthcare quality, accreditation, digital transformation and patient engagement. Specialises in NABH/JCI standards, clinical workflows, team leadership, scientific training and customer experience, helping healthcare organisations deliver exceptional patient experiences alongside operational excellence.",
     image:
       "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/o8h2vu7j_WhatsApp%20Image%202026-06-15%20at%204.49.27%20PM.jpeg",
   },
   {
     name: "Manroop Singh",
     role: "Head of Strategic Partnerships",
-    bio: "17+ years building strategic relationships and driving transformational growth across industries. At EVARA, leads collaborations with healthcare organisations and ecosystem partners — translating vision into action through a relationship-first approach that advances patient experience, quality and workforce capability.",
+    bio: "17+ years building strategic relationships and driving transformational growth across industries. At EVARA, leads collaborations with healthcare organisations and ecosystem partners, translating vision into action through a relationship-first approach that advances patient experience, quality and workforce capability.",
     image:
       "https://customer-assets.emergentagent.com/job_wellness-hub-1604/artifacts/3p5dbfoi_WhatsApp%20Image%202026-06-14%20at%2012.00.59%20PM.jpeg",
   },

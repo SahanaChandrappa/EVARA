@@ -14,10 +14,10 @@ export default function Industries() {
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Who we serve</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Built for healthcare — <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
+            Built for healthcare. <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            From single-specialty IVF centres to multi-location hospital networks, diagnostic chains and high-growth healthcare startups — EVARA’s methodology adapts to your clinical, cultural and commercial reality.
+            From single-specialty IVF centres to multi-location hospital networks, diagnostic chains and high-growth healthcare startups, EVARA’s methodology adapts to your clinical, cultural and commercial reality.
           </p>
         </div>
       </section>

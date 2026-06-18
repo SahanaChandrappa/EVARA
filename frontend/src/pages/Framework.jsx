@@ -18,7 +18,7 @@ export default function Framework() {
             <em className="not-italic text-[var(--evara-primary)] font-medium">Implement · Train · Sustain.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] leading-relaxed max-w-3xl">
-            EVARA’s six-phase framework is our operating system for healthcare transformation — converting assessment data into measurable, sustained change across people, process and patient experience.
+            EVARA’s six-phase framework is our operating system for healthcare transformation, converting assessment data into measurable, sustained change across people, process and patient experience.
           </p>
         </div>
       </section>

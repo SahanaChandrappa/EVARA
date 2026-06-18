@@ -162,7 +162,7 @@ function StartupCaseStudy() {
           <div>
             <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: C.textMuted, marginBottom: 6 }}>Challenge</div>
             <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.65 }}>
-              Rapid expansion across 14 cities had outpaced the organisation's management infrastructure. City leads were making decisions reactively, KPIs were undefined across clinical, operations and commercial functions, and the leadership team was flying blind — with a Series B raise on the horizon and no investor-grade reporting in place.
+              Rapid expansion across 14 cities had outpaced the organisation's management infrastructure. City leads were making decisions reactively, KPIs were undefined across clinical, operations and commercial functions, and the leadership team was flying blind, with a Series B raise on the horizon and no investor-grade reporting in place.
             </div>
           </div>
           <div>
@@ -191,7 +191,7 @@ function StartupCaseStudy() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
-        <ChartCard title="Leadership capability scores by skill area — before vs after (%)">
+        <ChartCard title="Leadership capability scores by skill area, before vs after (%)">
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={filteredCapability} barCategoryGap="30%">
               <CartesianGrid strokeDasharray="3 3" stroke={C.border} vertical={false} />
@@ -205,7 +205,7 @@ function StartupCaseStudy() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="KPI tracking coverage by function — before vs after (%)">
+        <ChartCard title="KPI tracking coverage by function, before vs after (%)">
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={kpiCoverageData} barCategoryGap="30%">
               <CartesianGrid strokeDasharray="3 3" stroke={C.border} vertical={false} />
@@ -271,9 +271,9 @@ function StartupCaseStudy() {
         <SectionLabel>Key insights</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[
-            "Data literacy was the most critical gap — city leads were managing teams without being able to interpret their own performance reports. This was addressed in week one of the programme",
-            "Dashboard adoption reached 100% by week 4, with city leads initiating weekly data reviews independently — without prompting from the founding team",
-            "The KPI framework directly supported the Series B pitch — investors cited the quality of operational reporting as a key factor in their conviction",
+            "Data literacy was the most critical gap, city leads were managing teams without being able to interpret their own performance reports. This was addressed in week one of the programme",
+            "Dashboard adoption reached 100% by week 4, with city leads initiating weekly data reviews independently, without prompting from the founding team",
+            "The KPI framework directly supported the Series B pitch, investors cited the quality of operational reporting as a key factor in their conviction",
             "Three months post-programme, 11 of 14 city leads had embedded monthly performance reviews into their team rhythms without EVARA involvement",
           ].map((text, i) => (
             <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 0", borderBottom: `1px solid ${C.grayLight}` }}>
@@ -301,7 +301,7 @@ export default function CaseStudyStartup() {
           </Link>
           <div className="eyebrow mt-6">Case Study · Healthcare Startup</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Series-A home-care startup — <em className="not-italic text-[var(--evara-primary)] font-medium">performance culture across 14 cities.</em>
+            Series-A home-care startup. <em className="not-italic text-[var(--evara-primary)] font-medium">performance culture across 14 cities.</em>
           </h1>
         </div>
       </section>
@@ -313,7 +313,7 @@ export default function CaseStudyStartup() {
           <div>
             <div className="eyebrow">Scaling fast?</div>
             <h2 className="font-serif text-2xl md:text-4xl mt-4 leading-tight">
-              Build the reporting and capability layer — <em className="not-italic text-[var(--evara-primary)] font-medium">before you outgrow it.</em>
+              Build the reporting and capability layer. <em className="not-italic text-[var(--evara-primary)] font-medium">before you outgrow it.</em>
             </h2>
           </div>
           <Link to="/contact" className="btn-primary" data-testid="case-startup-cta-btn">

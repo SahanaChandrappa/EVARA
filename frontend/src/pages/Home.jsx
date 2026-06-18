@@ -70,7 +70,7 @@ function Hero() {
               <div className="glass-card p-6">
                 <div className="eyebrow">Sectors</div>
                 <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6+</div>
-                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Healthcare verticals — hospitals to startups.</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Healthcare verticals, hospitals to startups.</div>
               </div>
               <div className="glass-card p-6 mt-6">
                 <div className="eyebrow">Framework</div>
@@ -109,7 +109,7 @@ function AboutSection() {
               {EVARA.about}
             </p>
             <p className="mt-5 text-[var(--evara-text-2)] leading-relaxed">
-              We turn data, training and quality initiatives into measurable, sustainable improvement — partnering with healthcare leaders from baseline assessment through implementation and culture change.
+              We turn data, training and quality initiatives into measurable, sustainable improvement, partnering with healthcare leaders from baseline assessment through implementation and culture change.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <Link to="/about" className="btn-secondary" data-testid="about-more-btn">
@@ -134,12 +134,12 @@ function FrameworkTimeline() {
           <div className="md:col-span-7">
             <Eyebrow>Transformation Framework</Eyebrow>
             <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
-              Six structured steps — <em className="not-italic text-[var(--evara-primary)] font-medium">from data to durable change.</em>
+              Six structured steps. <em className="not-italic text-[var(--evara-primary)] font-medium">from data to durable change.</em>
             </h2>
           </div>
           <div className="md:col-span-5">
             <p className="text-[var(--evara-text-2)] leading-relaxed">
-              EVARA’s six-phase methodology converts healthcare data into measurable, sustained transformation — across people, process and patient experience.
+              EVARA’s six-phase methodology converts healthcare data into measurable, sustained transformation, across people, process and patient experience.
             </p>
           </div>
         </div>
@@ -182,7 +182,7 @@ function ServicesSection() {
           </div>
           <div className="md:col-span-6">
             <p className="text-[var(--evara-text-2)] leading-relaxed">
-              From operational excellence to leadership development — engage one practice or combine all six for end-to-end transformation.
+              From operational excellence to leadership development, engage one practice or combine all six for end-to-end transformation.
             </p>
           </div>
         </div>
@@ -220,12 +220,12 @@ function WhoWeServe() {
           <div className="md:col-span-6">
             <Eyebrow>Who We Serve</Eyebrow>
             <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
-              Built for healthcare — <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
+              Built for healthcare. <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
             </h2>
           </div>
           <div className="md:col-span-6">
             <p className="text-[var(--evara-text-2)] leading-relaxed">
-              From single-specialty IVF centres to multi-location hospital networks and high-growth healthcare startups — we adapt to your clinical, cultural and commercial reality.
+              From single-specialty IVF centres to multi-location hospital networks and high-growth healthcare startups, we adapt to your clinical, cultural and commercial reality.
             </p>
           </div>
         </div>
@@ -254,7 +254,7 @@ function ImpactSection() {
           <div className="md:col-span-7">
             <Eyebrow>Business Impact</Eyebrow>
             <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
-              Measurable outcomes — <em className="not-italic text-[var(--evara-primary)] font-medium">agreed before scope.</em>
+              Measurable outcomes. <em className="not-italic text-[var(--evara-primary)] font-medium">agreed before scope.</em>
             </h2>
           </div>
           <div className="md:col-span-5">

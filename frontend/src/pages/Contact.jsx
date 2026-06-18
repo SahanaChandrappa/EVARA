@@ -40,7 +40,7 @@ export default function Contact() {
               We’d love to <em className="not-italic text-[var(--evara-primary)] font-medium">hear from you.</em>
             </h1>
             <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">
-              For partnership enquiries, capability building programs, media or general questions — drop us a note. We respond within one business day.
+              For partnership enquiries, capability building programs, media or general questions, drop us a note. We respond within one business day.
             </p>
             <div className="mt-10 space-y-5 text-sm">
               <div className="flex items-start gap-3">

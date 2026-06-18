@@ -150,7 +150,7 @@ function HospitalCaseStudy() {
           <div>
             <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: C.textMuted, marginBottom: 6 }}>Challenge</div>
             <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.65 }}>
-              Average OPD wait times had reached 74 minutes across registration, triage and consultation — well above the 45-minute benchmark. Patient complaints were rising sharply, Google ratings had slipped to 4.1, and the operations team had no real-time visibility into where bottlenecks were forming.
+              Average OPD wait times had reached 74 minutes across registration, triage and consultation, well above the 45-minute benchmark. Patient complaints were rising sharply, Google ratings had slipped to 4.1, and the operations team had no real-time visibility into where bottlenecks were forming.
             </div>
           </div>
           <div>
@@ -255,7 +255,7 @@ function HospitalCaseStudy() {
         <SectionLabel>Key insights</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[
-            "Registration was the single biggest bottleneck — manual form-filling added 22 minutes. Digital pre-registration cut this to under 5 minutes",
+            "Registration was the single biggest bottleneck, manual form-filling added 22 minutes. Digital pre-registration cut this to under 5 minutes",
             "Complaint volume dropped from 21 per week to 8 per week within 10 weeks of frontline service recovery training",
             "Real-time duty manager dashboard reduced peak-hour queue buildups by enabling live staff redeployment",
             "Google rating improvement from 4.1 to 4.6 drove a measurable uptick in new patient walk-ins in months 4 and 5",
@@ -285,7 +285,7 @@ export default function CaseStudyHospital() {
           </Link>
           <div className="eyebrow mt-6">Case Study · Hospital</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            350-bed multispecialty hospital — <em className="not-italic text-[var(--evara-primary)] font-medium">OPD wait times cut 38%.</em>
+            350-bed multispecialty hospital. <em className="not-italic text-[var(--evara-primary)] font-medium">OPD wait times cut 38%.</em>
           </h1>
         </div>
       </section>
@@ -297,7 +297,7 @@ export default function CaseStudyHospital() {
           <div>
             <div className="eyebrow">Facing similar bottlenecks?</div>
             <h2 className="font-serif text-2xl md:text-4xl mt-4 leading-tight">
-              Let’s map the right approach — <em className="not-italic text-[var(--evara-primary)] font-medium">for your hospital.</em>
+              Let’s map the right approach. <em className="not-italic text-[var(--evara-primary)] font-medium">for your hospital.</em>
             </h2>
           </div>
           <Link to="/contact" className="btn-primary" data-testid="case-hospital-cta-btn">

@@ -159,7 +159,7 @@ function IVFCaseStudy() {
         </div>
         <div style={{ fontSize: 11, color: C.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", margin: "8px 0 6px" }}>IVF &amp; Fertility Clinic Network · India (4 Centres)</div>
         <div style={{ fontSize: 22, fontWeight: 500, lineHeight: 1.4, marginBottom: 20 }}>
-          From unstructured EMR data to a live multi-centre IVF analytics platform —<br />
+          From unstructured EMR data to a live multi-centre IVF analytics platform.<br />
           driving an 18% lift in clinical pregnancy rates
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
@@ -291,9 +291,9 @@ function IVFCaseStudy() {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[
             "Bengaluru centre showed the highest post-intervention pregnancy rate at 46.6%, up from 38.2%",
-            "Good quality embryos showed 58% higher success rates — now systematically tracked across all 4 centres",
+            "Good quality embryos showed 58% higher success rates, now systematically tracked across all 4 centres",
             "Counsellor conversion improved 2.4× after data-backed consultation scripts were introduced",
-            "Monthly clinical reviews identified seasonal volume dips at Chennai — now addressed with proactive scheduling",
+            "Monthly clinical reviews identified seasonal volume dips at Chennai, now addressed with proactive scheduling",
           ].map((text, i) => (
             <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 0", borderBottom: `1px solid ${C.grayLight}` }}>
               <div style={{ width: 6, height: 6, borderRadius: "50%", background: C.green, marginTop: 5, flexShrink: 0 }} />
@@ -320,7 +320,7 @@ export default function CaseStudyIVF() {
           </Link>
           <div className="eyebrow mt-6">Case Study · IVF</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            IVF & fertility network — <em className="not-italic text-[var(--evara-primary)] font-medium">multi-centre analytics platform.</em>
+            IVF & fertility network. <em className="not-italic text-[var(--evara-primary)] font-medium">multi-centre analytics platform.</em>
           </h1>
         </div>
       </section>
@@ -332,7 +332,7 @@ export default function CaseStudyIVF() {
           <div>
             <div className="eyebrow">Want similar outcomes?</div>
             <h2 className="font-serif text-2xl md:text-4xl mt-4 leading-tight">
-              Let’s talk about your IVF network — <em className="not-italic text-[var(--evara-primary)] font-medium">data, KPIs, outcomes.</em>
+              Let’s talk about your IVF network. <em className="not-italic text-[var(--evara-primary)] font-medium">data, KPIs, outcomes.</em>
             </h2>
           </div>
           <Link to="/contact" className="btn-primary" data-testid="case-ivf-cta-btn">
