@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Activity, Building2 } from "lucide-react";
+import { ArrowRight, Activity, Building2, BadgeCheck } from "lucide-react";
 
 import SiteLayout from "@/components/SiteLayout";
 
@@ -25,6 +25,16 @@ const CASES = [
     statLabel: "OPD wait time",
     icon: Building2,
   },
+  {
+    to: "/case-studies/nabh",
+    eyebrow: "Quality & Accreditation · Leadership Development",
+    sector: "Diagnostic Chain · 12 sites · Maharashtra",
+    title:
+      "NABH accreditation across 12 sites in 9 months — after two previously failed attempts.",
+    stat: "12/12",
+    statLabel: "Sites accredited",
+    icon: BadgeCheck,
+  },
 ];
 
 export default function CaseStudies() {
@@ -43,7 +53,7 @@ export default function CaseStudies() {
       </section>
 
       <section className="section-pad pt-16" data-testid="case-studies-list">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CASES.map((c, i) => {
             const Icon = c.icon;
             return (
