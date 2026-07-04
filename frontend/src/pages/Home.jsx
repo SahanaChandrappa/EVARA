@@ -225,7 +225,7 @@ function WhoWeServe() {
           </div>
           <div className="md:col-span-6">
             <p className="text-[var(--evara-text-2)] leading-relaxed">
-              From single-specialty IVF centres to multi-location hospital networks and high-growth healthcare startups, we adapt to your clinical, cultural and commercial reality.
+              From single-specialty IVF centres to multi-specialty hospital networks and high-growth healthcare startups, we adapt to your clinical, cultural and commercial reality.
             </p>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function Industries() {
             Built for healthcare. <em className="not-italic text-[var(--evara-primary)] font-medium">across the spectrum.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            From single-specialty IVF centres to multi-location hospital networks, diagnostic chains and high-growth healthcare startups, EVARA’s methodology adapts to your clinical, cultural and commercial reality.
+            From single-specialty IVF centres to multi-specialty hospital networks, diagnostic chains and high-growth healthcare startups, EVARA’s methodology adapts to your clinical, cultural and commercial reality.
           </p>
         </div>
       </section>
