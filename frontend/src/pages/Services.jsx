@@ -62,7 +62,7 @@ export default function Services() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-baseline justify-between gap-3">
                           <div className="eyebrow" style={{ color: selected ? "var(--evara-primary)" : "var(--evara-muted)" }}>
-                            Practice · 0{i + 1}
+                            Focus Area · 0{i + 1}
                           </div>
                           <ArrowRight
                             size={14}
@@ -92,7 +92,7 @@ export default function Services() {
                   <Icon name={current.icon} size={22} />
                 </div>
                 <div>
-                  <div className="eyebrow">Practice · 0{activeIndex + 1}</div>
+                  <div className="eyebrow">Focus Area · 0{activeIndex + 1}</div>
                   <h2 className="font-serif text-2xl md:text-4xl mt-1 text-[var(--evara-primary)] leading-tight">
                     {current.title}
                   </h2>
