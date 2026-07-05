@@ -8,6 +8,10 @@ import { SERVICES, ENGAGEMENT_MODELS } from "@/data/evara";
 
 export default function Services() {
   useReveal();
+  const [active, setActive] = React.useState(SERVICES[0].key);
+  const current = SERVICES.find((s) => s.key === active) || SERVICES[0];
+  const activeIndex = SERVICES.findIndex((s) => s.key === active);
+
   return (
     <SiteLayout>
       <section className="section-pad bg-sage-gradient" data-testid="services-hero">
@@ -18,38 +22,109 @@ export default function Services() {
             <em className="not-italic text-[var(--evara-primary)] font-medium">Outcomes by default.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            Engage one practice for a focused problem, or combine all six for an end-to-end transformation under EVARA’s six-step framework.
+            Pick a practice to explore. Engage one for a focused problem, or combine all six for an end-to-end transformation under EVARA’s six-step framework.
           </p>
         </div>
       </section>
 
-      <section className="section-pad pt-16">
-        <div className="max-w-6xl mx-auto space-y-6">
-          {SERVICES.map((s, i) => (
-            <div key={s.key} className="card-evara p-8 md:p-10 grid md:grid-cols-12 gap-8 reveal" data-testid={`services-block-${s.key}`}>
-              <div className="md:col-span-5">
+      <section className="section-pad pt-16" data-testid="services-picker">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-start">
+          {/* Left: clickable service list */}
+          <nav className="md:col-span-5 md:sticky md:top-28 self-start" aria-label="Services list">
+            <div className="eyebrow mb-4">Explore a practice</div>
+            <ul className="space-y-2" role="tablist">
+              {SERVICES.map((s, i) => {
+                const selected = s.key === active;
+                return (
+                  <li key={s.key}>
+                    <button
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActive(s.key)}
+                      className={
+                        "w-full text-left rounded-2xl border transition-all duration-300 p-4 md:p-5 flex items-start gap-4 " +
+                        (selected
+                          ? "bg-white border-[var(--evara-primary)] shadow-[0_18px_40px_-24px_rgba(31,92,74,0.28)]"
+                          : "bg-white/60 border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                      }
+                      data-testid={`service-tab-${s.key}`}
+                    >
+                      <div
+                        className={
+                          "shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors " +
+                          (selected
+                            ? "bg-[var(--evara-primary)] text-white"
+                            : "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]")
+                        }
+                      >
+                        <Icon name={s.icon} size={18} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <div className="eyebrow" style={{ color: selected ? "var(--evara-primary)" : "var(--evara-muted)" }}>
+                            Practice · 0{i + 1}
+                          </div>
+                          <ArrowRight
+                            size={14}
+                            className={selected ? "text-[var(--evara-primary)]" : "text-[var(--evara-muted)]"}
+                          />
+                        </div>
+                        <div className="font-serif text-base md:text-lg mt-1 text-[var(--evara-primary)] leading-snug">
+                          {s.title}
+                        </div>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Right: detail panel */}
+          <div className="md:col-span-7">
+            <div
+              key={current.key}
+              className="card-evara p-8 md:p-10 fade-up"
+              data-testid={`service-panel-${current.key}`}
+            >
+              <div className="flex items-center gap-4">
                 <div className="icon-chip">
-                  <Icon name={s.icon} size={20} />
+                  <Icon name={current.icon} size={22} />
                 </div>
-                <div className="eyebrow mt-5">Practice · 0{i + 1}</div>
-                <h2 className="font-serif text-2xl md:text-4xl mt-3 text-[var(--evara-primary)] leading-tight">
-                  {s.title}
-                </h2>
-                <p className="mt-4 text-[var(--evara-text-2)] leading-relaxed">{s.blurb}</p>
+                <div>
+                  <div className="eyebrow">Practice · 0{activeIndex + 1}</div>
+                  <h2 className="font-serif text-2xl md:text-4xl mt-1 text-[var(--evara-primary)] leading-tight">
+                    {current.title}
+                  </h2>
+                </div>
               </div>
-              <div className="md:col-span-7">
-                <div className="eyebrow mb-3">Capabilities</div>
-                <ul className="grid sm:grid-cols-2 gap-y-3 text-sm">
-                  {s.items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--evara-sage)] shrink-0" />
-                      <span>{it}</span>
-                    </li>
-                  ))}
-                </ul>
+
+              <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">{current.blurb}</p>
+
+              <div className="divider-rule my-7" />
+
+              <div className="eyebrow mb-4">Capabilities</div>
+              <ul className="grid sm:grid-cols-2 gap-y-3 gap-x-6 text-sm">
+                {current.items.map((it) => (
+                  <li key={it} className="flex items-start gap-2.5">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--evara-sage)] shrink-0" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="divider-rule my-7" />
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-[var(--evara-muted)]">
+                  Interested in <span className="font-serif italic text-[var(--evara-primary)]">{current.title}</span>?
+                </p>
+                <Link to="/book" className="btn-primary" data-testid={`service-panel-cta-${current.key}`}>
+                  Schedule a Consultation <ArrowRight size={16} />
+                </Link>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
