@@ -306,8 +306,8 @@ export const TEAM = [
     name: "Ms. Shalini Sachdeva",
     role: "Leadership & Communication Excellence Expert",
     bio: "Two decades of professional experience in leadership, behavioural sciences and communication excellence. Drives capability building and culture transformation.",
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&w=800&q=80",
+    image: null,
+    initials: "SS",
   },
   {
     name: "Ms. Sahana Chandrappa",

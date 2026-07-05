@@ -89,17 +89,26 @@ export default function About() {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
             {TEAM.map((t, i) => (
-              <div key={t.name} className="card-evara overflow-hidden" data-testid={`about-team-card-${i}`}>
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--evara-bg-mint)]">
-                  <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
-                </div>
-                <div className="p-6">
-                  <div className="font-serif text-xl text-[var(--evara-primary)]">{t.name}</div>
-                  <div className="text-xs uppercase tracking-[0.14em] text-[var(--evara-text-2)] mt-1">
-                    {t.role}
+              <div key={t.name} className="card-evara p-7 flex flex-col items-center text-center" data-testid={`about-team-card-${i}`}>
+                {t.image ? (
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-2 border-[var(--evara-mint)]"
+                  />
+                ) : (
+                  <div
+                    className="w-24 h-24 md:w-28 md:h-28 rounded-full border-2 border-[var(--evara-mint)] bg-[var(--evara-bg-mint)] flex items-center justify-center font-serif text-3xl text-[var(--evara-primary)]"
+                    aria-label={t.name}
+                  >
+                    {t.initials}
                   </div>
-                  <p className="mt-3 text-sm text-[var(--evara-text-2)] leading-relaxed">{t.bio}</p>
+                )}
+                <div className="font-serif text-lg mt-5 text-[var(--evara-primary)]">{t.name}</div>
+                <div className="text-[10px] uppercase tracking-[0.14em] text-[var(--evara-text-2)] mt-1.5">
+                  {t.role}
                 </div>
+                <p className="mt-4 text-sm text-[var(--evara-text-2)] leading-relaxed">{t.bio}</p>
               </div>
             ))}
           </div>
