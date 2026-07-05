@@ -95,6 +95,7 @@ export default function About() {
                     src={t.image}
                     alt={t.name}
                     className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-2 border-[var(--evara-mint)]"
+                    style={{ objectPosition: t.imagePosition || "center 20%" }}
                   />
                 ) : (
                   <div
