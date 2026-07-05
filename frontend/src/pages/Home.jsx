@@ -362,7 +362,6 @@ export default function Home() {
       <ServicesSection />
       <WhoWeServe />
       <ImpactSection />
-      <WhyEvara />
       <FinalCTA />
     </SiteLayout>
   );
