@@ -20,6 +20,11 @@ import {
   Target,
   Workflow,
   Sprout,
+  ClipboardCheck,
+  Lightbulb,
+  Route,
+  Users,
+  Cpu,
   Circle,
 } from "lucide-react";
 
@@ -44,6 +49,11 @@ const MAP = {
   Target,
   Workflow,
   Sprout,
+  ClipboardCheck,
+  Lightbulb,
+  Route,
+  Users,
+  Cpu,
 };
 
 export default function Icon({ name, size = 20, className }) {

@@ -52,6 +52,13 @@ Frontend:
 ## Testing
 - `testing_agent_v3` iteration 1: 20/20 backend tests passed, all frontend flows passed. Report: `/app/test_reports/iteration_1.json`.
 
+## June 2026 Updates
+- Added dedicated Operational Assessment page at `/operational-assessment` (click-and-go pill tabs: Overview, Methodology (6 clickable steps), What We Assess (5 area chips), Deliverables & Benefits (with at-a-glance table), Why EVARA). CTA links to /book.
+- Added "Flagship Diagnostic" teaser card on Services page linking to the new page.
+- Added "Operational Assessment" to SERVICE_OPTIONS in booking form.
+- Content lives in `OPERATIONAL_ASSESSMENT` export in `/app/frontend/src/data/evara.js`; new icons (ClipboardCheck, Lightbulb, Route, Users, Cpu) added to Icon.jsx.
+- Verified via screenshots: all 5 tabs, methodology step switching, assess area switching, teaser render correctly.
+
 ## Backlog
 - P1: Replace placeholder contact info with client's real email/phone/address.
 - P1: Add a Resend/SendGrid integration to email EVARA on every new consultation request (currently only stored in DB).

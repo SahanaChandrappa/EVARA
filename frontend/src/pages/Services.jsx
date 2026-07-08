@@ -128,6 +128,28 @@ export default function Services() {
         </div>
       </section>
 
+      <section className="section-pad pt-4" data-testid="services-oa-teaser">
+        <div className="max-w-6xl mx-auto">
+          <div className="card-evara p-8 md:p-10 flex flex-wrap md:flex-nowrap items-center gap-8 border-[var(--evara-primary)]/30">
+            <div className="shrink-0 w-14 h-14 rounded-2xl bg-[var(--evara-primary)] text-white flex items-center justify-center">
+              <Icon name="ClipboardCheck" size={24} />
+            </div>
+            <div className="flex-1 min-w-[240px]">
+              <div className="eyebrow">Flagship Diagnostic</div>
+              <h2 className="font-serif text-2xl md:text-3xl mt-1 text-[var(--evara-primary)] leading-tight">
+                Operational Assessment
+              </h2>
+              <p className="mt-3 text-sm text-[var(--evara-text-2)] leading-relaxed max-w-2xl">
+                Not sure where to start? Our six-step Operational Assessment evaluates your people, processes, technology, quality and governance, then hands you a prioritized transformation roadmap.
+              </p>
+            </div>
+            <Link to="/operational-assessment" className="btn-primary shrink-0" data-testid="services-oa-link">
+              Explore the Assessment <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section-pad bg-soft-sage" data-testid="services-engagement">
         <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Engagement models</div>
