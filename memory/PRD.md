@@ -8,8 +8,8 @@ Build a website for EVARA, a healthcare consultancy company in India. Content so
 - Tagline: Empowering Healthcare Through Excellence
 - Mission: Empower healthcare institutions through data-driven insights, capability building and sustainable transformation.
 - Vision: Become the most trusted healthcare transformation partner across healthcare ecosystems.
-- Palette: Sage green + warm cream + dark olive (not too dark green, per user preference)
-- Typography: Playfair Display (headings) + Manrope (body)
+- Palette: **REDESIGNED (June 2026)** — Dark premium theme: deep forest green bg (#07130E), bright emerald accent (#3DDC97), no navy/blue (user requirement: logo colors only)
+- Typography: **REDESIGNED (June 2026)** — Cabinet Grotesk (headings, via Fontshare) + Manrope (body)
 
 ## User Choices (recorded)
 - Contact info: placeholder (contact@evara.in, +91 99999 00000, Bengaluru, India) — to be replaced by client.
@@ -70,3 +70,10 @@ Frontend:
 
 ## Test Credentials
 See `/app/memory/test_credentials.md`.
+
+## Changelog
+- **June 2026 — Full modern dark redesign** (user: "site looks too old, make it modern"). User chose dark & premium theme, logo-green colors only (no navy/blue). Implemented: dark forest-green palette via CSS vars in `index.css` (single source of truth), Cabinet Grotesk headings replacing Cormorant serif (`.font-serif` class remapped), glassmorphic navbar, emerald pill CTAs with glow, dark shadcn tokens, dark Recharts palettes (per-file `C` objects in all 4 CaseStudy pages, chart cards #0C211A), dark inputs/datepicker/admin badges, logo in white rounded chip, hero watermark inverted with screen blend. Tested by testing_agent iteration_3: 14/14 pages pass, 100% frontend.
+
+## Pending / Backlog
+- P1: Resend email integration for Contact & Consultation forms — **user chose to SKIP for now**; needs Resend API key + destination inbox email when resumed. Playbook was fetched in earlier session.
+- P2: Replace placeholder contact info in `/app/frontend/src/data/evara.js` — ON HOLD by user, wait for real details.
