@@ -5,6 +5,7 @@ import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
 import { ArrowRight } from "lucide-react";
 import { SERVICES, ENGAGEMENT_MODELS } from "@/data/evara";
+import ServiceDashboard from "@/components/ServiceDashboard";
 
 export default function Services() {
   useReveal();
@@ -145,6 +146,10 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
+
+              <div className="divider-rule my-7" />
+
+              <ServiceDashboard serviceKey={current.key} serviceTitle={current.title} />
 
               <div className="divider-rule my-7" />
 

@@ -5,6 +5,7 @@ import { ArrowRight, Quote } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
+import { ServiceDashboardPreview, ServiceDashboardModal } from "@/components/ServiceDashboard";
 import {
   EVARA,
   HETS_PHASES,
@@ -212,6 +213,80 @@ function ServicesSection() {
   );
 }
 
+function SampleDashboards() {
+  const showcaseKeys = ["analytics", "quality", "experience", "dashboards"];
+  const items = SERVICES.filter((s) => showcaseKeys.includes(s.key));
+  const [activeKey, setActiveKey] = React.useState(items[0]?.key);
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const active = items.find((s) => s.key === activeKey) || items[0];
+
+  return (
+    <section className="section-pad bg-soft-sage" data-testid="sample-dashboards-section">
+      <div className="max-w-7xl mx-auto reveal">
+        <div className="grid md:grid-cols-12 gap-10 mb-10 items-end">
+          <div className="md:col-span-7">
+            <Eyebrow>Sample dashboards</Eyebrow>
+            <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+              See the signal, <em className="not-italic text-[var(--evara-primary)] font-medium">not just the slide.</em>
+            </h2>
+          </div>
+          <div className="md:col-span-5">
+            <p className="text-[var(--evara-text-2)] leading-relaxed">
+              Every EVARA engagement leaves behind decision-grade dashboards. Preview illustrative examples across our practices, wired to KPIs your leadership team actually acts on.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Sample dashboards">
+          {items.map((s) => {
+            const selected = s.key === activeKey;
+            return (
+              <button
+                key={s.key}
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveKey(s.key)}
+                className={
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border transition-all " +
+                  (selected
+                    ? "bg-[var(--evara-primary)] text-white border-[var(--evara-primary)]"
+                    : "bg-white text-[var(--evara-text)] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                }
+                data-testid={`home-dashboard-tab-${s.key}`}
+              >
+                <Icon name={s.icon} size={14} />
+                {s.title.split("&")[0].trim().split(" ").slice(0, 3).join(" ")}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="card-evara p-6 md:p-8">
+          <ServiceDashboardPreview
+            serviceKey={active.key}
+            serviceTitle={active.title}
+            onOpen={() => setModalOpen(true)}
+          />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-[var(--evara-muted)] max-w-xl leading-relaxed">
+              Numbers are illustrative. Your dashboard is shaped around your systems, specialty mix and leadership cadence.
+            </p>
+            <Link to={`/services?practice=${active.key}`} className="btn-secondary" data-testid={`home-dashboard-explore-${active.key}`}>
+              Explore this practice <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </div>
+      <ServiceDashboardModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        serviceKey={active.key}
+        serviceTitle={active.title}
+      />
+    </section>
+  );
+}
+
 function WhoWeServe() {
   return (
     <section className="section-pad bg-mint-tint" data-testid="industries-section">
@@ -360,6 +435,7 @@ export default function Home() {
       <AboutSection />
       <FrameworkTimeline />
       <ServicesSection />
+      <SampleDashboards />
       <WhoWeServe />
       <ImpactSection />
       <FinalCTA />
