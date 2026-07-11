@@ -12,6 +12,7 @@ import Industries from "@/pages/Industries";
 import Contact from "@/pages/Contact";
 import BookConsultation from "@/pages/BookConsultation";
 import Admin from "@/pages/Admin";
+import Preloader from "@/components/Preloader";
 import CaseStudies from "@/pages/CaseStudies";
 import CaseStudyIVF from "@/pages/CaseStudyIVF";
 import CaseStudyHospital from "@/pages/CaseStudyHospital";
@@ -76,6 +77,7 @@ function AnimatedRoutes() {
 function App() {
   return (
     <div className="App">
+      <Preloader />
       <BrowserRouter>
         <AnimatedRoutes />
         <Toaster

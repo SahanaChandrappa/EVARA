@@ -1,4 +1,3 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
@@ -51,7 +50,7 @@ html, body, #root {
 
 body {
     margin: 0;
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Mona Sans Variable', 'Manrope', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'ss01' on, 'cv01' on;
@@ -67,12 +66,13 @@ body {
 ::-webkit-scrollbar-thumb { background: #1C3529; border-radius: 8px; border: 2px solid var(--evara-bg); }
 ::-webkit-scrollbar-thumb:hover { background: #2C5340; }
 
-/* Headings: modern grotesk (class name kept for compatibility) */
+/* Headings: Mona Sans variable, GitHub-style bold-expanded (class name kept for compatibility) */
 .font-serif {
-    font-family: 'Cabinet Grotesk', 'Manrope', sans-serif;
-    font-weight: 700;
+    font-family: 'Mona Sans Variable', 'Manrope', sans-serif;
+    font-weight: 800;
     font-style: normal;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'wdth' 112;
 }
 
 .font-body {
@@ -369,7 +369,7 @@ select.evara-input option {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Cabinet Grotesk', sans-serif;
+    font-family: 'Mona Sans Variable', sans-serif;
     font-weight: 700;
     font-size: 1rem;
     position: relative;
@@ -382,4 +382,59 @@ select.evara-input option {
     color: #05130D;
     transform: scale(1.1);
     box-shadow: 0 0 24px rgba(61, 220, 151, 0.45);
+}
+
+/* ====== Marquee bands (b-egg style) ====== */
+.marquee-band {
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+}
+.marquee-track {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    animation: marqueeScroll 30s linear infinite;
+}
+.marquee-track.reverse {
+    animation-direction: reverse;
+}
+.marquee-band:hover .marquee-track {
+    animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+.marquee-solid {
+    background: var(--evara-primary);
+    color: #05130D;
+    transform: rotate(-1.2deg) scale(1.02);
+}
+.marquee-ghost {
+    border-top: 1px solid var(--evara-border);
+    border-bottom: 1px solid var(--evara-border);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(61, 220, 151, 0.45);
+}
+
+/* ====== Variable-weight type effects (Mona Sans style) ====== */
+.type-cycle {
+    animation: weightPulse 5s ease-in-out infinite;
+}
+@keyframes weightPulse {
+    0%, 100% { font-variation-settings: 'wght' 450, 'wdth' 92; }
+    50%      { font-variation-settings: 'wght' 900, 'wdth' 125; }
+}
+
+/* ====== Floating hero cards ====== */
+.float-slow {
+    animation: floaty 7s ease-in-out infinite;
+}
+.float-slow.delay-a { animation-delay: 1.2s; }
+.float-slow.delay-b { animation-delay: 2.4s; }
+.float-slow.delay-c { animation-delay: 3.6s; }
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
 }

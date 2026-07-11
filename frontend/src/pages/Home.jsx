@@ -1,9 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Quote } from "lucide-react";
+import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
 
 import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
+import { Marquee } from "@/components/Marquee";
 import { useReveal } from "@/hooks/useReveal";
 import {
   EVARA,
@@ -34,9 +36,9 @@ function Hero() {
               <span style={{ color: "var(--evara-primary)" }}>Ever Growing Excellence</span>
             </div>
 
-            <h1 className="font-serif fade-up delay-1 mt-7 text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-[var(--evara-text)]">
-              Empowering Healthcare<br />
-              <em className="not-italic text-[var(--evara-primary)] font-medium">Through Excellence.</em>
+            <h1 className="font-serif fade-up delay-1 mt-7 text-5xl sm:text-6xl lg:text-[5.4rem] leading-[0.98] tracking-tighter text-[var(--evara-text)]">
+              Empowering<br />Healthcare<br />
+              <span className="type-cycle inline-block text-[var(--evara-primary)]">Through Excellence.</span>
             </h1>
 
             <p className="fade-up delay-2 mt-8 text-base md:text-lg text-[var(--evara-text-2)] max-w-2xl leading-relaxed">
@@ -67,22 +69,22 @@ function Hero() {
 
           <div className="lg:col-span-5 fade-up delay-2">
             <div className="grid grid-cols-2 gap-4">
-              <div className="glass-card p-6">
+              <div className="glass-card p-6 float-slow">
                 <div className="eyebrow">Sectors</div>
                 <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6+</div>
                 <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Healthcare verticals, hospitals to startups.</div>
               </div>
-              <div className="glass-card p-6 mt-6">
+              <div className="glass-card p-6 mt-6 float-slow delay-a">
                 <div className="eyebrow">Framework</div>
                 <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6</div>
                 <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Steps from Analyze to Sustain.</div>
               </div>
-              <div className="glass-card p-6">
+              <div className="glass-card p-6 float-slow delay-b">
                 <div className="eyebrow">Outcomes</div>
                 <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">20–40%</div>
                 <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Reduction in patient complaints.</div>
               </div>
-              <div className="glass-card p-6 mt-6">
+              <div className="glass-card p-6 mt-6 float-slow delay-c">
                 <div className="eyebrow">Approach</div>
                 <div className="font-serif text-3xl mt-3 text-[var(--evara-primary)] leading-tight">End-to-end</div>
                 <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Strategy → implementation → sustained change.</div>
@@ -91,6 +93,42 @@ function Hero() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+function MarqueeStrip() {
+  const keywords = [
+    "Operational Excellence",
+    "Clinical Analytics",
+    "NABH Readiness",
+    "Capability Building",
+    "Patient Experience",
+    "Growth Strategy",
+  ];
+  return (
+    <div className="py-8 md:py-12 overflow-hidden" data-testid="marquee-strip">
+      <Marquee items={keywords} variant="solid" />
+      <Marquee items={keywords} variant="ghost" reverse className="mt-4" />
+    </div>
+  );
+}
+
+function TypeSpecimen() {
+  const ref = React.useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const wght = useTransform(scrollYProgress, [0, 0.5, 1], [250, 900, 250]);
+  const fontVariationSettings = useMotionTemplate`'wght' ${wght}, 'wdth' 115`;
+  return (
+    <section ref={ref} className="py-14 md:py-20 overflow-hidden text-center" data-testid="type-specimen">
+      <div className="eyebrow mb-3">Ever Growing</div>
+      <motion.div
+        style={{ fontVariationSettings, fontFamily: "'Mona Sans Variable', sans-serif", letterSpacing: "-0.04em" }}
+        className="text-[15vw] leading-[0.9] text-[var(--evara-primary)] select-none"
+        aria-hidden="true"
+      >
+        Excellence
+      </motion.div>
     </section>
   );
 }
@@ -357,11 +395,13 @@ export default function Home() {
   return (
     <SiteLayout>
       <Hero />
+      <MarqueeStrip />
       <AboutSection />
       <FrameworkTimeline />
       <ServicesSection />
       <WhoWeServe />
       <ImpactSection />
+      <TypeSpecimen />
       <FinalCTA />
     </SiteLayout>
   );

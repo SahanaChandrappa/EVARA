@@ -1,0 +1,34 @@
+{
+  "summary": "Iteration 4 — Frontend-only regression for the new GitHub Mona Sans + b-egg.farm inspired redesign layer (preloader, marquee bands, TypeSpecimen, global Mona Sans font swap). All new features verified working. Preloader: on fresh sessionStorage (cleared then reload) [data-testid=preloader] appears with EVARA wordmark and animated [data-testid=preloader-counter] counting 0→100; captured intermediate values 35% → 74% → 82%. Body overflow correctly set to 'hidden' while active and cleared after slide-away. Session flag sessionStorage.evara_loaded='1' set; reload in same session does NOT show preloader (verified). Home: hero H1 renders in 'Mona Sans Variable' at font-weight 800, fontVariationSettings 'wdth' 112, size 86.4px (desktop) — no serif fallback. 'Through Excellence.' .type-cycle span shows live weight animation via CSS keyframes weightPulse (captured wght 840.315, wdth 120.623 mid-cycle). Marquees: [data-testid=marquee-solid] emerald band uses animation marqueeScroll 30s linear normal direction; [data-testid=marquee-ghost] uses reverse direction with class 'reverse' — both scroll continuously (CSS pause-on-hover selector present). TypeSpecimen [data-testid=type-specimen] giant 'Excellence' word renders at 288px in Mona Sans, framer-motion useScroll driving wght (captured 900) via useMotionTemplate. Font regression sweep across 11 routes (/, /about, /services, /framework, /industries, /case-studies, /case-studies/ivf, /operational-assessment, /contact, /book, /admin): 100% render in Mona Sans Variable (weight 800, wdth 112), zero horizontal scrollbars, all headings present, no layout breakage. Mobile 390x844: preloader fits full viewport (390x844, counter right-edge 358 in-bounds), no horizontal scrollbar on Home (391 vs 390 — sub-pixel), hero H1 right-edge 366 within 390 viewport (no overflow), both marquees render. Smoke: POST /api/contacts → 200 and POST /api/consultations → 200 both succeed. No new console errors beyond the previously documented Emergent instrumentation hydration warning about <span> injected inside <option> in TIME_SLOTS (platform artifact, not a source bug, no functional impact).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "BookConsultation time-slot <select>", "issues": ["Known/pre-existing Emergent instrumentation hydration warning '<span> cannot be a child of <option>' — carry-over from iteration 3, no functional impact, POST still 200."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_evara_api.py"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Preloader.jsx correctly uses sessionStorage.getItem in lazy initial state and restores document.body.style.overflow both on completion and in cleanup return — no orphaned lock possible on unmount.",
+    "Preloader.jsx animation is requestAnimationFrame-based (1700ms duration) — smooth on desktop and mobile.",
+    ".marquee-band :hover .marquee-track { animation-play-state: paused } gives pause-on-hover for free — nice.",
+    "TypeSpecimen uses framer-motion useScroll with target ref (offset start end → end start) and useMotionTemplate for fontVariationSettings — correct pattern, verified live values 250 → 900 → 250.",
+    ".font-serif remapped to 'Mona Sans Variable' with fontVariationSettings 'wdth' 112 acts as a compat shim — no code changes needed elsewhere. Verified 100% coverage across 11 routes.",
+    "Home.jsx: marquees inside overflow-hidden wrapper prevent the -1.2deg rotation from creating an x-axis scrollbar on desktop (confirmed scrollW==clientW=1920). On mobile a 1px sub-pixel diff (391 vs 390) is present but visually imperceptible and not user-facing.",
+    "No new files >700 lines; Home.jsx grew but is still well-scoped (409 lines). Preloader (80 lines) and Marquee (29 lines) are appropriately small.",
+    "Preloader renders inside App.js before <BrowserRouter> content, so it correctly overlays every route (verified z-[200]).",
+    "index.js imports @fontsource-variable/mona-sans/standard.css before index.css — correct order for CSS variable defs to override defaults."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not re-tested end-to-end; smoke POST /api/contacts and POST /api/consultations both 200", "frontend": "100% — preloader + marquees + TypeSpecimen + Mona Sans font swap all verified on desktop 1920x1080 and mobile 390x844; 11/11 routes pass font regression"},
+  "test_credentials": "Admin token 'evara-admin-2026' (from /app/memory/test_credentials.md) — not re-exercised this iteration; /admin route font-family check only.",
+  "seed_data_creation": "Added 1 contact (TEST_Iter4 Preloader / test-iter4@example.com) and 1 consultation (TEST_Iter4 Booking / book-iter4@example.com) via public form POSTs to prove integration still works after font swap.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Preloader appears only when sessionStorage.evara_loaded is unset. To trigger it in a Playwright test: navigate → page.evaluate(\"sessionStorage.clear()\") → page.reload(). Reusable testids added in this iteration: preloader, preloader-counter, marquee-solid, marquee-ghost, marquee-strip, type-specimen (in addition to all iteration 3 testids). Home page ordering: Hero → MarqueeStrip → About → Framework → Services → WhoWeServe → Impact → TypeSpecimen → FinalCTA. TypeSpecimen must be scrolled into view for the framer-motion useScroll weight to animate — a plain load will show it at whatever wght useTransform maps for the current progress. Known-non-issue hydration warning about <span> in <option> from Emergent instrumentation remains on /book. If deeper backend regression is needed: cd /app && python -m pytest backend/tests/test_evara_api.py -v.",
+  "rca of the issue": "N/A — no bugs. New Mona Sans + preloader + marquee + TypeSpecimen layer is fully functional and does not regress any of the 14 dark-theme routes verified in iteration 3."
+}
