@@ -1,123 +1,100 @@
 {
-  "theme": "light",
-  "archetype": "Organic & Earthy",
+  "theme": "dark",
   "typography": {
-    "headings": {
-      "fontFamily": "Playfair Display",
-      "weights": ["400", "600"],
-      "usage": "Editorial, sophisticated, trustworthy. Use tight tracking for large headings. For H1, do not exceed text-5xl sm:text-6xl. Use normal to light weights for elegance.",
-      "import_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    "font_family": {
+      "heading": "Cabinet Grotesk, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
     },
-    "body": {
-      "fontFamily": "Manrope",
-      "weights": ["400", "500", "600"],
-      "usage": "Clean, highly readable humanist sans-serif for long-form text, UI elements, and data points.",
-      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
-    }
+    "guidelines": "Do NOT use Inter for headings. Use Cabinet Grotesk for an authoritative, premium, modern feel. Ensure tight tracking on large headings (tracking-tight) and relaxed line height (leading-relaxed) for body text."
   },
   "colors": {
-    "background": {
-      "primary": "#F9F8F6",
-      "secondary": "#FFFFFF",
-      "tertiary": "#EAECE8"
-    },
-    "brand": {
-      "primary": "#3A5A3F",
-      "secondary": "#88A088",
-      "accent": "#C2CCC2"
-    },
-    "text": {
-      "primary": "#2A3B2C",
-      "secondary": "#5C6D5E",
-      "muted": "#8A9A8B"
-    },
-    "border": {
-      "default": "#D1D6D1",
-      "focus": "#88A088"
-    },
-    "states": {
-      "hover_bg": "#2F4833",
-      "hover_text": "#FFFFFF",
-      "error": "#9E4747",
-      "success": "#4A6E4F"
-    }
-  },
-  "layout_and_spacing": {
-    "philosophy": "Generous Spacing Philosophy. Use 2-3x more spacing than typical designs to convey a premium, high-end consulting feel. Think McKinsey meets luxury wellness.",
-    "container_padding": "px-6 md:px-12 lg:px-24 py-16 md:py-24",
-    "border_radius": "rounded-2xl",
-    "grid_patterns": {
-      "services": "Bento Grid (Mode A). Use a mix of col-span-full and col-span-4 to create an asymmetrical, engaging layout for consulting services.",
-      "industries": "Use an Editorial Ribbon (Marquee) for industries served. Pale sage background (#EAECE8) with dark olive text (#2A3B2C), huge gaps (gap-24), using Playfair Display, slow movement.",
-      "hets_framework": "Sequential overlapping timeline or a 4-column bento layout for Discover -> Diagnose -> Design -> Implement. Use crisp borders and soft background tints."
-    }
-  },
-  "components": {
-    "buttons": {
-      "primary": {
-        "bg": "bg-[#3A5A3F]",
-        "text": "text-white",
-        "hover": "hover:bg-[#2F4833]",
-        "style": "rounded-full px-8 py-3 font-body font-medium transition-colors"
-      },
-      "secondary": {
-        "bg": "bg-transparent",
-        "border": "border border-[#3A5A3F]",
-        "text": "text-[#3A5A3F]",
-        "hover": "hover:bg-[#3A5A3F] hover:text-white",
-        "style": "rounded-full px-8 py-3 font-body font-medium transition-colors"
-      }
-    },
-    "navigation": {
-      "style": "Crystal Glass. backdrop-blur-xl bg-white/70, sticky top-0 z-50, border-b border-white/40 shadow-sm.",
-      "links": "text-[#2A3B2C] hover:text-[#88A088] font-body text-sm uppercase tracking-[0.1em] font-semibold"
-    },
-    "cards": {
-      "style": "Flat background (bg-white), 1px subtle border (border-[#D1D6D1]), no default shadow. On hover: slight lift (-translate-y-1), subtle shadow (shadow-lg), border color darkens to #88A088."
-    },
-    "forms": {
-      "inputs": "bg-white border-[#D1D6D1] rounded-lg px-4 py-3 text-[#2A3B2C] focus:ring-2 focus:ring-[#88A088] focus:border-transparent",
-      "labels": "text-sm font-semibold text-[#5C6D5E] mb-1 block"
-    }
-  },
-  "motion_and_interactions": {
-    "hover_states": "All interactive elements must transition smoothly (transition-all duration-300 ease-in-out).",
-    "scroll": "Use Lenis for smooth scrolling if possible. Fade-up and stagger animations for bento grid children.",
-    "page_load": "Subtle fade-in for hero text and imagery."
-  },
-  "media": {
-    "logo": {
-      "url": "https://customer-assets.emergentagent.com/job_eb045582-601e-4c8b-b9dc-5bb3f5ba0559/artifacts/s8tgajpa_EVARA%20LOGO%20HD.png",
-      "description": "EVARA brand logo, sophisticated dark green and soft sage, lotus mark. Ensure it sits on a light background for visibility."
-    },
-    "images": {
-      "hero_background": "https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "hero_overlay_style": "bg-white/30 backdrop-blur-sm - ensures text readability while showing premium healthcare interior.",
-      "hets_framework_abstract": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwc29mdHxlbnwwfHx8fDE3ODEwMjA4NzJ8MA&ixlib=rb-4.1.0&q=85",
-      "services_visual": "https://images.unsplash.com/photo-1752835262883-975a5f0a2950?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxsb3R1cyUyMGZsb3dlciUyMHNvZnQlMjBncmVlbnxlbnwwfHx8fDE3ODEwMjA4ODJ8MA&ixlib=rb-4.1.0&q=85",
-      "team": {
-        "dr_monu_jain": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDk3OTQ0Mnww&ixlib=rb-4.1.0&q=85",
-        "ms_shalini_sachdeva": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDk3OTQ0Mnww&ixlib=rb-4.1.0&q=85",
-        "ms_sahana_chandrappa": "https://images.pexels.com/photos/12931653/pexels-photo-12931653.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-      },
-      "consultation_page": "https://images.pexels.com/photos/5452228/pexels-photo-5452228.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-    }
-  },
-  "testing_attributes": {
-    "rules": "All interactive elements MUST include data-testid attribute. Use kebab-case and role-based naming.",
-    "examples": [
-      "data-testid='book-consultation-hero-btn'",
-      "data-testid='contact-form-submit'",
-      "data-testid='nav-services-link'",
-      "data-testid='admin-view-tab'"
+    "background": "#020617",
+    "surface": "#0f172a",
+    "primary": "#10b981",
+    "primary_hover": "#059669",
+    "text_main": "#f8fafc",
+    "text_muted": "#94a3b8",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "glass_surface": "rgba(15, 23, 42, 0.7)",
+    "chart_palette": [
+      "#10b981",
+      "#3b82f6",
+      "#8b5cf6",
+      "#f59e0b",
+      "#ec4899"
     ]
   },
+  "layouts": {
+    "hero": "StatZen Style: Split-screen layout. Left column contains bold, crisp text with a distinct value proposition and CTA. Right column features lightweight abstract data art or a minimalist Recharts dashboard silhouette that fades seamlessly into the background.",
+    "tabbed_views": "Single-viewport 'click-and-go' tabbed interfaces for Services and Case Studies to eliminate vertical scroll fatigue. Ensure active tabs are highly visible using an emerald bottom-border or glassmorphic pill background.",
+    "bento_grids": "For complex Case Study dashboards. Use modular bento grids with 1px semi-transparent borders. Avoid generic symmetric squares—mix wide spans (col-span-2) with tall narrow ones."
+  },
+  "visual_enhancers": {
+    "surfaces": "Glassmorphism 2.0 (Crystal variant) for sticky headers and dashboard cards. Use backdrop-blur-xl with a 1px border-white/10 to ground the elements.",
+    "avatars": "Perfectly circular 'Instagram DP' style with a subtle gradient border (ring-2 ring-offset-2 ring-emerald-500) for About Us team section.",
+    "shadows": "Deep ambient glow behind active charts or hero graphics using box-shadow or Tailwind blur modifiers."
+  },
+  "components": {
+    "buttons": "Pill-shaped (rounded-full) or subtle rounded corners (rounded-lg). Primary CTAs should use the emerald accent with hover lift (-translate-y-1) and slight glow.",
+    "dashboards": "Complex interactive dashboards built with Recharts. Cards should be flat or slightly glassmorphic, avoiding heavy shadows. Use minimalist tooltips.",
+    "transitions": "Framer Motion for page transitions. Use simple, high-performance fades or slight upward slides (e.g., initial={opacity: 0, y: 10} animate={opacity: 1, y: 0})."
+  },
+  "motion": {
+    "page_transitions": "Framer Motion page-level routing transitions.",
+    "micro_interactions": "Hover states on all buttons and cards. Tab switching should feel instant but smooth."
+  },
+  "accessibility": {
+    "guidelines": "Ensure text contrast meets APCA/WCAG standards against dark backgrounds. Provide aria-labels for all Recharts dashboards. Add data-testid attributes to all interactive elements."
+  },
+  "media": {
+    "image_urls": {
+      "hospital_exterior": {
+        "url": "https://images.unsplash.com/photo-1764885518098-781b23d50e7f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBob3NwaXRhbCUyMGV4dGVyaW9yfGVufDB8fHx8MTc4Mzc2NDY1NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Modern hospital building"
+      },
+      "doctor_team_1": {
+        "url": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBkb2N0b3IlMjBjb25zdWx0aW5nfGVufDB8fHx8MTc4Mzc2NDY1Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Male Indian doctor"
+      },
+      "doctor_team_2": {
+        "url": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBkb2N0b3IlMjBjb25zdWx0aW5nfGVufDB8fHx8MTc4Mzc2NDY1Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Female Indian doctor"
+      },
+      "startup_case_study": {
+        "url": "https://images.unsplash.com/photo-1556761175-b413da4baf72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxtZWRpY2FsJTIwc3RhcnR1cCUyMG9mZmljZXxlbnwwfHx8fDE3ODM3NjQ2NTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern medical startup office"
+      },
+      "ivf_case_study": {
+        "url": "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxzY2llbmNlJTIwbGFib3JhdG9yeXxlbnwwfHx8fDE3ODM3NjQ2NzJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Scientist in lab"
+      },
+      "medical_tech_case_study": {
+        "url": "https://images.unsplash.com/photo-1666214278797-b2cc1b12be76?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBtZWRpY2FsJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3ODM3NjQ2NTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern medical technology in use"
+      }
+    }
+  },
+  "libraries": [
+    "framer-motion",
+    "recharts",
+    "lucide-react",
+    "sonner",
+    "clsx",
+    "tailwind-merge"
+  ],
   "instructions_to_main_agent": [
-    "Implement the site using pure HTML/Tailwind for structural marketing sections (Hero, About, HETS Framework) to allow deep customisation.",
-    "Use Shadcn UI components for complex interactions like the Date/Time Scheduler (Calendar, Select, Form) and Admin views (Tables, Tabs), but override default borders and radii to match the organic, soft sage theme.",
-    "Apply the Typography scales exactly. Do not use text-7xl or larger for headers. Playfair Display must be used for all Headings, Manrope for Body.",
-    "In the 'Industries Served' section, use a Marquee effect (react-fast-marquee) simulating an editorial ribbon.",
-    "Do NOT use placeholder images. Map the provided image URLs to the relevant sections.",
-    "Ensure 'Book a Consultation' form works seamlessly with Shadcn DatePicker and Time selectors."
-  ]
+    "Install missing dependencies: yarn add framer-motion recharts lucide-react sonner clsx tailwind-merge",
+    "Use standard React functional components (.js/.jsx) as requested, do not use .tsx extensions",
+    "Implement the 'Dark Mode by Default' theme using the Neo-Industrial Healthtech color palette to replace the old sage/mint aesthetic",
+    "Build the StatZen hero section on the Home page using a split layout: concise text on the left, an abstract Recharts chart or soft gradient blob on the right",
+    "Create the 4 interactive Recharts dashboards (IVF, Hospital, NABH, Startup) in the Case Studies hub utilizing a modular Bento Grid layout",
+    "Implement 'click-and-go' single-viewport tabbed layouts for Services and the Framework to minimize vertical scrolling",
+    "Use circular avatars with an 'Instagram DP' style gradient ring for the Team section",
+    "Build a dedicated Operational Assessment page with a stepped or interactive form",
+    "Implement Framer Motion for page transitions across all route changes",
+    "Ensure all interactive elements have a 'data-testid' attribute",
+    "Ensure the header nav does NOT have a transparent background over content; use a glassmorphic or solid surface"
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": "Do not make generic centered layouts, simplistic gradients, and uniform styling. Create depth through layered design elements with z-index hierarchy. Use glass-morphism effects with backdrop filters (12-24px blur). You MUST NOT apply universal transition (e.g., transition: all). You MUST NOT center align the app container. Always use modern button styles. Every interaction needs micro-animations. Use generous spacing (2-3x more than usual). NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Prioritize using pre-existing components from src/components/ui when applicable."
 }
