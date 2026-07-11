@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
@@ -8,7 +8,14 @@ import { SERVICES, ENGAGEMENT_MODELS } from "@/data/evara";
 
 export default function Services() {
   useReveal();
-  const [active, setActive] = React.useState(SERVICES[0].key);
+  const [params] = useSearchParams();
+  const paramKey = params.get("practice");
+  const [active, setActive] = React.useState(
+    SERVICES.some((s) => s.key === paramKey) ? paramKey : SERVICES[0].key
+  );
+  React.useEffect(() => {
+    if (paramKey && SERVICES.some((s) => s.key === paramKey)) setActive(paramKey);
+  }, [paramKey]);
   const current = SERVICES.find((s) => s.key === active) || SERVICES[0];
   const activeIndex = SERVICES.findIndex((s) => s.key === active);
 
@@ -18,11 +25,11 @@ export default function Services() {
         <div className="max-w-6xl mx-auto">
           <div className="eyebrow">Services</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Six practices. Modular by design.<br />
+            Seven practices. Modular by design.<br />
             <em className="not-italic text-[var(--evara-primary)] font-medium">Outcomes by default.</em>
           </h1>
           <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            Pick a practice to explore. Engage one for a focused problem, or combine all six for an end-to-end transformation under EVARA’s six-step framework.
+            Pick a practice to explore. Engage one for a focused problem, or combine all seven for an end-to-end transformation under EVARA’s six-step framework.
           </p>
         </div>
       </section>
@@ -44,8 +51,8 @@ export default function Services() {
                       className={
                         "w-full text-left rounded-2xl border transition-all duration-300 p-4 md:p-5 flex items-start gap-4 " +
                         (selected
-                          ? "bg-[var(--evara-bg-mint)] border-[rgba(61,220,151,0.5)] shadow-[0_18px_40px_-24px_rgba(61,220,151,0.35)]"
-                          : "bg-white/[0.03] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                          ? "bg-[var(--evara-bg-mint)] border-[rgba(23,105,74,0.45)] shadow-[0_18px_40px_-24px_rgba(23,105,74,0.25)]"
+                          : "bg-white/70 border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
                       }
                       data-testid={`service-tab-${s.key}`}
                     >
@@ -53,7 +60,7 @@ export default function Services() {
                         className={
                           "shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors " +
                           (selected
-                            ? "bg-[var(--evara-primary)] text-[#05130D]"
+                            ? "bg-[var(--evara-primary)] text-white"
                             : "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]")
                         }
                       >
@@ -119,9 +126,16 @@ export default function Services() {
                 <p className="text-xs text-[var(--evara-muted)]">
                   Interested in <span className="font-serif italic text-[var(--evara-primary)]">{current.title}</span>?
                 </p>
-                <Link to="/book" className="btn-primary" data-testid={`service-panel-cta-${current.key}`}>
-                  Schedule a Consultation <ArrowRight size={16} />
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  {current.key === "assessment" && (
+                    <Link to="/operational-assessment" className="btn-secondary" data-testid="service-panel-oa-link">
+                      Explore the full assessment <ArrowRight size={16} />
+                    </Link>
+                  )}
+                  <Link to="/book" className="btn-primary" data-testid={`service-panel-cta-${current.key}`}>
+                    Schedule a Consultation <ArrowRight size={16} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -131,7 +145,7 @@ export default function Services() {
       <section className="section-pad pt-4" data-testid="services-oa-teaser">
         <div className="max-w-6xl mx-auto">
           <div className="card-evara p-8 md:p-10 flex flex-wrap md:flex-nowrap items-center gap-8 border-[var(--evara-primary)]/30">
-            <div className="shrink-0 w-14 h-14 rounded-2xl bg-[var(--evara-primary)] text-[#05130D] flex items-center justify-center">
+            <div className="shrink-0 w-14 h-14 rounded-2xl bg-[var(--evara-primary)] text-white flex items-center justify-center">
               <Icon name="ClipboardCheck" size={24} />
             </div>
             <div className="flex-1 min-w-[240px]">

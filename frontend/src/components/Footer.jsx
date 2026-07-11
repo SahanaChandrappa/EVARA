@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-5">
-              <img src={EVARA.logoUrl} alt="EVARA" className="h-12 w-12 object-contain rounded-2xl bg-white/95 p-1" />
+              <img src={EVARA.logoUrl} alt="EVARA" className="h-12 w-12 object-contain" />
               <div>
                 <div className="font-serif text-2xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
                   EVARA

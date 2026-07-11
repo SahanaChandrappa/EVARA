@@ -13,10 +13,10 @@ const STATUSES = ["new", "contacted", "scheduled", "completed", "archived"];
 function StatusBadge({ value }) {
   const color = {
     new: "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]",
-    contacted: "bg-[#12332B] text-[#7BD8B4]",
-    scheduled: "bg-[#332B12] text-[#E4C575]",
-    completed: "bg-[#0F3A24] text-[#8CE7B6]",
-    archived: "bg-[#1C2622] text-[#8FA69A]",
+    contacted: "bg-[#E8EEF1] text-[#3A5A6F]",
+    scheduled: "bg-[#EEE9DC] text-[#7A6326]",
+    completed: "bg-[#DDEDE0] text-[#2F4833]",
+    archived: "bg-[#ECECEC] text-[#666]",
   }[value] || "bg-[var(--evara-bg-mint)]";
   return (
     <span className={`inline-block px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-semibold ${color}`}>

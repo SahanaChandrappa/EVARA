@@ -198,6 +198,20 @@ export const SERVICES = [
       "Quarterly performance reviews",
     ],
   },
+  {
+    key: "assessment",
+    title: "Operational Assessment",
+    icon: "ClipboardCheck",
+    blurb:
+      "EVARA's flagship diagnostic, a structured six-step review of your people, processes, technology, quality and governance that delivers a prioritized transformation roadmap.",
+    items: [
+      "Current-state diagnostics",
+      "Process & workflow review",
+      "Technology & data maturity",
+      "Quality & governance audit",
+      "Prioritized transformation roadmap",
+    ],
+  },
 ];
 
 // Six industries

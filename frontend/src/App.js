@@ -12,12 +12,6 @@ import Industries from "@/pages/Industries";
 import Contact from "@/pages/Contact";
 import BookConsultation from "@/pages/BookConsultation";
 import Admin from "@/pages/Admin";
-import Preloader from "@/components/Preloader";
-import CaseStudies from "@/pages/CaseStudies";
-import CaseStudyIVF from "@/pages/CaseStudyIVF";
-import CaseStudyHospital from "@/pages/CaseStudyHospital";
-import CaseStudyNABH from "@/pages/CaseStudyNABH";
-import CaseStudyStartup from "@/pages/CaseStudyStartup";
 import OperationalAssessment from "@/pages/OperationalAssessment";
 
 const pageVariants = {
@@ -61,11 +55,6 @@ function AnimatedRoutes() {
         <Route path="/operational-assessment" element={<Page><OperationalAssessment /></Page>} />
         <Route path="/framework" element={<Page><Framework /></Page>} />
         <Route path="/industries" element={<Page><Industries /></Page>} />
-        <Route path="/case-studies" element={<Page><CaseStudies /></Page>} />
-        <Route path="/case-studies/ivf" element={<Page><CaseStudyIVF /></Page>} />
-        <Route path="/case-studies/hospital" element={<Page><CaseStudyHospital /></Page>} />
-        <Route path="/case-studies/nabh" element={<Page><CaseStudyNABH /></Page>} />
-        <Route path="/case-studies/startup" element={<Page><CaseStudyStartup /></Page>} />
         <Route path="/contact" element={<Page><Contact /></Page>} />
         <Route path="/book" element={<Page><BookConsultation /></Page>} />
         <Route path="/admin" element={<Page><Admin /></Page>} />
@@ -77,7 +66,6 @@ function AnimatedRoutes() {
 function App() {
   return (
     <div className="App">
-      <Preloader />
       <BrowserRouter>
         <AnimatedRoutes />
         <Toaster

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
@@ -8,7 +8,13 @@ import { INDUSTRIES } from "@/data/evara";
 
 export default function Industries() {
   useReveal();
-  const [idx, setIdx] = React.useState(0);
+  const [params] = useSearchParams();
+  const paramIdx = parseInt(params.get("sector"), 10);
+  const validIdx = Number.isInteger(paramIdx) && paramIdx >= 0 && paramIdx < INDUSTRIES.length;
+  const [idx, setIdx] = React.useState(validIdx ? paramIdx : 0);
+  React.useEffect(() => {
+    if (validIdx) setIdx(paramIdx);
+  }, [paramIdx, validIdx]);
   const current = INDUSTRIES[idx];
 
   return (
@@ -42,8 +48,8 @@ export default function Industries() {
                       className={
                         "w-full text-left rounded-2xl border transition-all duration-300 p-4 md:p-5 flex items-center gap-4 " +
                         (selected
-                          ? "bg-[var(--evara-bg-mint)] border-[rgba(61,220,151,0.5)] shadow-[0_18px_40px_-24px_rgba(61,220,151,0.35)]"
-                          : "bg-white/[0.03] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                          ? "bg-[var(--evara-bg-mint)] border-[rgba(23,105,74,0.45)] shadow-[0_18px_40px_-24px_rgba(23,105,74,0.25)]"
+                          : "bg-white/70 border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
                       }
                       data-testid={`industry-tab-${i}`}
                     >
@@ -51,7 +57,7 @@ export default function Industries() {
                         className={
                           "shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors " +
                           (selected
-                            ? "bg-[var(--evara-primary)] text-[#05130D]"
+                            ? "bg-[var(--evara-primary)] text-white"
                             : "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]")
                         }
                       >

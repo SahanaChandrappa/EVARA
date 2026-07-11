@@ -51,7 +51,7 @@ export default function Framework() {
                       className="timeline-node transition-all"
                       style={
                         selected
-                          ? { background: "var(--evara-primary)", borderColor: "var(--evara-primary)", color: "#05130D", transform: "scale(1.1)" }
+                          ? { background: "var(--evara-primary)", borderColor: "var(--evara-primary)", color: "#fff", transform: "scale(1.1)" }
                           : undefined
                       }
                     >
