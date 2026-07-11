@@ -28,7 +28,7 @@ export default function Navbar() {
           <img
             src={EVARA.logoUrl}
             alt="EVARA logo"
-            className="h-12 w-12 md:h-14 md:w-14 object-contain"
+            className="h-12 w-12 md:h-14 md:w-14 object-contain rounded-2xl bg-white/95 p-1"
           />
           <div className="leading-tight hidden lg:block">
             <div className="font-serif text-2xl md:text-3xl tracking-wide" style={{ color: "var(--evara-primary)" }}>
@@ -52,7 +52,7 @@ export default function Navbar() {
               to={n.to}
               data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}-link`}
               className={({ isActive }) =>
-                "relative text-sm font-semibold transition-colors py-1 " +
+                "relative text-sm font-semibold transition-colors py-1 whitespace-nowrap " +
                 (isActive
                   ? "text-[var(--evara-primary)] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:bg-[var(--evara-primary)]"
                   : "text-[var(--evara-text)] hover:text-[var(--evara-primary)]")
@@ -80,7 +80,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-[var(--evara-border)] bg-white">
+        <div className="md:hidden border-t border-[var(--evara-border)] bg-[var(--evara-bg-2)]">
           <div className="px-6 py-6 flex flex-col gap-4">
             {NAV.map((n) => (
               <NavLink

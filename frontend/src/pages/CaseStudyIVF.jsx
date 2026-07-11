@@ -10,20 +10,20 @@ import SiteLayout from "@/components/SiteLayout";
 
 // ── Colour tokens ──────────────
 const C = {
-  green:      "#1D9E75",
-  greenLight: "#E1F5EE",
-  greenDark:  "#085041",
-  greenMid:   "#0F6E56",
-  gray:       "#B4B2A9",
-  grayLight:  "#F4F3EF",
-  grayMid:    "#5F5E5A",
-  purple:     "#7F77DD",
-  purpleLight:"#EEEDFE",
-  purpleDark: "#3C3489",
-  amber:      "#FAC775",
-  border:     "#E5E3DC",
-  text:       "#2C2C2A",
-  textMuted:  "#888780",
+  green:      "#3DDC97",
+  greenLight: "#113426",
+  greenDark:  "#A7F3D0",
+  greenMid:   "#6EE7B7",
+  gray:       "#4E635A",
+  grayLight:  "#12251D",
+  grayMid:    "#9FB4A8",
+  purple:     "#A79BFF",
+  purpleLight:"#262046",
+  purpleDark: "#CFC8FF",
+  amber:      "#F6C066",
+  border:     "#1E332A",
+  text:       "#ECF5EF",
+  textMuted:  "#8FA69A",
 };
 
 const centerData = [
@@ -97,7 +97,7 @@ const KPICard = ({ num, label, delta, positive = true }) => (
 
 const ChartCard = ({ title, children, style }) => (
   <div style={{
-    background: "white", border: `0.5px solid ${C.border}`,
+    background: "#0C211A", border: `0.5px solid ${C.border}`,
     borderRadius: 10, padding: "16px 18px", ...style,
   }}>
     <div style={{ fontSize: 11, fontWeight: 500, color: C.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 14 }}>{title}</div>
@@ -125,7 +125,7 @@ const HBarMetric = ({ label, before, after }) => (
 );
 
 const tooltipStyle = {
-  contentStyle: { background: "white", border: `0.5px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.text },
+  contentStyle: { background: "#0C211A", border: `0.5px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.text },
   labelStyle: { color: C.textMuted, fontSize: 11 },
 };
 
@@ -133,7 +133,7 @@ const FilterPill = ({ label, value, options, onChange }) => (
   <div>
     <div style={{ fontSize: 10, color: C.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{label}</div>
     <select value={value} onChange={e => onChange(e.target.value)}
-      style={{ fontSize: 12, border: `1px solid ${C.border}`, borderRadius: 6, padding: "5px 10px", background: "white", color: C.text, cursor: "pointer", outline: "none", minWidth: 120 }}>
+      style={{ fontSize: 12, border: `1px solid ${C.border}`, borderRadius: 6, padding: "5px 10px", background: "#0C211A", color: C.text, cursor: "pointer", outline: "none", minWidth: 120 }}>
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   </div>
@@ -152,7 +152,7 @@ function IVFCaseStudy() {
 
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", color: C.text, maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 28px", marginBottom: 24 }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 28px", marginBottom: 24 }}>
         <div>
           <Tag color="teal">Clinical &amp; Business Analytics</Tag>
           <Tag color="purple">Performance Dashboards</Tag>
@@ -186,14 +186,14 @@ function IVFCaseStudy() {
         <KPICard num="89.7%" label="Fertilisation rate"      delta="↑ from 79.3% before" />
       </div>
 
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "14px 20px", marginBottom: 20, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "14px 20px", marginBottom: 20, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
         <FilterPill label="Centre" value={centerFilter} onChange={setCenterFilter}
           options={[{ value: "all", label: "All centres" }, ...centerData.map(c => ({ value: c.center, label: c.center }))]} />
         <FilterPill label="Age group" value={ageFilter} onChange={setAgeFilter}
           options={[{ value: "all", label: "All ages" }, ...ageData.map(a => ({ value: a.group, label: a.group }))]} />
         <FilterPill label="Embryo quality" value={embryoFilter} onChange={setEmbryoFilter}
           options={[{ value: "all", label: "All" }, ...embryoData.map(e => ({ value: e.quality, label: e.quality }))]} />
-        <button onClick={resetFilters} style={{ background: "white", border: `1px solid ${C.green}`, color: C.green, fontSize: 12, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "inherit", marginBottom: 2 }}>Reset filters</button>
+        <button onClick={resetFilters} style={{ background: "#0C211A", border: `1px solid ${C.green}`, color: C.green, fontSize: 12, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "inherit", marginBottom: 2 }}>Reset filters</button>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
@@ -286,7 +286,7 @@ function IVFCaseStudy() {
         </ChartCard>
       </div>
 
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "20px 24px", marginBottom: 24 }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "20px 24px", marginBottom: 24 }}>
         <SectionLabel>Key insights</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[

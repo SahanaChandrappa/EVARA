@@ -9,19 +9,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 
 const C = {
-  green:      "#1D9E75",
-  greenLight: "#E1F5EE",
-  greenDark:  "#085041",
-  greenMid:   "#0F6E56",
-  coral:      "#D85A30",
-  coralLight: "#FAECE7",
-  coralDark:  "#993C1D",
-  gray:       "#B4B2A9",
-  grayLight:  "#F4F3EF",
-  grayMid:    "#5F5E5A",
-  border:     "#E5E3DC",
-  text:       "#2C2C2A",
-  textMuted:  "#888780",
+  green:      "#3DDC97",
+  greenLight: "#113426",
+  greenDark:  "#A7F3D0",
+  greenMid:   "#6EE7B7",
+  coral:      "#FF8A5C",
+  coralLight: "#3A2018",
+  coralDark:  "#FFC0A6",
+  gray:       "#4E635A",
+  grayLight:  "#12251D",
+  grayMid:    "#9FB4A8",
+  border:     "#1E332A",
+  text:       "#ECF5EF",
+  textMuted:  "#8FA69A",
 };
 
 const waitTimeData = [
@@ -85,7 +85,7 @@ const KPICard = ({ num, label, delta, positive = true }) => (
 );
 
 const ChartCard = ({ title, children, style }) => (
-  <div style={{ background: "white", border: `0.5px solid ${C.border}`, borderRadius: 10, padding: "16px 18px", ...style }}>
+  <div style={{ background: "#0C211A", border: `0.5px solid ${C.border}`, borderRadius: 10, padding: "16px 18px", ...style }}>
     <div style={{ fontSize: 11, fontWeight: 500, color: C.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 14 }}>{title}</div>
     {children}
   </div>
@@ -114,14 +114,14 @@ const FilterPill = ({ label, value, options, onChange }) => (
   <div>
     <div style={{ fontSize: 10, color: C.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{label}</div>
     <select value={value} onChange={e => onChange(e.target.value)}
-      style={{ fontSize: 12, border: `1px solid ${C.border}`, borderRadius: 6, padding: "5px 10px", background: "white", color: C.text, cursor: "pointer", outline: "none", minWidth: 130 }}>
+      style={{ fontSize: 12, border: `1px solid ${C.border}`, borderRadius: 6, padding: "5px 10px", background: "#0C211A", color: C.text, cursor: "pointer", outline: "none", minWidth: 130 }}>
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   </div>
 );
 
 const tooltipStyle = {
-  contentStyle: { background: "white", border: `0.5px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.text },
+  contentStyle: { background: "#0C211A", border: `0.5px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.text },
   labelStyle: { color: C.textMuted, fontSize: 11 },
 };
 
@@ -136,7 +136,7 @@ function HospitalCaseStudy() {
 
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", color: C.text, maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 28px", marginBottom: 24 }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 28px", marginBottom: 24 }}>
         <div>
           <Tag color="teal">Healthcare Transformation</Tag>
           <Tag color="coral">Patient Experience</Tag>
@@ -170,12 +170,12 @@ function HospitalCaseStudy() {
         <KPICard num="78%"    label="Patient satisfaction" delta="↑ from 54% before" />
       </div>
 
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "14px 20px", marginBottom: 20, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "14px 20px", marginBottom: 20, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
         <FilterPill label="Touchpoint" value={touchFilter} onChange={setTouchFilter}
           options={[{ value: "all", label: "All touchpoints" }, ...waitTimeData.map(d => ({ value: d.touchpoint, label: d.touchpoint }))]} />
         <FilterPill label="Department" value={deptFilter} onChange={setDeptFilter}
           options={[{ value: "all", label: "All departments" }, ...satisfactionData.map(d => ({ value: d.dept, label: d.dept }))]} />
-        <button onClick={resetFilters} style={{ background: "white", border: `1px solid ${C.green}`, color: C.green, fontSize: 12, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "inherit", marginBottom: 2 }}>Reset filters</button>
+        <button onClick={resetFilters} style={{ background: "#0C211A", border: `1px solid ${C.green}`, color: C.green, fontSize: 12, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "inherit", marginBottom: 2 }}>Reset filters</button>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
@@ -251,7 +251,7 @@ function HospitalCaseStudy() {
         </ResponsiveContainer>
       </ChartCard>
 
-      <div style={{ background: "white", border: `1px solid ${C.border}`, borderRadius: 12, padding: "20px 24px", marginBottom: 24 }}>
+      <div style={{ background: "#0C211A", border: `1px solid ${C.border}`, borderRadius: 12, padding: "20px 24px", marginBottom: 24 }}>
         <SectionLabel>Key insights</SectionLabel>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {[

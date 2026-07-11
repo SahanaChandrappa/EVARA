@@ -54,9 +54,9 @@ function Hero() {
 
             <div className="fade-up delay-4 mt-12 flex items-center gap-5">
               <div className="flex -space-x-3">
-                <span className="w-9 h-9 rounded-full bg-[var(--evara-mint)] border-2 border-white" />
-                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage-2)] border-2 border-white" />
-                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage)] border-2 border-white" />
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-mint)] border-2 border-[var(--evara-bg)]" />
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage-2)] border-2 border-[var(--evara-bg)]" />
+                <span className="w-9 h-9 rounded-full bg-[var(--evara-sage)] border-2 border-[var(--evara-bg)]" />
               </div>
               <div className="text-xs text-[var(--evara-text-2)] leading-snug">
                 <div className="font-semibold text-[var(--evara-primary)]">From assessment to implementation.</div>

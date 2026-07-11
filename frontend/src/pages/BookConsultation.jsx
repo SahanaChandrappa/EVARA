@@ -160,7 +160,7 @@ export default function BookConsultation() {
                       <CalendarIcon size={16} className="text-[var(--evara-primary)]" />
                     </button>
                   </PopoverTrigger>
-                  <PopoverContent align="start" className="w-auto p-0 bg-white border-[var(--evara-border)]">
+                  <PopoverContent align="start" className="w-auto p-0 bg-[var(--evara-bg-2)] border-[var(--evara-border)]">
                     <Calendar
                       mode="single"
                       selected={date}

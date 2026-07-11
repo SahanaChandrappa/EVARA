@@ -38,7 +38,7 @@ function OverviewPanel() {
       <div className="flex flex-wrap items-center gap-y-3">
         {OA.flow.map((step, i) => (
           <React.Fragment key={step}>
-            <span className="text-sm font-medium text-[var(--evara-primary)] bg-white border border-[var(--evara-border)] rounded-xl px-3.5 py-2 shadow-sm">
+            <span className="text-sm font-medium text-[var(--evara-primary)] bg-[var(--evara-bg-mint)] border border-[var(--evara-border)] rounded-xl px-3.5 py-2 shadow-sm">
               {step}
             </span>
             {i < OA.flow.length - 1 && (
@@ -66,15 +66,15 @@ function MethodologyPanel() {
               className={
                 "w-full text-left rounded-xl border p-3.5 flex items-center gap-3 transition-all duration-300 " +
                 (selected
-                  ? "bg-white border-[var(--evara-primary)] shadow-[0_14px_32px_-22px_rgba(31,92,74,0.3)]"
-                  : "bg-white/60 border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                  ? "bg-[var(--evara-bg-mint)] border-[rgba(61,220,151,0.5)] shadow-[0_14px_32px_-22px_rgba(61,220,151,0.4)]"
+                  : "bg-white/[0.03] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
               }
               data-testid={`oa-step-${m.key}`}
             >
               <div
                 className={
                   "shrink-0 w-9 h-9 rounded-lg flex items-center justify-center " +
-                  (selected ? "bg-[var(--evara-primary)] text-white" : "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]")
+                  (selected ? "bg-[var(--evara-primary)] text-[#05130D]" : "bg-[var(--evara-bg-mint)] text-[var(--evara-primary)]")
                 }
               >
                 <Icon name={m.icon} size={16} />
@@ -130,8 +130,8 @@ function AssessPanel() {
               className={
                 "flex items-center gap-2 rounded-full px-4 py-2.5 text-sm border transition-all duration-300 " +
                 (selected
-                  ? "bg-[var(--evara-primary)] text-white border-[var(--evara-primary)]"
-                  : "bg-white/70 text-[var(--evara-primary)] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                  ? "bg-[var(--evara-primary)] text-[#05130D] border-[var(--evara-primary)]"
+                  : "bg-white/[0.04] text-[var(--evara-primary)] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
               }
               data-testid={`oa-area-${a.name.toLowerCase()}`}
             >
@@ -276,8 +276,8 @@ export default function OperationalAssessment() {
                   className={
                     "rounded-full px-5 py-2.5 text-sm border transition-all duration-300 " +
                     (selected
-                      ? "bg-[var(--evara-primary)] text-white border-[var(--evara-primary)] shadow-[0_12px_28px_-18px_rgba(31,92,74,0.5)]"
-                      : "bg-white/70 text-[var(--evara-primary)] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
+                      ? "bg-[var(--evara-primary)] text-[#05130D] border-[var(--evara-primary)] shadow-[0_12px_28px_-18px_rgba(61,220,151,0.6)]"
+                      : "bg-white/[0.04] text-[var(--evara-primary)] border-[var(--evara-border)] hover:border-[var(--evara-sage)]")
                   }
                   data-testid={`oa-tab-${t.key}`}
                 >
