@@ -63,14 +63,14 @@ const PANELS = [
         header: "The Six Steps",
         links: HETS_PHASES.slice(0, 3).map((p) => ({
           label: `${p.num}. ${p.title}`,
-          to: "/framework",
+          to: `/framework?phase=${p.num}`,
         })),
       },
       {
         header: "\u00A0",
         links: HETS_PHASES.slice(3).map((p) => ({
           label: `${p.num}. ${p.title}`,
-          to: "/framework",
+          to: `/framework?phase=${p.num}`,
         })),
       },
     ],

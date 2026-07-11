@@ -10,6 +10,7 @@ export default function Services() {
   useReveal();
   const [params] = useSearchParams();
   const paramKey = params.get("practice");
+  const focused = Boolean(paramKey && SERVICES.some((s) => s.key === paramKey));
   const [active, setActive] = React.useState(
     SERVICES.some((s) => s.key === paramKey) ? paramKey : SERVICES[0].key
   );
@@ -23,20 +24,35 @@ export default function Services() {
     <SiteLayout>
       <section className="section-pad bg-sage-gradient" data-testid="services-hero">
         <div className="max-w-6xl mx-auto">
-          <div className="eyebrow">Services</div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Seven practices. Modular by design.<br />
-            <em className="not-italic text-[var(--evara-primary)] font-medium">Outcomes by default.</em>
-          </h1>
-          <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
-            Pick a practice to explore. Engage one for a focused problem, or combine all seven for an end-to-end transformation under EVARA’s six-step framework.
-          </p>
+          {focused ? (
+            <>
+              <div className="eyebrow">Services · Practice 0{activeIndex + 1}</div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+                <em className="not-italic text-[var(--evara-primary)] font-medium">{current.title}</em>
+              </h1>
+              <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
+                {current.blurb}
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="eyebrow">Services</div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+                Seven practices. Modular by design.<br />
+                <em className="not-italic text-[var(--evara-primary)] font-medium">Outcomes by default.</em>
+              </h1>
+              <p className="mt-8 text-lg text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
+                Pick a practice to explore. Engage one for a focused problem, or combine all seven for an end-to-end transformation under EVARA’s six-step framework.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
       <section className="section-pad pt-16" data-testid="services-picker">
         <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-start">
-          {/* Left: clickable service list */}
+          {/* Left: clickable service list (hidden in focused mode) */}
+          {!focused && (
           <nav className="md:col-span-5 md:sticky md:top-28 self-start" aria-label="Services list">
             <div className="eyebrow mb-4">Explore a practice</div>
             <ul className="space-y-2" role="tablist">
@@ -86,9 +102,19 @@ export default function Services() {
               })}
             </ul>
           </nav>
+          )}
 
           {/* Right: detail panel */}
-          <div className="md:col-span-7">
+          <div className={focused ? "md:col-span-12" : "md:col-span-7"}>
+            {focused && (
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[var(--evara-primary)] hover:underline mb-5"
+                data-testid="services-view-all-link"
+              >
+                ← View all practices
+              </Link>
+            )}
             <div
               key={current.key}
               className="card-evara p-8 md:p-10 fade-up"
@@ -142,6 +168,7 @@ export default function Services() {
         </div>
       </section>
 
+      {!focused && (
       <section className="section-pad pt-4" data-testid="services-oa-teaser">
         <div className="max-w-6xl mx-auto">
           <div className="card-evara p-8 md:p-10 flex flex-wrap md:flex-nowrap items-center gap-8 border-[var(--evara-primary)]/30">
@@ -163,7 +190,9 @@ export default function Services() {
           </div>
         </div>
       </section>
+      )}
 
+      {!focused && (
       <section className="section-pad bg-soft-sage" data-testid="services-engagement">
         <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Engagement models</div>
@@ -187,6 +216,7 @@ export default function Services() {
           </div>
         </div>
       </section>
+      )}
     </SiteLayout>
   );
 }

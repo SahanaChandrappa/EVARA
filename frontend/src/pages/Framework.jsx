@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
@@ -8,7 +8,13 @@ import { HETS_PHASES, IMPACT } from "@/data/evara";
 
 export default function Framework() {
   useReveal();
-  const [idx, setIdx] = React.useState(0);
+  const [params] = useSearchParams();
+  const phaseParam = parseInt(params.get("phase"), 10);
+  const focused = Number.isInteger(phaseParam) && phaseParam >= 1 && phaseParam <= HETS_PHASES.length;
+  const [idx, setIdx] = React.useState(focused ? phaseParam - 1 : 0);
+  React.useEffect(() => {
+    if (focused) setIdx(phaseParam - 1);
+  }, [focused, phaseParam]);
   const current = HETS_PHASES[idx];
 
   const go = (dir) => {
@@ -20,19 +26,43 @@ export default function Framework() {
     <SiteLayout>
       <section className="section-pad bg-sage-gradient bg-hero-watermark" data-testid="framework-hero">
         <div className="max-w-6xl mx-auto">
-          <div className="eyebrow">Transformation Framework</div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
-            Analyze · Diagnose · Design ·<br />
-            <em className="not-italic text-[var(--evara-primary)] font-medium">Implement · Train · Sustain.</em>
-          </h1>
-          <p className="mt-8 text-lg text-[var(--evara-text-2)] leading-relaxed max-w-3xl">
-            Click any phase below to see what it delivers. EVARA’s six-phase framework converts assessment data into measurable, sustained change across people, process and patient experience.
-          </p>
+          {focused ? (
+            <>
+              <div className="eyebrow">Framework · Step {current.num} of {HETS_PHASES.length}</div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+                <em className="not-italic text-[var(--evara-primary)] font-medium">{current.title}</em>
+              </h1>
+              <p className="mt-8 text-lg text-[var(--evara-text-2)] leading-relaxed max-w-3xl">
+                {current.summary}
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="eyebrow">Transformation Framework</div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+                Analyze · Diagnose · Design ·<br />
+                <em className="not-italic text-[var(--evara-primary)] font-medium">Implement · Train · Sustain.</em>
+              </h1>
+              <p className="mt-8 text-lg text-[var(--evara-text-2)] leading-relaxed max-w-3xl">
+                Click any phase below to see what it delivers. EVARA’s six-phase framework converts assessment data into measurable, sustained change across people, process and patient experience.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
       <section className="section-pad pt-16" data-testid="framework-picker">
         <div className="max-w-6xl mx-auto">
+          {focused ? (
+            <Link
+              to="/framework"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[var(--evara-primary)] hover:underline mb-2"
+              data-testid="framework-view-all-link"
+            >
+              ← View all phases
+            </Link>
+          ) : (
+          <>
           {/* Clickable 6-node timeline */}
           <div className="eyebrow mb-6">Explore a phase</div>
           <div className="glass-card p-6 md:p-8 timeline-rail grid grid-cols-3 md:grid-cols-6 gap-4 md:gap-6">
@@ -71,6 +101,8 @@ export default function Framework() {
               );
             })}
           </div>
+          </>
+          )}
 
           {/* Detail panel */}
           <div key={current.num} className="card-evara p-8 md:p-10 mt-8 fade-up" data-testid={`framework-panel-${idx}`}>
@@ -102,6 +134,7 @@ export default function Framework() {
             <div className="divider-rule my-7" />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
+              {!focused ? (
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => go(-1)}
@@ -120,6 +153,11 @@ export default function Framework() {
                   Next <ChevronRight size={16} />
                 </button>
               </div>
+              ) : (
+                <p className="text-xs text-[var(--evara-muted)]">
+                  Step {current.num} of {HETS_PHASES.length} · EVARA Transformation Framework
+                </p>
+              )}
               <Link to="/book" className="btn-primary" data-testid={`framework-panel-cta-${idx}`}>
                 Schedule a Consultation <ArrowRight size={16} />
               </Link>
@@ -128,6 +166,7 @@ export default function Framework() {
         </div>
       </section>
 
+      {!focused && (
       <section className="section-pad bg-soft-sage" data-testid="framework-outcomes">
         <div className="max-w-6xl mx-auto reveal">
           <div className="eyebrow">Expected outcomes</div>
@@ -151,6 +190,7 @@ export default function Framework() {
           </div>
         </div>
       </section>
+      )}
     </SiteLayout>
   );
 }
