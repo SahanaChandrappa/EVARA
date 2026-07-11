@@ -13,6 +13,7 @@ import Contact from "@/pages/Contact";
 import BookConsultation from "@/pages/BookConsultation";
 import Admin from "@/pages/Admin";
 import OperationalAssessment from "@/pages/OperationalAssessment";
+import NotFound from "@/pages/NotFound";
 
 const pageVariants = {
   initial: { opacity: 0, y: 24, filter: "blur(6px)" },
@@ -58,6 +59,7 @@ function AnimatedRoutes() {
         <Route path="/contact" element={<Page><Contact /></Page>} />
         <Route path="/book" element={<Page><BookConsultation /></Page>} />
         <Route path="/admin" element={<Page><Admin /></Page>} />
+        <Route path="*" element={<Page><NotFound /></Page>} />
       </Routes>
     </AnimatePresence>
   );

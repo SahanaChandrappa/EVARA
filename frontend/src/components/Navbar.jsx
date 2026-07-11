@@ -48,7 +48,7 @@ const PANELS = [
       {
         header: "Flagship Diagnostic",
         links: [
-          { label: "Operational Assessment", to: "/operational-assessment" },
+          { label: "Explore the Assessment", to: "/operational-assessment" },
           { label: "Schedule a Consultation", to: "/book" },
         ],
       },
