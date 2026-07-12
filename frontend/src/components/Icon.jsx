@@ -25,6 +25,7 @@ import {
   Route,
   Users,
   Cpu,
+  Check,
   Circle,
 } from "lucide-react";
 
@@ -54,6 +55,7 @@ const MAP = {
   Route,
   Users,
   Cpu,
+  Check,
 };
 
 export default function Icon({ name, size = 20, className }) {

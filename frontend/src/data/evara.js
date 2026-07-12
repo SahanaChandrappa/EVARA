@@ -112,7 +112,7 @@ export const HETS_PHASES = [
   },
 ];
 
-// Six core services
+// Seven core services
 export const SERVICES = [
   {
     key: "transformation",
@@ -120,12 +120,32 @@ export const SERVICES = [
     icon: "ShieldCheck",
     blurb:
       "End-to-end transformation across OPD, IPD, ER and discharge, patient journey mapping, service-excellence frameworks, process redesign and operational efficiency.",
-    items: [
-      "Patient journey mapping",
-      "Operational excellence",
-      "Process optimisation",
-      "Change management",
-      "Service-excellence frameworks",
+    overview:
+      "Hospitals and clinics lose time, revenue, and patient trust in the gaps between departments — the handoff from OPD to diagnostics, the wait between admission and bed allocation, the friction at discharge. EVARA's Healthcare Transformation practice maps the entire patient journey end-to-end, identifies where value leaks out of the system, and redesigns workflows so every touchpoint — OPD, IPD, ER, and discharge — runs on a shared, measurable standard of excellence. We work inside your operations, not around them, so the redesign reflects how your teams actually function and can be sustained after we leave.",
+    whoItsFor:
+      "Hospitals, multispecialty clinics, IVF and fertility centres, diagnostic chains, and healthcare startups scaling operations who are seeing symptoms like long patient wait times, bottlenecked departments, inconsistent SOP adherence, or discharge delays.",
+    deliverables: [
+      "Current-state process maps for OPD, IPD, ER, and discharge journeys",
+      "Bottleneck and root-cause analysis with quantified impact (time, cost, patient experience)",
+      "Redesigned SOPs and workflow blueprints per department",
+      "Service-excellence framework tailored to your care setting",
+      "Change management and staff rollout plan",
+      "90-day implementation roadmap with milestones",
+    ],
+    process: [
+      { phase: "Analyze", body: "Shadow the patient journey and operational data to find real friction points, not assumed ones." },
+      { phase: "Design", body: "Redesign workflows and SOPs around the bottlenecks identified." },
+      { phase: "Align", body: "Validate the new design with department heads and frontline staff before rollout." },
+      { phase: "Implement", body: "Roll out new processes with hands-on support during the transition." },
+      { phase: "Measure", body: "Track cycle times, throughput, and patient flow against baseline." },
+      { phase: "Sustain", body: "Embed monitoring and ownership so gains hold after EVARA exits." },
+    ],
+    outcomes: [
+      "Reduced patient wait times and shorter length-of-stay",
+      "Higher bed and resource utilization",
+      "Fewer discharge delays and re-work loops",
+      "20–40% reduction in patient complaints tied to operational friction",
+      "A documented, repeatable operating standard your team can run independently",
     ],
   },
   {
@@ -134,12 +154,32 @@ export const SERVICES = [
     icon: "BarChart3",
     blurb:
       "Clinical, IVF, business and patient experience analytics, converting healthcare data into decisions, dashboards and benchmarks.",
-    items: [
-      "Clinical analytics",
-      "IVF & reproductive analytics",
-      "Business analytics",
-      "Predictive analytics",
-      "NARI / ISAR / ESHRE benchmarking",
+    overview:
+      "Most healthcare organizations sit on years of clinical and operational data that's never been turned into a decision. EVARA's analytics practice converts your EMR, LIMS, financial, and patient-experience data into clean, benchmarked insight — from clinical outcome trends and IVF cycle performance to occupancy, revenue cycle, and patient satisfaction. We combine clinical domain knowledge with rigorous biostatistics, so the numbers hold up to audit and actually change what leadership decides next.",
+    whoItsFor:
+      "Hospitals, IVF and fertility clinics, diagnostic labs, and polyclinics that have data but lack the in-house statistical or analytics capacity to turn it into decisions — or whose current reporting doesn't stand up to clinical or regulatory scrutiny.",
+    deliverables: [
+      "Data audit and cleaning of existing clinical/operational datasets",
+      "Clinical outcome and IVF cycle performance analysis (success rates, predictors, benchmarking)",
+      "Business performance analytics (revenue cycle, occupancy, payer mix)",
+      "Patient experience analytics tied to satisfaction and complaint data",
+      "Statistically validated reports suitable for leadership, boards, or publication",
+      "Recommendations translated into an action list, not just a report",
+    ],
+    process: [
+      { phase: "Analyze", body: "Audit data sources, quality, and gaps across clinical and business systems." },
+      { phase: "Design", body: "Define the analytical framework and metrics that matter to your goals." },
+      { phase: "Align", body: "Confirm definitions and benchmarks with clinical and business stakeholders." },
+      { phase: "Implement", body: "Build the analysis using appropriate statistical methods for the data type." },
+      { phase: "Measure", body: "Validate findings and stress-test results against known clinical logic." },
+      { phase: "Sustain", body: "Hand over reproducible reporting templates your team can run going forward." },
+    ],
+    outcomes: [
+      "Clear, benchmarked view of clinical and business performance",
+      "Statistically defensible reporting for leadership, investors, or accreditation bodies",
+      "Faster, evidence-based decision-making instead of gut-feel",
+      "Identification of underperforming service lines or protocols before they become losses",
+      "A foundation for ongoing dashboard and KPI tracking",
     ],
   },
   {
@@ -148,12 +188,32 @@ export const SERVICES = [
     icon: "BadgeCheck",
     blurb:
       "NABH and JCI readiness, clinical audits, documentation reviews and quality indicator monitoring, built to pass audits and improve outcomes.",
-    items: [
-      "NABH readiness",
-      "JCI support",
-      "Clinical audits",
-      "Documentation reviews",
-      "Mock audits & gap assessments",
+    overview:
+      "Accreditation shouldn't be a fire drill before a survey. EVARA builds NABH and JCI readiness into your everyday operations — running clinical audits, reviewing documentation against standards, and setting up quality indicator monitoring that keeps you continuously survey-ready. The goal isn't just passing an audit; it's building a quality system that improves patient safety and outcomes year-round.",
+    whoItsFor:
+      "Hospitals and clinics preparing for NABH or JCI accreditation (first-time or renewal), or organizations whose quality documentation and indicator tracking has fallen behind day-to-day operations.",
+    deliverables: [
+      "Gap analysis against NABH/JCI standards",
+      "Clinical and documentation audits with corrective action plans",
+      "Standardized quality indicator dashboard and monitoring cadence",
+      "Mock survey and readiness assessment before the actual audit",
+      "Staff training on documentation and compliance requirements",
+      "Sustainable quality governance structure post-accreditation",
+    ],
+    process: [
+      { phase: "Analyze", body: "Assess current compliance against the relevant accreditation standard." },
+      { phase: "Design", body: "Build a corrective action plan and documentation framework to close gaps." },
+      { phase: "Align", body: "Train department leads and staff on standards and their role in compliance." },
+      { phase: "Implement", body: "Execute audits, documentation fixes, and indicator tracking systems." },
+      { phase: "Measure", body: "Run mock surveys to validate readiness before the real assessment." },
+      { phase: "Sustain", body: "Establish ongoing governance so compliance doesn't lapse after certification." },
+    ],
+    outcomes: [
+      "Audit-ready documentation and clinical processes",
+      "Higher first-attempt accreditation success",
+      "Continuous quality indicator visibility instead of pre-survey scrambles",
+      "Reduced clinical risk and improved patient safety metrics",
+      "A quality culture embedded in daily operations, not just audit season",
     ],
   },
   {
@@ -162,12 +222,32 @@ export const SERVICES = [
     icon: "GraduationCap",
     blurb:
       "Behavioural, scientific and leadership programs that turn frontline teams into a transformation engine, including train-the-trainer certification.",
-    items: [
-      "Leadership development",
-      "Behavioural & soft-skill programs",
-      "Sales & conversion excellence",
-      "Train-the-trainer certification",
-      "Customized learning journeys",
+    overview:
+      "Process redesigns and quality systems only work if the people running them are equipped to sustain them. EVARA's Leadership & Capability practice builds that muscle — combining behavioural science, clinical leadership training, and train-the-trainer certification so your frontline and mid-management teams don't just follow new processes, they own and improve them.",
+    whoItsFor:
+      "Hospitals, clinics, and healthcare organizations undergoing transformation, quality, or culture-change initiatives that need internal capability to sustain the change — not just external consultants running it.",
+    deliverables: [
+      "Leadership and frontline capability assessment",
+      "Customized behavioural and clinical leadership training curriculum",
+      "Train-the-trainer certification for internal champions",
+      "Coaching and mentoring support during rollout",
+      "Capability scorecards to track skill development over time",
+      "Sustainability plan for ongoing internal training delivery",
+    ],
+    process: [
+      { phase: "Analyze", body: "Assess current leadership and frontline capability gaps." },
+      { phase: "Design", body: "Build a training curriculum matched to your clinical and operational context." },
+      { phase: "Align", body: "Identify and prepare internal champions for train-the-trainer certification." },
+      { phase: "Implement", body: "Deliver training programs and hands-on coaching." },
+      { phase: "Measure", body: "Track capability growth against baseline scorecards." },
+      { phase: "Sustain", body: "Transfer ownership to certified internal trainers for long-term delivery." },
+    ],
+    outcomes: [
+      "Certified internal trainers able to sustain programs without external dependency",
+      "Stronger frontline ownership of transformation and quality initiatives",
+      "Improved staff engagement and retention",
+      "Consistent leadership behaviour across departments",
+      "A repeatable capability-building system, not a one-off workshop",
     ],
   },
   {
@@ -176,12 +256,32 @@ export const SERVICES = [
     icon: "HeartHandshake",
     blurb:
       "Diagnose, design and embed a patient-first culture, NPS lift, complaint reduction and emotionally intelligent service touchpoints.",
-    items: [
-      "Patient journey redesign",
-      "NPS & complaint analytics",
-      "Counselling excellence",
-      "Service recovery frameworks",
-      "Experience benchmarking",
+    overview:
+      "Clinical excellence alone doesn't guarantee patient loyalty — how patients feel at every touchpoint does. EVARA diagnoses where your patient experience breaks down, redesigns service touchpoints with emotional intelligence built in, and embeds a patient-first culture across staff — moving NPS up and complaints down in a measurable, sustained way.",
+    whoItsFor:
+      "Hospitals, IVF and fertility clinics, and diagnostic centres facing declining NPS, rising patient complaints, or looking to differentiate on experience in a competitive market.",
+    deliverables: [
+      "Patient journey and touchpoint diagnostic (surveys, complaint data, mystery patient audits)",
+      "Root-cause analysis of experience gaps and complaint drivers",
+      "Redesigned service touchpoints and communication scripts",
+      "Staff training on emotionally intelligent patient interactions",
+      "NPS and complaint-tracking dashboard",
+      "Culture-embedding plan for sustained patient-first behaviour",
+    ],
+    process: [
+      { phase: "Analyze", body: "Diagnose experience gaps using patient feedback, complaints, and journey audits." },
+      { phase: "Design", body: "Redesign touchpoints and scripts around identified pain points." },
+      { phase: "Align", body: "Train staff on emotionally intelligent, patient-first interactions." },
+      { phase: "Implement", body: "Roll out new touchpoints and behaviours across departments." },
+      { phase: "Measure", body: "Track NPS and complaint volume against baseline." },
+      { phase: "Sustain", body: "Embed patient-first behaviours into onboarding and performance reviews." },
+    ],
+    outcomes: [
+      "Measurable NPS improvement",
+      "20–40% reduction in patient complaints",
+      "Stronger patient loyalty and word-of-mouth referrals",
+      "Staff equipped to handle sensitive patient interactions consistently",
+      "A patient-first culture that persists beyond the engagement",
     ],
   },
   {
@@ -190,26 +290,66 @@ export const SERVICES = [
     icon: "LineChart",
     blurb:
       "Decision-grade dashboards and embedded analytics partnership, KPIs, leadership reviews and statistical rigor on tap.",
-    items: [
-      "KPI architecture",
-      "Leadership dashboards",
-      "Embedded analytics support",
-      "Statistical & trend reporting",
-      "Quarterly performance reviews",
+    overview:
+      "Most hospital dashboards show activity, not decisions. EVARA builds decision-grade dashboards — KPIs that map directly to leadership priorities, refreshed on a cadence that matches your review cycles, backed by real statistical rigor rather than surface-level counts. We don't just hand over a dashboard; we partner on an ongoing basis so your leadership always has analytics support on tap for the decisions that matter.",
+    whoItsFor:
+      "Hospital and clinic leadership teams who need reliable, board-ready KPI reporting and want ongoing analytics support rather than a one-time report.",
+    deliverables: [
+      "KPI framework aligned to strategic and operational priorities",
+      "Custom dashboard build (clinical, operational, and financial views)",
+      "Leadership review cadence and reporting templates",
+      "Statistical validation of trends and anomalies flagged in the dashboard",
+      "Embedded analytics partnership with defined SLA for ongoing support",
+      "Dashboard training for internal teams",
+    ],
+    process: [
+      { phase: "Analyze", body: "Identify the KPIs that actually drive leadership decisions." },
+      { phase: "Design", body: "Architect the dashboard structure and data pipeline." },
+      { phase: "Align", body: "Confirm metric definitions and review cadence with leadership." },
+      { phase: "Implement", body: "Build and deploy the dashboard with statistical validation built in." },
+      { phase: "Measure", body: "Run the dashboard through live leadership reviews and refine." },
+      { phase: "Sustain", body: "Establish an embedded support model for ongoing updates and analysis." },
+    ],
+    outcomes: [
+      "A single source of truth for leadership decision-making",
+      "Faster identification of underperforming areas",
+      "Statistically sound trend analysis instead of misleading raw numbers",
+      "Consistent, structured leadership review cycles",
+      "Ongoing analytics partnership beyond the initial build",
     ],
   },
   {
     key: "assessment",
     title: "Operational Assessment",
     icon: "ClipboardCheck",
+    flagship: true,
     blurb:
       "EVARA's flagship diagnostic, a structured six-step review of your people, processes, technology, quality and governance that delivers a prioritized transformation roadmap.",
-    items: [
-      "Current-state diagnostics",
-      "Process & workflow review",
-      "Technology & data maturity",
-      "Quality & governance audit",
-      "Prioritized transformation roadmap",
+    overview:
+      "Before any transformation, quality, or analytics engagement, there's a question every leadership team needs answered: where exactly are we losing value, and in what order should we fix it? EVARA's Operational Assessment is the flagship diagnostic that answers this — a structured, six-step review across people, processes, technology, quality, and governance — that ends not with a generic report, but a prioritized, sequenced roadmap your team can act on immediately.",
+    whoItsFor:
+      "Hospitals, IVF and fertility clinics, diagnostic chains, and healthcare organizations that need an objective, comprehensive baseline before committing to a larger transformation, quality, or analytics investment.",
+    deliverables: [
+      "Structured assessment across five domains: people, processes, technology, quality, governance",
+      "Findings report with quantified gaps and risk areas",
+      "Prioritized transformation roadmap, sequenced by impact and effort",
+      "Leadership presentation and readout session",
+      "Recommended engagement pathway (which EVARA practices address which gaps)",
+    ],
+    process: [
+      { phase: "Analyze", body: "Conduct structured interviews, process observation, and data review across all five domains." },
+      { phase: "Design", body: "Synthesize findings into a gap analysis with quantified impact." },
+      { phase: "Align", body: "Validate findings with leadership to confirm priorities." },
+      { phase: "Implement", body: "Build the prioritized roadmap sequencing fixes by impact and feasibility." },
+      { phase: "Measure", body: "Define baseline metrics against which future progress will be tracked." },
+      { phase: "Sustain", body: "Hand over the roadmap with clear ownership and milestones for execution." },
+    ],
+    outcomes: [
+      "A clear, objective baseline of organizational health",
+      "A prioritized roadmap instead of a generic findings report",
+      "Leadership alignment on what to fix first",
+      "A defensible business case for follow-on transformation, quality, or analytics work",
+      "The foundation for all other EVARA engagements",
     ],
   },
 ];

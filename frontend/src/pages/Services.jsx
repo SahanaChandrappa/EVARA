@@ -121,28 +121,92 @@ export default function Services() {
               className="card-evara p-8 md:p-10 fade-up"
               data-testid={`service-panel-${current.key}`}
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-start gap-4 flex-wrap">
                 <div className="icon-chip">
                   <Icon name={current.icon} size={22} />
                 </div>
-                <div>
-                  <div className="eyebrow">Practice · 0{activeIndex + 1}</div>
+                <div className="flex-1 min-w-[240px]">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="eyebrow">Practice · 0{activeIndex + 1}</div>
+                    {current.flagship && (
+                      <span className="inline-flex items-center rounded-full bg-[var(--evara-primary)] text-white px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] font-semibold">
+                        Flagship diagnostic
+                      </span>
+                    )}
+                  </div>
                   <h2 className="font-serif text-2xl md:text-4xl mt-1 text-[var(--evara-primary)] leading-tight">
                     {current.title}
                   </h2>
+                  <p className="mt-3 text-sm md:text-base text-[var(--evara-text-2)] leading-relaxed italic">
+                    {current.blurb}
+                  </p>
                 </div>
               </div>
 
-              <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">{current.blurb}</p>
+              <div className="divider-rule my-7" />
+
+              {/* Overview */}
+              <div className="eyebrow mb-3">Overview</div>
+              <p className="text-[var(--evara-text-2)] leading-relaxed">{current.overview}</p>
+
+              {/* Who It's For */}
+              <div className="mt-7 rounded-2xl border border-[var(--evara-border)] bg-[var(--evara-bg-mint)]/60 p-5 md:p-6">
+                <div className="eyebrow mb-2">Who it&apos;s for</div>
+                <p className="text-sm text-[var(--evara-text-2)] leading-relaxed">
+                  {current.whoItsFor}
+                </p>
+              </div>
 
               <div className="divider-rule my-7" />
 
-              <div className="eyebrow mb-4">Capabilities</div>
+              {/* Deliverables */}
+              <div className="eyebrow mb-4">What you get — deliverables</div>
               <ul className="grid sm:grid-cols-2 gap-y-3 gap-x-6 text-sm">
-                {current.items.map((it) => (
-                  <li key={it} className="flex items-start gap-2.5">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--evara-sage)] shrink-0" />
-                    <span>{it}</span>
+                {current.deliverables.map((d) => (
+                  <li key={d} className="flex items-start gap-2.5" data-testid={`service-deliverable-${current.key}`}>
+                    <span className="mt-1.5 shrink-0 text-[var(--evara-primary)]">
+                      <Icon name="Check" size={14} />
+                    </span>
+                    <span className="leading-relaxed">{d}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="divider-rule my-7" />
+
+              {/* Process — 6 step timeline */}
+              <div className="eyebrow mb-5">Our process — six steps</div>
+              <ol className="grid md:grid-cols-2 gap-4">
+                {current.process.map((p, idx) => (
+                  <li
+                    key={p.phase}
+                    className="relative rounded-2xl border border-[var(--evara-border)] bg-white p-4 md:p-5 flex items-start gap-4"
+                    data-testid={`service-process-step-${current.key}-${idx}`}
+                  >
+                    <div className="shrink-0 w-9 h-9 rounded-lg bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] font-serif text-base flex items-center justify-center">
+                      0{idx + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-serif text-lg text-[var(--evara-primary)] leading-tight">
+                        {p.phase}
+                      </div>
+                      <p className="mt-1.5 text-sm text-[var(--evara-text-2)] leading-relaxed">
+                        {p.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="divider-rule my-7" />
+
+              {/* Outcomes */}
+              <div className="eyebrow mb-4">Outcomes you can expect</div>
+              <ul className="space-y-2.5">
+                {current.outcomes.map((o) => (
+                  <li key={o} className="flex items-start gap-3 text-sm" data-testid={`service-outcome-${current.key}`}>
+                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[var(--evara-primary)] shrink-0" />
+                    <span className="leading-relaxed">{o}</span>
                   </li>
                 ))}
               </ul>
