@@ -7,7 +7,6 @@ import SiteLayout from "@/components/SiteLayout";
 import Icon from "@/components/Icon";
 import PhaseStepper from "@/components/PhaseStepper";
 import CountUp from "@/components/CountUp";
-import ServiceDashboard from "@/components/ServiceDashboard";
 import { SERVICES, ENGAGEMENT_MODELS, HETS_PHASES } from "@/data/evara";
 
 const EASE = [0.4, 0, 0.2, 1];
@@ -338,11 +337,6 @@ function ServicePractice({ service, index }) {
               </motion.li>
             ))}
           </ul>
-
-          {/* Sample dashboard */}
-          <div className="mt-12">
-            <ServiceDashboard serviceKey={service.key} serviceTitle={service.title} />
-          </div>
         </div>
       </section>
 
@@ -395,7 +389,7 @@ function ServicePractice({ service, index }) {
                   transition={{ duration: 0.25, ease: EASE }}
                 >
                   <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)]">
-                    Phase {HETS_PHASES[activePhase].num} · {HETS_PHASES[activePhase].title} — for {service.title}
+                    Phase {HETS_PHASES[activePhase].num} · {HETS_PHASES[activePhase].title} for {service.title}
                   </div>
                   <p className="mt-2 text-sm text-[var(--evara-text-2)] leading-relaxed">
                     {service.process.find((p) => p.phase === HETS_PHASES[activePhase].title)?.body ||

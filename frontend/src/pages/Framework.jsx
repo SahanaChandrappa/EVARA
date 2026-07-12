@@ -223,7 +223,7 @@ function FrameworkPhase({ idx, onSelectPhase }) {
             <Reveal>
               <div className="eyebrow">What happens in this phase</div>
               <p className="mt-4 text-[var(--evara-text-2)] leading-relaxed">
-                {current.summary} EVARA teams work inside your operations during this phase — not from a slide deck — so the outputs reflect how your teams actually work and set the foundation for the next step.
+                {current.summary} EVARA teams work inside your operations during this phase, not from a slide deck, so the outputs reflect how your teams actually work and set the foundation for the next step.
               </p>
             </Reveal>
           </div>
