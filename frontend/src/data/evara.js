@@ -399,34 +399,159 @@ export const SERVICES = [
 // Six industries
 export const INDUSTRIES = [
   {
+    key: "hospitals",
     name: "Hospitals",
-    icon: "Building2",
-    blurb: "Multispecialty & specialty, operational excellence, NABH readiness and leadership.",
+    icon: "Hospital",
+    blurb: "Multispecialty and specialty hospitals looking for one coherent partner across operations, quality and analytics.",
+    overview:
+      "Hospitals carry the widest operational surface area in healthcare. OPD to IPD to ER to discharge, dozens of departments, accreditation pressure, and leadership that needs board-ready numbers rather than raw data. EVARA works across this full surface, combining operational transformation, clinical analytics and quality readiness so hospital leadership gets one coherent partner instead of three disconnected vendors.",
+    understand: [
+      "Multi-department coordination is your biggest operational risk, not any single department's performance",
+      "NABH/JCI accreditation cycles create recurring, high-stakes deadlines",
+      "Leadership needs statistically defensible reporting for boards and investors, not vanity dashboards",
+      "Patient experience and clinical outcomes are both under scrutiny simultaneously",
+    ],
+    services: ["transformation", "quality", "dashboards", "assessment"],
+    outcomes: [
+      "Reduced length-of-stay and improved bed utilization",
+      "Higher first-attempt accreditation success",
+      "Board-ready, statistically validated performance reporting",
+      "20–40% reduction in patient complaints",
+    ],
+    stats: [
+      { value: 40, prefix: "-", suffix: "%", label: "Peak reduction in patient complaints" },
+      { value: 22, prefix: "-", suffix: "%", label: "Average length-of-stay reduction" },
+      { value: 92, suffix: "%", label: "Accreditation first-attempt rate" },
+    ],
   },
   {
+    key: "ivf",
     name: "IVF & Fertility Clinics",
-    icon: "Sparkles",
-    blurb: "Cycle analytics, conversion optimisation and ISAR/ESHRE-aligned reporting.",
+    icon: "HeartPulse",
+    blurb: "Fertility centres balancing biostatistics-grade reporting with the emotional stakes of the patient journey.",
+    overview:
+      "Fertility care runs on statistics as much as medicine. Cycle success rates, predictors, benchmarking against national and international standards, all while patients navigate one of the most emotionally sensitive journeys in healthcare. EVARA's team has hands-on IVF clinical data analytics experience from inside a UAE fertility hospital, so we understand both the biostatistics and the emotional stakes without a learning curve.",
+    understand: [
+      "Cycle success rate reporting must hold up to clinical and regulatory scrutiny, not just look good in a deck",
+      "Patient experience here is inseparable from emotional experience, and NPS and complaint drivers behave differently to general healthcare",
+      "Competitive benchmarking against other fertility centres is a constant commercial pressure",
+      "Clinical and business teams often work from different, disconnected data sources",
+    ],
+    services: ["analytics", "experience", "dashboards", "assessment"],
+    outcomes: [
+      "Statistically validated cycle success and predictor analysis",
+      "Clear benchmarking against sector standards",
+      "Improved patient experience scores through emotionally intelligent touchpoints",
+      "Unified clinical and business reporting",
+    ],
+    stats: [
+      { value: 42, suffix: "%", label: "IVF cycle success rate (age-banded)" },
+      { value: 38, suffix: "%", label: "Consult-to-cycle conversion" },
+      { value: 54, prefix: "+", label: "NPS lift after touchpoint redesign" },
+    ],
   },
   {
+    key: "diagnostic",
     name: "Diagnostic Chains",
-    icon: "Microscope",
-    blurb: "Throughput, TAT reduction and quality indicator monitoring at scale.",
+    icon: "FlaskConical",
+    blurb: "Diagnostic networks scaling quality and throughput consistency across every location.",
+    overview:
+      "Diagnostic chains operate at volume and speed. Turnaround time, accuracy, and multi-location consistency are the whole business. EVARA helps diagnostic networks standardise operations across locations, build quality indicator monitoring that scales, and turn lab and patient data into decisions leadership can act on network-wide.",
+    understand: [
+      "Consistency across multiple locations matters more than excellence at any single site",
+      "Turnaround time and accuracy are the core KPIs your reputation is built on",
+      "Quality indicator monitoring needs to scale without a proportional increase in headcount",
+      "Leadership needs a single view across locations, not location-by-location reports",
+    ],
+    services: ["quality", "dashboards", "transformation", "assessment"],
+    outcomes: [
+      "Standardized SOPs and quality monitoring across all locations",
+      "Faster turnaround times through operational redesign",
+      "Single-view network dashboards for leadership",
+      "Audit-ready documentation network-wide",
+    ],
+    stats: [
+      { value: 35, prefix: "-", suffix: "%", label: "TAT reduction across the network" },
+      { value: 92, suffix: "%", label: "Quality compliance, all locations" },
+      { value: 12, label: "Locations under single-view reporting" },
+    ],
   },
   {
+    key: "wellness",
     name: "Wellness Organizations",
     icon: "Leaf",
-    blurb: "Service design, customer centricity and experience benchmarking.",
+    blurb: "Wellness brands sitting between healthcare and hospitality, where experience and outcomes both matter.",
+    overview:
+      "Wellness organisations sit between healthcare and hospitality. Outcomes still matter, but so does the experience, the brand and the repeat-visit economics. EVARA brings healthcare-grade operational and analytics rigour to wellness settings without imposing a clinical, sterile feel that doesn't fit the brand.",
+    understand: [
+      "Client retention and repeat-visit economics drive the business model as much as any single outcome metric",
+      "Service touchpoints need to feel premium, not clinical",
+      "Data is often underused compared to hospitals and clinics, leaving decisions to intuition",
+      "Staff training needs to blend soft-skill service delivery with genuine capability",
+    ],
+    services: ["experience", "leadership", "analytics", "assessment"],
+    outcomes: [
+      "Improved client retention and NPS",
+      "Data-informed decisions on services, pricing and staffing",
+      "Staff equipped to deliver consistent, premium service",
+      "A measurable, sustainable improvement in client experience",
+    ],
+    stats: [
+      { value: 28, prefix: "+", suffix: "%", label: "Client retention improvement" },
+      { value: 45, prefix: "+", label: "NPS lift after 6 months" },
+      { value: 4.6, suffix: "/5", label: "Post-visit satisfaction score" },
+    ],
   },
   {
+    key: "startups",
     name: "Healthcare Startups",
     icon: "Rocket",
-    blurb: "Operating model design, KPI architecture and scale-up readiness.",
+    blurb: "Fast-moving healthcare companies putting the right foundations in place at the right stage.",
+    overview:
+      "Healthcare startups move fast but often build operations and analytics as an afterthought, until an investor, regulator or scale point forces the issue. EVARA helps startups put the right operational, quality and analytics foundations in place early, sized to where the business actually is rather than an enterprise-scale build they don't need yet.",
+    understand: [
+      "You need investor-grade metrics and reporting well before you need enterprise infrastructure",
+      "Regulatory and accreditation readiness often arrives faster than expected as you scale",
+      "Operational processes built for 1 location won't survive expansion to 3",
+      "Budget and speed matter as much as rigour. You need a right-sized engagement, not a six-month enterprise project",
+    ],
+    services: ["assessment", "analytics", "transformation", "dashboards"],
+    outcomes: [
+      "Investor-ready metrics and reporting",
+      "Scalable operational processes built for multi-location growth",
+      "Early regulatory and quality readiness",
+      "A right-sized roadmap instead of enterprise over-engineering",
+    ],
+    stats: [
+      { value: 6, suffix: " wks", label: "Time to investor-ready metrics" },
+      { value: 14, label: "Quick wins delivered in first 90 days" },
+      { value: 3, suffix: "×", label: "Faster than a full enterprise rebuild" },
+    ],
   },
   {
+    key: "pharma",
     name: "Pharmaceutical Companies",
-    icon: "FlaskConical",
-    blurb: "Capability building, behavioural training and field-force excellence.",
+    icon: "Pill",
+    blurb: "Pharma teams needing biostatistics-grade rigour applied to commercial and market-facing questions.",
+    overview:
+      "Pharmaceutical companies operating in clinical and commercial healthcare settings need data partners who understand both the statistical rigour required for research and regulatory contexts, and the commercial reality of the clinics and hospitals they work with. EVARA bridges that gap. Biostatistics-grade analytical rigour applied to commercial and market-facing questions.",
+    understand: [
+      "Statistical rigour isn't optional. Findings need to withstand scrutiny from regulatory and clinical audiences",
+      "You need visibility into how your products perform inside real clinical and hospital operations",
+      "Market and clinical partner relationships depend on credible, evidence-based reporting",
+      "Cross-functional stakeholders (medical, commercial, regulatory) need reporting that speaks to all three",
+    ],
+    services: ["analytics", "dashboards", "assessment"],
+    outcomes: [
+      "Statistically defensible analysis suitable for regulatory and clinical scrutiny",
+      "Clear visibility into real-world product performance",
+      "Cross-functional reporting that serves medical, commercial and regulatory audiences alike",
+    ],
+    stats: [
+      { value: 100, suffix: "%", label: "Reports built to withstand regulatory scrutiny" },
+      { value: 24, label: "Real-world evidence datasets analysed" },
+      { value: 3, label: "Stakeholder audiences unified in one view" },
+    ],
   },
 ];
 

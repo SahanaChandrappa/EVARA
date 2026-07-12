@@ -82,16 +82,16 @@ const PANELS = [
     columns: [
       {
         header: "By Sector",
-        links: INDUSTRIES.slice(0, 3).map((ind, i) => ({
+        links: INDUSTRIES.slice(0, 3).map((ind) => ({
           label: ind.name,
-          to: `/industries?sector=${i}`,
+          to: `/industries?sector=${ind.key}`,
         })),
       },
       {
         header: "\u00A0",
-        links: INDUSTRIES.slice(3).map((ind, i) => ({
+        links: INDUSTRIES.slice(3).map((ind) => ({
           label: ind.name,
-          to: `/industries?sector=${i + 3}`,
+          to: `/industries?sector=${ind.key}`,
         })),
       },
     ],

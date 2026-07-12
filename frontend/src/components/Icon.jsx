@@ -26,6 +26,9 @@ import {
   Users,
   Cpu,
   Check,
+  Hospital,
+  HeartPulse,
+  Pill,
   Circle,
 } from "lucide-react";
 
@@ -56,6 +59,9 @@ const MAP = {
   Users,
   Cpu,
   Check,
+  Hospital,
+  HeartPulse,
+  Pill,
 };
 
 export default function Icon({ name, size = 20, className }) {
