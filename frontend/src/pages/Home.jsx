@@ -16,6 +16,8 @@ import {
   IMPACT,
   WHY_EVARA,
   IMAGES,
+  PILLARS,
+  EXPERTS,
 } from "@/data/evara";
 
 const EASE = [0.4, 0, 0.2, 1];
@@ -599,6 +601,125 @@ function WhyEvara() {
   );
 }
 
+/* -------- VALUE PILLARS strip — minimalist 5-icon row -------- */
+function Pillars() {
+  const prm = useReducedMotion();
+  return (
+    <section className="pt-6 pb-6 border-b border-[var(--evara-border)]" data-testid="pillars-section">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+          {PILLARS.map((p, i) => (
+            <motion.div
+              key={p.title}
+              className="flex flex-col items-start gap-3"
+              initial={prm ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.4, ease: EASE, delay: i * 0.06 }}
+              data-testid={`pillar-${p.title.toLowerCase()}`}
+            >
+              <span className="w-10 h-10 rounded-lg bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
+                <Icon name={p.icon} size={18} />
+              </span>
+              <div>
+                <div className="font-serif text-lg text-[var(--evara-primary)] leading-tight">
+                  {p.title}
+                </div>
+                <p className="mt-1 text-xs text-[var(--evara-text-2)] leading-snug">
+                  {p.body}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------- CTA BAND — bold contextual question with paired CTAs -------- */
+function CTABand() {
+  const prm = useReducedMotion();
+  return (
+    <section className="section-pad pt-16 pb-6" data-testid="cta-band-section">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          className="rounded-3xl border border-[var(--evara-border)] bg-[var(--evara-bg-mint)] p-8 md:p-12 grid md:grid-cols-12 gap-8 items-center"
+          initial={prm ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55, ease: EASE }}
+        >
+          <div className="md:col-span-8">
+            <div className="eyebrow text-[var(--evara-primary)]">Planning a transformation?</div>
+            <h3 className="font-serif text-2xl md:text-4xl mt-3 leading-tight text-[var(--evara-primary)]">
+              Whether you&rsquo;re scoping an assessment, preparing for accreditation, or building your first analytics team, we&rsquo;ll meet you where you are.
+            </h3>
+          </div>
+          <div className="md:col-span-4 flex md:justify-end gap-3 flex-wrap">
+            <Link to="/book" className="btn-primary" data-testid="cta-band-book-btn">
+              Schedule a Consultation <ArrowRight size={16} />
+            </Link>
+            <Link to="/framework" className="btn-secondary" data-testid="cta-band-framework-btn">
+              See the framework
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* -------- EXPERTS — role-based cards -------- */
+function Experts() {
+  const prm = useReducedMotion();
+  return (
+    <section className="section-pad" data-testid="experts-section">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-12 gap-10 items-end mb-12">
+          <div className="md:col-span-6">
+            <Reveal><Eyebrow>The team</Eyebrow></Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
+                A senior bench, <em className="not-italic text-[var(--evara-primary)] font-medium">not a junior slide deck.</em>
+              </h2>
+            </Reveal>
+          </div>
+          <div className="md:col-span-6">
+            <Reveal delay={0.15}>
+              <p className="text-[var(--evara-text-2)] leading-relaxed">
+                Every EVARA engagement is run by senior practitioners with hands-on healthcare experience. No revolving door of analysts, no learning curve on your budget.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {EXPERTS.map((e, i) => (
+            <motion.div
+              key={e.role}
+              className="rounded-2xl border border-[var(--evara-border)] bg-white p-6 flex flex-col"
+              initial={prm ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, ease: EASE, delay: i * 0.08 }}
+              whileHover={prm ? {} : { y: -4 }}
+              data-testid={`expert-card-${i}`}
+            >
+              <div className="w-12 h-12 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
+                <Icon name={e.icon} size={20} />
+              </div>
+              <div className="eyebrow mt-5">Role · 0{i + 1}</div>
+              <h3 className="font-serif text-lg mt-2 text-[var(--evara-primary)] leading-snug">{e.role}</h3>
+              <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed">{e.body}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* -------- FINAL CTA — calm single-unit reveal + prominent hover scale -------- */
 function FinalCTA() {
   const prm = useReducedMotion();
@@ -637,12 +758,15 @@ export default function Home() {
   return (
     <SiteLayout>
       <Hero />
+      <Pillars />
       <AboutSection />
       <FrameworkTimeline />
       <ServicesSection />
+      <CTABand />
       <SampleDashboards />
       <WhoWeServe />
       <ImpactSection />
+      <Experts />
       <WhyEvara />
       <FinalCTA />
     </SiteLayout>

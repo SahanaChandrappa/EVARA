@@ -915,3 +915,36 @@ export const IMAGES = {
   consultation:
     "https://images.pexels.com/photos/5452228/pexels-photo-5452228.jpeg?auto=compress&cs=tinysrgb&w=1200",
 };
+
+// Value pillars — compact horizontal strip (Home)
+export const PILLARS = [
+  { title: "Rigor", body: "Clinical depth and biostatistics-grade analysis.", icon: "Microscope" },
+  { title: "Depth", body: "Healthcare-specific expertise, not generic consulting.", icon: "Stethoscope" },
+  { title: "Speed", body: "Right-sized engagements. No six-month lag.", icon: "Rocket" },
+  { title: "Ownership", body: "We work inside operations, not around them.", icon: "HeartHandshake" },
+  { title: "Impact", body: "Outcomes agreed before scope. Measured after.", icon: "Target" },
+];
+
+// EVARA experts — role-based, no invented names
+export const EXPERTS = [
+  {
+    role: "Healthcare Consultant",
+    icon: "Stethoscope",
+    body: "A senior partner for hospital and clinic leadership across operations, quality and strategy, with a decade of engagements behind them.",
+  },
+  {
+    role: "Clinical Analytics Lead",
+    icon: "BarChart3",
+    body: "Biostatistics-grade analysis rooted in real clinical experience, including hands-on IVF outcome analytics from inside a UAE fertility hospital.",
+  },
+  {
+    role: "Quality & Accreditation Director",
+    icon: "BadgeCheck",
+    body: "NABH and JCI readiness expertise built through multiple first-attempt accreditation wins across multispecialty hospitals.",
+  },
+  {
+    role: "Capability & Culture Lead",
+    icon: "GraduationCap",
+    body: "Behavioural science and clinical leadership programmes that turn frontline teams into a transformation engine, not passengers.",
+  },
+];
