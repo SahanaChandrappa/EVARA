@@ -68,7 +68,7 @@ function IndustriesHub({ onSelect }) {
                   onFocus={() => setHoverKey(ind.key)}
                   onBlur={() => setHoverKey(null)}
                   className={
-                    "text-left rounded-2xl border bg-white p-6 md:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--evara-primary)] flex flex-col " +
+                    "relative text-left rounded-2xl border bg-white p-6 md:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--evara-primary)] flex flex-col overflow-hidden " +
                     (hovered
                       ? "border-[var(--evara-border-strong)]"
                       : "border-[var(--evara-border)] hover:border-[var(--evara-border-strong)]")
@@ -80,6 +80,12 @@ function IndustriesHub({ onSelect }) {
                   whileHover={prefersReducedMotion ? {} : { y: -4 }}
                   data-testid={`industry-tile-${ind.key}`}
                 >
+                  {ind.image && (
+                    <div className="evara-image sector-tile-bg absolute inset-0 rounded-2xl pointer-events-none" aria-hidden="true">
+                      <img src={ind.image} alt="" loading="lazy" />
+                    </div>
+                  )}
+                  <div className="relative">
                   <div className="flex items-center gap-3">
                     <span className="w-11 h-11 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
                       <Icon name={ind.icon} size={20} />
@@ -113,6 +119,7 @@ function IndustriesHub({ onSelect }) {
 
                   <div className="mt-auto pt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)]">
                     Explore sector <ArrowRight size={14} />
+                  </div>
                   </div>
                 </motion.button>
               );

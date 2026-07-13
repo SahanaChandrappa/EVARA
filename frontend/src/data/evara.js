@@ -402,6 +402,7 @@ export const INDUSTRIES = [
     key: "hospitals",
     name: "Hospitals",
     icon: "Hospital",
+    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Multispecialty and specialty hospitals looking for one coherent partner across operations, quality and analytics.",
     overview:
       "Hospitals carry the widest operational surface area in healthcare. OPD to IPD to ER to discharge, dozens of departments, accreditation pressure, and leadership that needs board-ready numbers rather than raw data. EVARA works across this full surface, combining operational transformation, clinical analytics and quality readiness so hospital leadership gets one coherent partner instead of three disconnected vendors.",
@@ -428,6 +429,7 @@ export const INDUSTRIES = [
     key: "ivf",
     name: "IVF & Fertility Clinics",
     icon: "HeartPulse",
+    image: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Fertility centres balancing biostatistics-grade reporting with the emotional stakes of the patient journey.",
     overview:
       "Fertility care runs on statistics as much as medicine. Cycle success rates, predictors, benchmarking against national and international standards, all while patients navigate one of the most emotionally sensitive journeys in healthcare. EVARA's team has hands-on IVF clinical data analytics experience from inside a UAE fertility hospital, so we understand both the biostatistics and the emotional stakes without a learning curve.",
@@ -454,6 +456,7 @@ export const INDUSTRIES = [
     key: "diagnostic",
     name: "Diagnostic Chains",
     icon: "FlaskConical",
+    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Diagnostic networks scaling quality and throughput consistency across every location.",
     overview:
       "Diagnostic chains operate at volume and speed. Turnaround time, accuracy, and multi-location consistency are the whole business. EVARA helps diagnostic networks standardise operations across locations, build quality indicator monitoring that scales, and turn lab and patient data into decisions leadership can act on network-wide.",
@@ -480,6 +483,7 @@ export const INDUSTRIES = [
     key: "wellness",
     name: "Wellness Organizations",
     icon: "Leaf",
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Wellness brands sitting between healthcare and hospitality, where experience and outcomes both matter.",
     overview:
       "Wellness organisations sit between healthcare and hospitality. Outcomes still matter, but so does the experience, the brand and the repeat-visit economics. EVARA brings healthcare-grade operational and analytics rigour to wellness settings without imposing a clinical, sterile feel that doesn't fit the brand.",
@@ -506,6 +510,7 @@ export const INDUSTRIES = [
     key: "startups",
     name: "Healthcare Startups",
     icon: "Rocket",
+    image: "https://images.unsplash.com/photo-1497215842964-222b430dc094?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Fast-moving healthcare companies putting the right foundations in place at the right stage.",
     overview:
       "Healthcare startups move fast but often build operations and analytics as an afterthought, until an investor, regulator or scale point forces the issue. EVARA helps startups put the right operational, quality and analytics foundations in place early, sized to where the business actually is rather than an enterprise-scale build they don't need yet.",
@@ -532,6 +537,7 @@ export const INDUSTRIES = [
     key: "pharma",
     name: "Pharmaceutical Companies",
     icon: "Pill",
+    image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?crop=entropy&cs=srgb&fm=jpg&w=1200&q=70",
     blurb: "Pharma teams needing biostatistics-grade rigour applied to commercial and market-facing questions.",
     overview:
       "Pharmaceutical companies operating in clinical and commercial healthcare settings need data partners who understand both the statistical rigour required for research and regulatory contexts, and the commercial reality of the clinics and hospitals they work with. EVARA bridges that gap. Biostatistics-grade analytical rigour applied to commercial and market-facing questions.",
@@ -900,6 +906,8 @@ export const OPERATIONAL_ASSESSMENT = {
 export const IMAGES = {
   hero:
     "https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  about:
+    "https://images.pexels.com/photos/7108344/pexels-photo-7108344.jpeg?auto=compress&cs=tinysrgb&w=1400",
   framework:
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&w=1400&q=80",
   services:
