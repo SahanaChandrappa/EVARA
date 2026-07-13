@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Quote } from "lucide-react";
 
 import SiteLayout from "@/components/SiteLayout";
@@ -8,14 +8,12 @@ import Icon from "@/components/Icon";
 import { useReveal } from "@/hooks/useReveal";
 import PhaseStepper from "@/components/PhaseStepper";
 import CountUp from "@/components/CountUp";
-import { ServiceDashboardPreview, ServiceDashboardModal } from "@/components/ServiceDashboard";
 import {
   EVARA,
   SERVICES,
   INDUSTRIES,
   IMPACT,
   WHY_EVARA,
-  IMAGES,
   PILLARS,
   EXPERTS,
 } from "@/data/evara";
@@ -90,25 +88,26 @@ function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
           >
-            <div className="evara-image rounded-3xl aspect-[4/5] shadow-[0_16px_40px_-24px_rgba(23,105,74,0.35)]">
-              <img
-                src={IMAGES.hero}
-                alt="EVARA healthcare team reviewing performance data"
-                loading="eager"
-              />
-            </div>
-            <div className="mt-5 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-[var(--evara-border)] bg-white/90 p-3.5">
-                <div className="font-serif text-2xl text-[var(--evara-primary)] leading-none">6</div>
-                <div className="text-[10px] uppercase tracking-[0.14em] font-semibold text-[var(--evara-muted)] mt-2">Framework steps</div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="glass-card p-6">
+                <div className="eyebrow">Sectors</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6+</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Healthcare verticals, hospitals to startups.</div>
               </div>
-              <div className="rounded-xl border border-[var(--evara-border)] bg-white/90 p-3.5">
-                <div className="font-serif text-2xl text-[var(--evara-primary)] leading-none">7</div>
-                <div className="text-[10px] uppercase tracking-[0.14em] font-semibold text-[var(--evara-muted)] mt-2">Practices</div>
+              <div className="glass-card p-6 mt-6">
+                <div className="eyebrow">Framework</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">6</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Steps from Analyze to Sustain.</div>
               </div>
-              <div className="rounded-xl border border-[var(--evara-border)] bg-white/90 p-3.5">
-                <div className="font-serif text-2xl text-[var(--evara-primary)] leading-none">3&times;</div>
-                <div className="text-[10px] uppercase tracking-[0.14em] font-semibold text-[var(--evara-muted)] mt-2">Faster decisions</div>
+              <div className="glass-card p-6">
+                <div className="eyebrow">Practices</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">7</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Modular services. One outcome model.</div>
+              </div>
+              <div className="glass-card p-6 mt-6">
+                <div className="eyebrow">Impact</div>
+                <div className="font-serif text-5xl mt-3 text-[var(--evara-primary)]">3&times;</div>
+                <div className="text-xs text-[var(--evara-text-2)] mt-2 leading-snug">Faster data-driven decisions.</div>
               </div>
             </div>
           </motion.div>
@@ -133,36 +132,25 @@ function AboutSection() {
           <Eyebrow>About EVARA</Eyebrow>
         </Reveal>
         <div className="grid md:grid-cols-12 gap-12 mt-6 items-start">
-          <div className="md:col-span-5">
-            <motion.div
-              className="evara-image rounded-2xl aspect-[4/3] mb-8 shadow-[0_12px_32px_-20px_rgba(23,105,74,0.3)]"
-              initial={prm ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              <img src={IMAGES.about} alt="Healthcare leadership team in a strategy review" loading="lazy" />
-            </motion.div>
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight text-[var(--evara-text)]">
-              {lines.map((l, i) => (
-                <motion.span
-                  key={i}
-                  className="block"
-                  initial={prm ? { opacity: 1, y: 0, color: l.accent ? "var(--evara-primary)" : "var(--evara-text)" } : { opacity: 0, y: 14, color: l.accent ? "var(--evara-text)" : "var(--evara-text)" }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                    color: l.accent ? "var(--evara-primary)" : "var(--evara-text)",
-                  }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.45, ease: EASE, delay: prm ? 0 : i * 0.08 }}
-                  style={l.accent ? { fontStyle: "normal", fontWeight: 500 } : undefined}
-                >
-                  {l.text}
-                </motion.span>
-              ))}
-            </h2>
-          </div>
+          <h2 className="md:col-span-5 font-serif text-3xl md:text-5xl leading-tight text-[var(--evara-text)]">
+            {lines.map((l, i) => (
+              <motion.span
+                key={i}
+                className="block"
+                initial={prm ? { opacity: 1, y: 0, color: l.accent ? "var(--evara-primary)" : "var(--evara-text)" } : { opacity: 0, y: 14, color: l.accent ? "var(--evara-text)" : "var(--evara-text)" }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  color: l.accent ? "var(--evara-primary)" : "var(--evara-text)",
+                }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.45, ease: EASE, delay: prm ? 0 : i * 0.08 }}
+                style={l.accent ? { fontStyle: "normal", fontWeight: 500 } : undefined}
+              >
+                {l.text}
+              </motion.span>
+            ))}
+          </h2>
           <Reveal delay={0.35} className="md:col-span-7">
             <p className="text-[var(--evara-text-2)] leading-relaxed text-base md:text-lg">
               {EVARA.about}
@@ -297,101 +285,6 @@ function ServicesSection() {
           })}
         </div>
       </div>
-    </section>
-  );
-}
-
-/* -------- SAMPLE DASHBOARDS — animated tab underline + AnimatePresence cross-fade -------- */
-function SampleDashboards() {
-  const showcaseKeys = ["analytics", "quality", "experience", "dashboards"];
-  const items = SERVICES.filter((s) => showcaseKeys.includes(s.key));
-  const [activeKey, setActiveKey] = React.useState(items[0]?.key);
-  const [modalOpen, setModalOpen] = React.useState(false);
-  const active = items.find((s) => s.key === activeKey) || items[0];
-
-  return (
-    <section className="section-pad bg-soft-sage" data-testid="sample-dashboards-section">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-10 mb-10 items-end">
-          <div className="md:col-span-7">
-            <Reveal><Eyebrow>Sample dashboards</Eyebrow></Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="font-serif text-3xl md:text-5xl mt-5 leading-tight">
-                See the signal, <em className="not-italic text-[var(--evara-primary)] font-medium">not just the slide.</em>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="md:col-span-5">
-            <Reveal delay={0.15}>
-              <p className="text-[var(--evara-text-2)] leading-relaxed">
-                Every EVARA engagement leaves behind decision-grade dashboards. Preview illustrative examples across our practices, wired to KPIs your leadership team actually acts on.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-
-        <div className="relative flex flex-wrap gap-1 mb-6 border-b border-[var(--evara-border)]" role="tablist" aria-label="Sample dashboards">
-          {items.map((s) => {
-            const selected = s.key === activeKey;
-            return (
-              <button
-                key={s.key}
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveKey(s.key)}
-                className={
-                  "relative inline-flex items-center gap-2 px-4 py-3 text-xs font-semibold transition-colors " +
-                  (selected ? "text-[var(--evara-primary)]" : "text-[var(--evara-muted)] hover:text-[var(--evara-text)]")
-                }
-                data-testid={`home-dashboard-tab-${s.key}`}
-              >
-                <Icon name={s.icon} size={14} />
-                {s.title.split("&")[0].trim().split(" ").slice(0, 3).join(" ")}
-                {selected && (
-                  <motion.span
-                    layoutId="dashTabUnderline"
-                    className="absolute left-2 right-2 -bottom-[1px] h-[2px] bg-[var(--evara-primary)] rounded-full"
-                    transition={{ duration: 0.2, ease: EASE }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="rounded-3xl border border-[var(--evara-border)] bg-white p-6 md:p-8 overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.key}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: EASE }}
-            >
-              <ServiceDashboardPreview
-                serviceKey={active.key}
-                serviceTitle={active.title}
-                onOpen={() => setModalOpen(true)}
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-[var(--evara-muted)] max-w-xl leading-relaxed">
-              Numbers are illustrative. Your dashboard is shaped around your systems, specialty mix and leadership cadence.
-            </p>
-            <Link to={`/services?practice=${active.key}`} className="btn-secondary" data-testid={`home-dashboard-explore-${active.key}`}>
-              Explore this practice <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </div>
-      <ServiceDashboardModal
-        open={modalOpen}
-        onOpenChange={setModalOpen}
-        serviceKey={active.key}
-        serviceTitle={active.title}
-      />
     </section>
   );
 }
@@ -763,7 +656,6 @@ export default function Home() {
       <FrameworkTimeline />
       <ServicesSection />
       <CTABand />
-      <SampleDashboards />
       <WhoWeServe />
       <ImpactSection />
       <Experts />

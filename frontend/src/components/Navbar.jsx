@@ -11,9 +11,9 @@ const PANELS = [
       {
         header: "The Firm",
         links: [
-          { label: "Who we are", to: "/about" },
-          { label: "Mission & values", to: "/about" },
-          { label: "Leadership team", to: "/about" },
+          { label: "Who we are", to: "/about?section=who" },
+          { label: "Mission & values", to: "/about?section=mission" },
+          { label: "Leadership team", to: "/about?section=leadership" },
         ],
       },
       {
