@@ -6,7 +6,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarIcon, Clock, CheckCircle2, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
-import { SERVICE_OPTIONS, TIME_SLOTS, IMAGES, EVARA } from "@/data/evara";
+import { SERVICE_OPTIONS, TIME_SLOTS, EVARA } from "@/data/evara";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -105,9 +105,6 @@ export default function BookConsultation() {
             <p className="mt-6 text-[var(--evara-text-2)] leading-relaxed">
               A 30-minute discovery call with EVARA leadership. We use the time to understand your priorities, share relevant frameworks and identify quick wins. No deck, no obligation.
             </p>
-            <div className="mt-8 rounded-2xl overflow-hidden border border-[var(--evara-border)] hidden md:block">
-              <img src={IMAGES.consultation} alt="Consultation" className="w-full h-72 object-cover" />
-            </div>
           </div>
 
           <form onSubmit={submit} className="md:col-span-7 card-evara p-7 md:p-9 space-y-6" data-testid="booking-form">

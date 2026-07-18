@@ -110,30 +110,37 @@ function MissionSection() {
           </div>
         </div>
       </section>
-
-      <section className="section-pad" data-testid="about-why">
-        <div className="max-w-6xl mx-auto reveal">
-          <div className="eyebrow">Why EVARA</div>
-          <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-            A consulting partner. <em className="not-italic text-[var(--evara-primary)] font-medium">not a vendor.</em>
-          </h2>
-          <div className="grid md:grid-cols-2 gap-5 mt-12">
-            {WHY_EVARA.map((w, i) => (
-              <div key={w.title} className="card-evara p-7 flex gap-5" data-testid={`about-why-${i}`}>
-                <div className="icon-chip shrink-0">
-                  <Icon name={w.icon} size={20} />
-                </div>
-                <div>
-                  <div className="eyebrow">0{i + 1}</div>
-                  <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
-                  <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
+  );
+}
+
+function WhyEvaraSection() {
+  return (
+    <section className="section-pad" data-testid="about-why">
+      <div className="max-w-6xl mx-auto reveal">
+        <div className="eyebrow">Why EVARA</div>
+        <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
+          A consulting partner. <em className="not-italic text-[var(--evara-primary)] font-medium">not a vendor.</em>
+        </h2>
+        <p className="mt-6 text-[var(--evara-text-2)] max-w-3xl leading-relaxed">
+          EVARA is not a generic management-consulting firm. We bring healthcare-specific expertise, analytical rigor and an implementation mindset to every engagement.
+        </p>
+        <div className="grid md:grid-cols-2 gap-5 mt-12">
+          {WHY_EVARA.map((w, i) => (
+            <div key={w.title} className="card-evara p-7 flex gap-5" data-testid={`about-why-${i}`}>
+              <div className="icon-chip shrink-0">
+                <Icon name={w.icon} size={20} />
+              </div>
+              <div>
+                <div className="eyebrow">0{i + 1}</div>
+                <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
+                <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -210,6 +217,7 @@ export default function About() {
           <>
             <HeroSection compact />
             <WhoWeAreSection />
+            <WhyEvaraSection />
             <CTASection />
           </>
         )}
@@ -217,6 +225,7 @@ export default function About() {
           <>
             <HeroSection compact />
             <MissionSection />
+            <WhyEvaraSection />
             <CTASection />
           </>
         )}
@@ -235,7 +244,9 @@ export default function About() {
   return (
     <SiteLayout>
       <HeroSection />
+      <WhoWeAreSection />
       <MissionSection />
+      <WhyEvaraSection />
       <LeadershipSection />
       <CTASection />
     </SiteLayout>
