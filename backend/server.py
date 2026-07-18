@@ -1,9 +1,10 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends
+from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, BackgroundTasks
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import httpx
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
@@ -21,6 +22,14 @@ db = client[os.environ['DB_NAME']]
 
 # Admin token (placeholder; can be replaced via env)
 ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', 'evara-admin-2026')
+
+# Emergent managed email proxy — constant, not read from env so it survives deployment.
+EMAIL_BASE_URL = "https://integrations.emergentagent.com"
+EMAIL_KEY = os.environ.get('EMERGENT_EMAIL_KEY')
+EMAIL_FROM_NAME = os.environ.get('EMAIL_FROM_NAME', 'EVARA')
+ADMIN_EMAIL = os.environ.get('EVARA_ADMIN_EMAIL')
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="EVARA Healthcare Consultancy API")
 api_router = APIRouter(prefix="/api")
@@ -94,10 +103,104 @@ async def health():
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
+# ---------- Email helper (Emergent managed proxy) ----------
+async def _send_email(to: str, subject: str, html: str, reply_to: Optional[str] = None) -> None:
+    """Send a single email via the Emergent email proxy. Never raises to the caller."""
+    if not EMAIL_KEY:
+        logger.warning("EMERGENT_EMAIL_KEY missing — skipping email to %s", to)
+        return
+    payload = {
+        "to": [to],
+        "subject": subject,
+        "html": html,
+        "from_name": EMAIL_FROM_NAME,
+    }
+    if reply_to:
+        payload["contact_email"] = reply_to
+    try:
+        async with httpx.AsyncClient(timeout=15) as hc:
+            resp = await hc.post(
+                f"{EMAIL_BASE_URL}/api/v1/email/send",
+                headers={"X-Email-Key": EMAIL_KEY},
+                json=payload,
+            )
+        resp.raise_for_status()
+        logger.info("Email sent to %s (id=%s)", to, resp.json().get("id"))
+    except httpx.HTTPStatusError as e:
+        logger.error("Email send failed [%s]: %s", e.response.status_code, e.response.text)
+    except Exception as e:
+        logger.error("Email send error: %s", e)
+
+
+def _consultation_admin_html(c: "Consultation") -> str:
+    return f"""
+    <div style="font-family:Arial,sans-serif;color:#1B2320;line-height:1.55;max-width:640px">
+      <h2 style="color:#17694A;margin:0 0 12px">New consultation request</h2>
+      <p style="margin:0 0 20px;color:#556964">A new consultation has been booked on the EVARA site.</p>
+      <table cellpadding="6" style="border-collapse:collapse;font-size:14px">
+        <tr><td style="color:#556964">Name</td><td><b>{c.full_name}</b></td></tr>
+        <tr><td style="color:#556964">Email</td><td>{c.email}</td></tr>
+        <tr><td style="color:#556964">Phone</td><td>{c.phone}</td></tr>
+        <tr><td style="color:#556964">Organization</td><td>{c.organization or '-'}</td></tr>
+        <tr><td style="color:#556964">Role</td><td>{c.role or '-'}</td></tr>
+        <tr><td style="color:#556964">Service interest</td><td>{c.service_interest}</td></tr>
+        <tr><td style="color:#556964">Preferred date</td><td>{c.preferred_date}</td></tr>
+        <tr><td style="color:#556964">Preferred time</td><td>{c.preferred_time}</td></tr>
+      </table>
+      <p style="margin:18px 0 6px;color:#556964">Message</p>
+      <div style="padding:12px;background:#F1F7F3;border-radius:8px;font-size:14px">{c.message or '(none)'}</div>
+      <p style="margin-top:22px;font-size:12px;color:#7C948A">Reference · {c.id}</p>
+    </div>
+    """
+
+
+def _contact_admin_html(c: "Contact") -> str:
+    return f"""
+    <div style="font-family:Arial,sans-serif;color:#1B2320;line-height:1.55;max-width:640px">
+      <h2 style="color:#17694A;margin:0 0 12px">New contact enquiry</h2>
+      <p style="margin:0 0 20px;color:#556964">A new contact form has been submitted on the EVARA site.</p>
+      <table cellpadding="6" style="border-collapse:collapse;font-size:14px">
+        <tr><td style="color:#556964">Name</td><td><b>{c.name}</b></td></tr>
+        <tr><td style="color:#556964">Email</td><td>{c.email}</td></tr>
+        <tr><td style="color:#556964">Subject</td><td>{c.subject or '-'}</td></tr>
+      </table>
+      <p style="margin:18px 0 6px;color:#556964">Message</p>
+      <div style="padding:12px;background:#F1F7F3;border-radius:8px;font-size:14px">{c.message or '(none)'}</div>
+      <p style="margin-top:22px;font-size:12px;color:#7C948A">Reference · {c.id}</p>
+    </div>
+    """
+
+
+def _confirmation_html(name: str, kind: str) -> str:
+    return f"""
+    <div style="font-family:Arial,sans-serif;color:#1B2320;line-height:1.6;max-width:600px">
+      <h2 style="color:#17694A;margin:0 0 14px">Thank you, {name}.</h2>
+      <p style="margin:0 0 14px">We&rsquo;ve received your {kind} and a senior member of the EVARA team will get back to you shortly.</p>
+      <p style="margin:0 0 14px">In the meantime, if anything is urgent, you can reply directly to this email.</p>
+      <p style="margin:22px 0 4px;color:#556964;font-size:13px">EVARA Healthcare Consultancy</p>
+      <p style="margin:0;color:#7C948A;font-size:12px">Ever Growing Excellence.</p>
+    </div>
+    """
+
+
 @api_router.post("/consultations", response_model=Consultation)
-async def create_consultation(payload: ConsultationCreate):
+async def create_consultation(payload: ConsultationCreate, background_tasks: BackgroundTasks):
     obj = Consultation(**payload.model_dump())
     await db.consultations.insert_one(obj.model_dump())
+    if ADMIN_EMAIL:
+        background_tasks.add_task(
+            _send_email,
+            ADMIN_EMAIL,
+            f"New consultation · {obj.full_name}",
+            _consultation_admin_html(obj),
+            obj.email,
+        )
+    background_tasks.add_task(
+        _send_email,
+        obj.email,
+        "We&rsquo;ve received your consultation request",
+        _confirmation_html(obj.full_name, "consultation request"),
+    )
     return obj
 
 
@@ -118,9 +221,23 @@ async def update_consultation_status(cid: str, status: str, _: bool = Depends(re
 
 
 @api_router.post("/contacts", response_model=Contact)
-async def create_contact(payload: ContactCreate):
+async def create_contact(payload: ContactCreate, background_tasks: BackgroundTasks):
     obj = Contact(**payload.model_dump())
     await db.contacts.insert_one(obj.model_dump())
+    if ADMIN_EMAIL:
+        background_tasks.add_task(
+            _send_email,
+            ADMIN_EMAIL,
+            f"New contact enquiry · {obj.name}",
+            _contact_admin_html(obj),
+            obj.email,
+        )
+    background_tasks.add_task(
+        _send_email,
+        obj.email,
+        "We&rsquo;ve received your enquiry",
+        _confirmation_html(obj.name, "enquiry"),
+    )
     return obj
 
 
