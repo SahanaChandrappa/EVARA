@@ -9,6 +9,7 @@ import { EVARA, TEAM, VALUES, WHY_EVARA } from "@/data/evara";
 const SECTION_TITLE = {
   who: "Who we are",
   mission: "Mission & values",
+  why: "Why EVARA",
   leadership: "Leadership team",
 };
 
@@ -225,6 +226,13 @@ export default function About() {
           <>
             <HeroSection compact />
             <MissionSection />
+            <WhyEvaraSection />
+            <CTASection />
+          </>
+        )}
+        {section === "why" && (
+          <>
+            <HeroSection compact />
             <WhyEvaraSection />
             <CTASection />
           </>

@@ -13,6 +13,7 @@ const PANELS = [
         links: [
           { label: "Who we are", to: "/about?section=who" },
           { label: "Mission & values", to: "/about?section=mission" },
+          { label: "Why EVARA", to: "/about?section=why" },
           { label: "Leadership team", to: "/about?section=leadership" },
         ],
       },
