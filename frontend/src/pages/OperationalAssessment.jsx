@@ -11,7 +11,6 @@ const TABS = [
   { key: "methodology", label: "Methodology" },
   { key: "assess", label: "What We Assess" },
   { key: "deliverables", label: "Deliverables & Benefits" },
-  { key: "why", label: "Why EVARA" },
 ];
 
 function OverviewPanel() {
@@ -216,33 +215,6 @@ function DeliverablesPanel() {
   );
 }
 
-function WhyPanel() {
-  return (
-    <div className="fade-up" data-testid="oa-panel-why">
-      <div className="grid sm:grid-cols-2 gap-4">
-        {OA.whyEvara.map((w, i) => (
-          <div key={w} className="glass-card p-5 flex items-start gap-3.5">
-            <span className="font-serif text-lg text-[var(--evara-sage)] leading-none mt-0.5">0{i + 1}</span>
-            <span className="text-sm text-[var(--evara-text-2)] leading-relaxed">{w}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="card-evara p-8 mt-6 flex flex-wrap items-center justify-between gap-5">
-        <div>
-          <h3 className="font-serif text-2xl text-[var(--evara-primary)]">Ready to transform your operations?</h3>
-          <p className="mt-2 text-sm text-[var(--evara-text-2)] max-w-xl leading-relaxed">
-            Schedule an Operational Assessment with EVARA today and take the first step toward smarter, more efficient operations.
-          </p>
-        </div>
-        <Link to="/book" className="btn-primary" data-testid="oa-book-btn">
-          Schedule an Assessment <ArrowRight size={16} />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
 export default function OperationalAssessment() {
   useReveal();
   const [tab, setTab] = React.useState("overview");
@@ -292,19 +264,16 @@ export default function OperationalAssessment() {
             {tab === "methodology" && <MethodologyPanel />}
             {tab === "assess" && <AssessPanel />}
             {tab === "deliverables" && <DeliverablesPanel />}
-            {tab === "why" && <WhyPanel />}
           </div>
 
-          {tab !== "why" && (
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--evara-border)] pt-6">
-              <p className="text-xs text-[var(--evara-muted)]">
-                Ready to see where your operations stand?
-              </p>
-              <Link to="/book" className="btn-primary" data-testid="oa-cta-btn">
-                Schedule an Operational Assessment <ArrowRight size={16} />
-              </Link>
-            </div>
-          )}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--evara-border)] pt-6">
+            <p className="text-xs text-[var(--evara-muted)]">
+              Ready to see where your operations stand?
+            </p>
+            <Link to="/book" className="btn-primary" data-testid="oa-cta-btn">
+              Schedule an Operational Assessment <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
     </SiteLayout>
