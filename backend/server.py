@@ -23,10 +23,10 @@ db = client[os.environ['DB_NAME']]
 # Admin token (placeholder; can be replaced via env)
 ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', 'evara-admin-2026')
 
-# Emergent managed email proxy — constant, not read from env so it survives deployment.
-EMAIL_BASE_URL = "https://integrations.emergentagent.com"
-EMAIL_KEY = os.environ.get('EMERGENT_EMAIL_KEY')
-EMAIL_FROM_NAME = os.environ.get('EMAIL_FROM_NAME', 'EVARA')
+# Resend (transactional email) — real Resend API via httpx
+RESEND_API_URL = "https://api.resend.com/emails"
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY')
+RESEND_FROM = os.environ.get('RESEND_FROM', 'EVARA <no-reply@evara.solutions>')
 ADMIN_EMAIL = os.environ.get('EVARA_ADMIN_EMAIL')
 
 logger = logging.getLogger(__name__)
@@ -103,33 +103,36 @@ async def health():
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
-# ---------- Email helper (Emergent managed proxy) ----------
+# ---------- Email helper (Resend) ----------
 async def _send_email(to: str, subject: str, html: str, reply_to: Optional[str] = None) -> None:
-    """Send a single email via the Emergent email proxy. Never raises to the caller."""
-    if not EMAIL_KEY:
-        logger.warning("EMERGENT_EMAIL_KEY missing — skipping email to %s", to)
+    """Send a single email via Resend. Never raises to the caller."""
+    if not RESEND_API_KEY:
+        logger.warning("RESEND_API_KEY missing — skipping email to %s", to)
         return
     payload = {
+        "from": RESEND_FROM,
         "to": [to],
         "subject": subject,
         "html": html,
-        "from_name": EMAIL_FROM_NAME,
     }
     if reply_to:
-        payload["contact_email"] = reply_to
+        payload["reply_to"] = reply_to
     try:
         async with httpx.AsyncClient(timeout=15) as hc:
             resp = await hc.post(
-                f"{EMAIL_BASE_URL}/api/v1/email/send",
-                headers={"X-Email-Key": EMAIL_KEY},
+                RESEND_API_URL,
+                headers={
+                    "Authorization": f"Bearer {RESEND_API_KEY}",
+                    "Content-Type": "application/json",
+                },
                 json=payload,
             )
         resp.raise_for_status()
-        logger.info("Email sent to %s (id=%s)", to, resp.json().get("id"))
+        logger.info("Resend email sent to %s (id=%s)", to, resp.json().get("id"))
     except httpx.HTTPStatusError as e:
-        logger.error("Email send failed [%s]: %s", e.response.status_code, e.response.text)
+        logger.error("Resend email failed [%s]: %s", e.response.status_code, e.response.text)
     except Exception as e:
-        logger.error("Email send error: %s", e)
+        logger.error("Resend email error: %s", e)
 
 
 def _consultation_admin_html(c: "Consultation") -> str:
