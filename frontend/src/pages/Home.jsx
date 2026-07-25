@@ -272,8 +272,7 @@ function ServicesSection() {
                       </span>
                     )}
                   </div>
-                  <div className="eyebrow mt-5">Practice</div>
-                  <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)] leading-snug">{s.title}</h3>
+                  <h3 className="font-serif text-xl mt-5 text-[var(--evara-primary)] leading-snug">{s.title}</h3>
                   <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed flex-1">{s.blurb}</p>
                   <div className="mt-6 text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)] flex items-center gap-2 group-hover:gap-3 transition-all">
                     Explore <ArrowRight size={14} />
