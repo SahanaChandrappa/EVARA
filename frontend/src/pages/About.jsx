@@ -103,8 +103,7 @@ function MissionSection() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
             {VALUES.map((v, i) => (
               <div key={v.title} className="card-evara p-6" data-testid={`about-value-${i}`}>
-                <div className="eyebrow">0{i + 1}</div>
-                <div className="font-serif text-xl mt-3 text-[var(--evara-primary)]">{v.title}</div>
+                <div className="font-serif text-xl text-[var(--evara-primary)]">{v.title}</div>
                 <p className="mt-2 text-sm text-[var(--evara-text-2)] leading-relaxed">{v.body}</p>
               </div>
             ))}
@@ -133,8 +132,7 @@ function WhyEvaraSection() {
                 <Icon name={w.icon} size={20} />
               </div>
               <div>
-                <div className="eyebrow">0{i + 1}</div>
-                <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
+                <h3 className="font-serif text-xl text-[var(--evara-primary)]">{w.title}</h3>
                 <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
               </div>
             </div>

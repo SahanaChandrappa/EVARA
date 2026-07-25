@@ -79,10 +79,7 @@ function ServicesHub({ onSelect }) {
                   </div>
                 </div>
                 <div className="md:col-span-8">
-                  <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[var(--evara-muted)]">
-                    Practice · 07
-                  </div>
-                  <h2 className="font-serif text-2xl md:text-4xl mt-2 text-[var(--evara-primary)] leading-tight">
+                  <h2 className="font-serif text-2xl md:text-4xl text-[var(--evara-primary)] leading-tight">
                     {flagship.title}
                   </h2>
                   <p className="mt-3 text-[var(--evara-text-2)] leading-relaxed max-w-2xl">
@@ -106,7 +103,6 @@ function ServicesHub({ onSelect }) {
           <div className="eyebrow mb-6">The other six practices</div>
           <div className="grid md:grid-cols-2 gap-5">
             {regular.map((s, i) => {
-              const num = String(i + 1).padStart(2, "0");
               return (
                 <motion.button
                   key={s.key}
@@ -123,9 +119,6 @@ function ServicesHub({ onSelect }) {
                   <div className="flex items-center gap-3">
                     <span className="w-11 h-11 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
                       <Icon name={s.icon} size={20} />
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[var(--evara-muted)]">
-                      Practice · {num}
                     </span>
                   </div>
                   <h3 className="font-serif text-xl md:text-2xl mt-5 text-[var(--evara-primary)] leading-snug">
@@ -163,8 +156,7 @@ function ServicesHub({ onSelect }) {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, ease: EASE, delay: i * 0.06 }}
               >
-                <div className="eyebrow">Model · 0{i + 1}</div>
-                <div className="font-serif text-xl mt-3 text-[var(--evara-primary)]">{e.title}</div>
+                <div className="font-serif text-xl text-[var(--evara-primary)]">{e.title}</div>
                 <p className="mt-2 text-sm text-[var(--evara-text-2)] leading-relaxed">{e.body}</p>
               </motion.div>
             ))}
@@ -183,10 +175,9 @@ function ServicesHub({ onSelect }) {
 }
 
 /* --------------- Services FOCUSED (single practice) view --------------- */
-function ServicePractice({ service, index }) {
+function ServicePractice({ service }) {
   const prefersReducedMotion = useReducedMotion();
   const navigate = useNavigate();
-  const num = String(index + 1).padStart(2, "0");
   const [activePhase, setActivePhase] = React.useState(null); // 0-based framework idx for tooltip
   const phaseSet = new Set(service.frameworkPhases || []);
 
@@ -206,7 +197,6 @@ function ServicePractice({ service, index }) {
           </Reveal>
           <Reveal delay={0.05}>
             <div className="mt-5 flex items-center gap-2 flex-wrap">
-              <div className="eyebrow">Practice · {num}</div>
               {service.flagship && (
                 <span className="inline-flex items-center rounded-full bg-[var(--evara-primary)] text-white px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] font-semibold">
                   Flagship diagnostic
@@ -447,7 +437,6 @@ export default function Services() {
   const paramKey = params.get("practice");
   const service = SERVICES.find((s) => s.key === paramKey);
   const focused = Boolean(service);
-  const idx = focused ? SERVICES.findIndex((s) => s.key === service.key) : -1;
 
   const goTo = (key) => {
     setParams({ practice: key });
@@ -457,7 +446,7 @@ export default function Services() {
   return (
     <SiteLayout>
       {focused ? (
-        <ServicePractice service={service} index={idx} />
+        <ServicePractice service={service} />
       ) : (
         <ServicesHub onSelect={goTo} />
       )}

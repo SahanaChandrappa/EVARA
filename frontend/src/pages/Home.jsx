@@ -242,7 +242,6 @@ function ServicesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {SERVICES.map((s, i) => {
-            const num = String(i + 1).padStart(2, "0");
             const flagship = Boolean(s.flagship);
             return (
               <motion.div
@@ -273,7 +272,7 @@ function ServicesSection() {
                       </span>
                     )}
                   </div>
-                  <div className="eyebrow mt-5">Practice · {num}</div>
+                  <div className="eyebrow mt-5">Practice</div>
                   <h3 className="font-serif text-xl mt-2 text-[var(--evara-primary)] leading-snug">{s.title}</h3>
                   <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed flex-1">{s.blurb}</p>
                   <div className="mt-6 text-xs uppercase tracking-[0.16em] font-semibold text-[var(--evara-primary)] flex items-center gap-2 group-hover:gap-3 transition-all">
@@ -482,8 +481,7 @@ function WhyEvara() {
                 <Icon name={w.icon} size={20} />
               </div>
               <div>
-                <div className="eyebrow">0{i + 1}</div>
-                <h3 className="font-serif text-xl md:text-2xl mt-2 text-[var(--evara-primary)]">{w.title}</h3>
+                <h3 className="font-serif text-xl md:text-2xl text-[var(--evara-primary)]">{w.title}</h3>
                 <p className="text-sm mt-2 text-[var(--evara-text-2)] leading-relaxed">{w.body}</p>
               </div>
             </motion.div>
@@ -602,8 +600,7 @@ function Experts() {
               <div className="w-12 h-12 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
                 <Icon name={e.icon} size={20} />
               </div>
-              <div className="eyebrow mt-5">Role · 0{i + 1}</div>
-              <h3 className="font-serif text-lg mt-2 text-[var(--evara-primary)] leading-snug">{e.role}</h3>
+              <h3 className="font-serif text-lg mt-5 text-[var(--evara-primary)] leading-snug">{e.role}</h3>
               <p className="text-sm mt-3 text-[var(--evara-text-2)] leading-relaxed">{e.body}</p>
             </motion.div>
           ))}

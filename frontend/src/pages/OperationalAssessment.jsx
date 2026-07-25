@@ -79,9 +79,6 @@ function MethodologyPanel() {
                 <Icon name={m.icon} size={16} />
               </div>
               <div className="min-w-0">
-                <div className="eyebrow" style={{ color: selected ? "var(--evara-primary)" : "var(--evara-muted)" }}>
-                  Step · 0{i + 1}
-                </div>
                 <div className="font-serif text-sm md:text-base text-[var(--evara-primary)] leading-snug">{m.title}</div>
               </div>
             </button>

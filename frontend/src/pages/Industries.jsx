@@ -90,9 +90,6 @@ function IndustriesHub({ onSelect }) {
                     <span className="w-11 h-11 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
                       <Icon name={ind.icon} size={20} />
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[var(--evara-muted)]">
-                      Sector · 0{i + 1}
-                    </span>
                   </div>
                   <h3 className="font-serif text-xl md:text-2xl mt-5 text-[var(--evara-primary)] leading-tight">
                     {ind.name}
@@ -177,7 +174,6 @@ function SectorPage({ sector, index, onSelect }) {
               <span className="w-11 h-11 rounded-xl bg-[var(--evara-bg-mint)] text-[var(--evara-primary)] flex items-center justify-center">
                 <Icon name={sector.icon} size={20} />
               </span>
-              <div className="eyebrow">Sector · 0{index + 1}</div>
             </div>
           </Reveal>
           <Reveal delay={0.12}>
